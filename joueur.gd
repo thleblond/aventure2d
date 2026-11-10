@@ -11,34 +11,39 @@ enum ACT {STOP, WALK, RUN, JUMP, CLIMB, DANCE}
 
 var from : STAND = STAND.FACE
 var changing : bool = false
+var changeto : STAND = STAND.FACE
+
 var stoping : bool = false
 var jumping : bool = false
-var action : ACT = ACT.STOP
 
-func _input(event : InputEvent):
-	if event.is_action_pressed("debug"):
+var action : ACT = ACT.STOP
+var actionto : ACT = ACT.STOP
+
+func printstatus():
 		print("from ",str(from))
-		print("action ",str(action))
+		print("action ",str(action), " to ", actionto)
+		print("moving ",moving)
 		print("changing ",changing)
 		print("jumping ",jumping)
 		print("stoping ",stoping)
+		if is_on_floor() : print("  on floor ")
+		print ("-------------------------")
+	
+func _input(event : InputEvent):
+	if event.is_action_pressed("debug"):
+		printstatus()
 
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
+	
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		# Dans un premier temps, on s'arrête, puis on saute
-		match action:
-			ACT.STOP:
-				if from == STAND.FACE :
-					# C'est bon, on peut sauter
-					change_position(STAND.JUMP)
+		change_action(ACT.JUMP)
 		
-		# Et d'abord on saute juste si on est arrêté
 		
 	if jumping:
 		# Après l'animation, on est vraiment en train de sauter
@@ -46,22 +51,22 @@ func _physics_process(delta: float) -> void:
 		action = ACT.JUMP
 		jumping = false
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left", "right")
-	if moving :
+	var direction : float
+	if is_on_floor():
+		# Get the input direction and handle the movement/deceleration.
+		# As good practice, you should replace UI actions with custom gameplay actions.
+		direction = Input.get_axis("left", "right")
+	
+	if moving : # WALK ? RUN ?
 		if direction:
 			velocity.x = direction * SPEED
 			if not %AnimatedSprite.is_playing():
 				action = ACT.WALK
 				%AnimatedSprite.play("walk")
-				# FIXME : 
 		else:
 			# Passage à l'Arrêt
-			if action == ACT.WALK:
-				# Il faut finir le pas
-				stoping = true
-				pass
+			if action == ACT.WALK  or  action == ACT.RUN:
+				change_action(ACT.STOP)
 			else:
 				velocity.x = 0.0
 				change_position(STAND.FACE)
@@ -79,62 +84,167 @@ func _physics_process(delta: float) -> void:
 		# On vient d'aterrir
 		change_position(STAND.FACE)
 
+func face_to_toright():
+	%AnimatedSprite.flip_h = false
+	%AnimatedSprite.play("turn")
+	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
+	
+func toright_to_face():
+	%AnimatedSprite.play_backwards("turn")
+	%AnimatedSprite.set_meta("to",STAND.FACE)
+	
+func face_to_toleft():
+	%AnimatedSprite.flip_h = true
+	%AnimatedSprite.play("turn")
+	%AnimatedSprite.set_meta("to",STAND.TOLEFT)
+	
+func toleft_to_face():
+	%AnimatedSprite.play_backwards("turn")
+	%AnimatedSprite.set_meta("to",STAND.FACE)
+	
+func face_to_jump():
+	%AnimatedSprite.flip_h = false
+	%AnimatedSprite.play("jump")
+	%AnimatedSprite.set_meta("to",STAND.JUMP)
+
+func jump_to_face():
+	%AnimatedSprite.flip_h = false
+	%AnimatedSprite.play_backwards("jump")
+	%AnimatedSprite.set_meta("to",STAND.FACE)
+
+var transitions : Dictionary = {
+	STAND.FACE : {
+		STAND.TORIGHT : "face_to_toright"
+		,STAND.TOLEFT : "face_to_toleft"
+		,STAND.JUMP : "face_to_jump"
+	}
+	,STAND.TORIGHT: {
+		STAND.TORIGHT : ""
+		,STAND.FACE : "toright_to_face"
+		,STAND.TOLEFT : STAND.FACE
+		,STAND.JUMP : STAND.FACE
+	}
+	,STAND.TOLEFT: {
+		STAND.TORIGHT : STAND.FACE
+		,STAND.FACE : "toleft_to_face"
+		,STAND.TOLEFT : ""
+		,STAND.JUMP : STAND.FACE
+	}
+	,STAND.JUMP: {
+		STAND.TORIGHT : ""
+		,STAND.FACE : "jump_to_face"
+		,STAND.TOLEFT : ""
+		,STAND.JUMP : ""
+	}
+}
+
 func change_position(to : STAND):
-	if not changing :
+	if changing:
+		# on est déjà en train de changer de position, on laisse faire
+		# jusqu'à ce que changing repasse plus tard à false
+		return
+	
+	if to == from:
+		# Pas de changement de position, on reste en l'état
+		return
+	
+	if transitions.has(from) and transitions.get(from).has(to):
+		# fonctionnement générique
+		var fname = transitions.get(from).get(to)
+		if fname == "":
+			# pas d'action
+			return
+		
+		var fn = Callable(self,fname)
+		fn.call()
+		changing = true
+		
+		###moving = true #FIXME ?!? quand passe-t-on en moving ? quand l'animation est finie
+		
+	else:
 		changing = true
 		match from:
 			STAND.FACE :
 				match to:
-					STAND.TORIGHT:
-						%AnimatedSprite.flip_h = false
-						%AnimatedSprite.play("turn")
-						%AnimatedSprite.set_meta("to",to)
-					STAND.TOLEFT:
-						%AnimatedSprite.flip_h = true
-						%AnimatedSprite.play("turn")
-						%AnimatedSprite.set_meta("to",to)
-					STAND.JUMP:
-						%AnimatedSprite.flip_h = false
-						%AnimatedSprite.play("jump")
-						%AnimatedSprite.set_meta("to",to)
+					_:
+						pass
 			STAND.TORIGHT:
-				match to:
-					STAND.TORIGHT:
-						changing = false
-						moving = true
-					STAND.TOLEFT:
-						%AnimatedSprite.flip_h = true
-						%AnimatedSprite.play("turn")
-					STAND.FACE :
-						%AnimatedSprite.play_backwards("turn")
-						%AnimatedSprite.set_meta("to",STAND.FACE)
-					STAND.JUMP:
-						%AnimatedSprite.play("turn")
-						%AnimatedSprite.set_meta("to",STAND.FACE)
-			STAND.TOLEFT:
-				match to:
-					STAND.TORIGHT:
-						%AnimatedSprite.flip_h = false
-						%AnimatedSprite.play("turn")
-						%AnimatedSprite.set_meta("to",to)
-					STAND.TOLEFT:
-						changing = false
-						moving = true
-					STAND.FACE :
-						%AnimatedSprite.play_backwards("turn")
-						%AnimatedSprite.set_meta("to",STAND.FACE)
-					STAND.JUMP :
-						%AnimatedSprite.play_backwards("turn")
-						%AnimatedSprite.set_meta("to",STAND.FACE)
-			STAND.JUMP :
-				match to:
-					STAND.FACE :
-						%AnimatedSprite.play_backwards("jump")
-						%AnimatedSprite.set_meta("to",STAND.FACE)
 				pass
-	else:
-		pass #TODO
+				#match to:
+					#STAND.TORIGHT:
+						#changing = false
+						#moving = true
+					#STAND.JUMP:
+						#%AnimatedSprite.play("turn")
+						#%AnimatedSprite.set_meta("to",STAND.FACE)
+			STAND.TOLEFT:
+				pass
+				#match to:
+					#STAND.TORIGHT:
+						#%AnimatedSprite.flip_h = false
+						#%AnimatedSprite.play("turn")
+						#%AnimatedSprite.set_meta("to",to)
+					#STAND.TOLEFT:
+						#changing = false
+						#moving = true
+					#STAND.JUMP :
+						#%AnimatedSprite.play_backwards("turn")
+						#%AnimatedSprite.set_meta("to",STAND.FACE)
 
+# table des from : to : action (enum, funcname, Dictionary-TODO)
+var movements : Dictionary = {
+	ACT.WALK: {
+		ACT.STOP : "move_stop"
+		,ACT.JUMP : ACT.STOP
+	},
+	ACT.STOP: {
+		ACT.WALK : "walk"
+		,ACT.JUMP : "move_jump"
+	}
+}
+
+## Passage de WALK (ou RUN ?) à STOP
+func move_stop():
+	if moving :
+		stoping = true
+	pass
+
+## Passage de STOP à JUMP
+func move_jump():
+	match from : # selon la position
+		STAND.FACE :
+			# C'est bon, on peut sauter
+			change_position(STAND.JUMP)
+		STAND.TOLEFT :
+			#TODO
+			pass
+		STAND.TORIGHT :
+			#TODO
+			pass
+			
+
+func change_action(to: ACT, inter: bool = false):
+	if action == to:
+		# On est toujours dans le même action, on laisse aller
+		return
+	
+	if inter == false:
+		# Ce n'est pas une action intermédiaire, on fixe l'action finale
+		actionto = to # ici ?
+	
+	if movements.has(action) and movements.get(action).has(to):
+		# fonctionnement générique
+		var actname = movements.get(action).get(to)
+		if actname is int :
+			# il faut commencer par changer de position
+			change_action(actname,true)
+			return
+		elif actname is String :
+			if actname == "":
+				# pas d'action
+				return
+			var fn = Callable(self,actname)
+			fn.call()
 
 func _on_animated_finished() -> void:
 	changing = false
@@ -152,8 +262,15 @@ func _on_animated_finished() -> void:
 
 
 func _on_animated_looped() -> void:
-	if stoping and %AnimatedSprite.animation == "walk":
-		# On est en train de s'arrêter en marche, on a fini le pas
-		%AnimatedSprite.stop()
-		action = ACT.STOP
-	pass # Replace with function body.
+	if stoping :
+		if %AnimatedSprite.animation == "walk" or \
+				%AnimatedSprite.animation == "run" :
+			# On est en train de s'arrêter en marche, on a fini le pas
+			%AnimatedSprite.stop()
+			# On a fini par s'arrêter
+			stoping = false
+			action = ACT.STOP
+			change_action(actionto) # On relance l'action initiale (qui est peut-être la même que STOP ?)
+		else:
+			pass
+	

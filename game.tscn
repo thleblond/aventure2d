@@ -108,7 +108,7 @@ size = Vector2(1151, 20)
 
 [sub_resource type="ImageTexture" id="ImageTexture_rnpgx"]
 
-[node name="Node2D" type="Node2D" unique_id=1594605043]
+[node name="Joueur" type="Node2D" unique_id=1594605043]
 
 [node name="CharacterBody" type="CharacterBody2D" parent="." unique_id=907379181]
 position = Vector2(16, 568)

@@ -19,6 +19,11 @@
 [ext_resource type="Texture2D" uid="uid://cb8svj0fu7iiq" path="res://resources/sprites/perso0011.png" id="12_rvswv"]
 [ext_resource type="Texture2D" uid="uid://cm1p0b2u42dg1" path="res://resources/sprites/perso0012.png" id="13_boyg6"]
 [ext_resource type="Texture2D" uid="uid://bwwcb5ylda47s" path="res://resources/sprites/perso0013.png" id="14_e36ub"]
+[ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
+[ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
+[ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
+[ext_resource type="Texture2D" uid="uid://bgvctn6qv3cnh" path="res://resources/sprites/decor0002.png" id="22_i2p71"]
+[ext_resource type="Texture2D" uid="uid://ct1ka8etwiloe" path="res://resources/sprites/decor0001.png" id="23_xa8c5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
 animations = [{
@@ -106,12 +111,11 @@ size = Vector2(61, 113)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
 size = Vector2(1151, 20)
 
-[sub_resource type="ImageTexture" id="ImageTexture_rnpgx"]
-
-[node name="Joueur" type="Node2D" unique_id=1594605043]
+[node name="Game" type="Node2D" unique_id=1594605043]
 
 [node name="CharacterBody" type="CharacterBody2D" parent="." unique_id=907379181]
-position = Vector2(16, 568)
+z_index = 2
+position = Vector2(16, 587)
 script = ExtResource("1_eow3j")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="CharacterBody" unique_id=2041241302]
@@ -125,14 +129,32 @@ position = Vector2(48.5, -35.5)
 shape = SubResource("RectangleShape2D_0pgee")
 
 [node name="Sol-0" type="StaticBody2D" parent="." unique_id=1636743814]
-position = Vector2(0, 600)
 
 [node name="CollisionShape" type="CollisionShape2D" parent="Sol-0" unique_id=1053579343]
-position = Vector2(576.5, 0)
+position = Vector2(577, 607)
 shape = SubResource("RectangleShape2D_vpl4w")
 
-[node name="MeshInstance" type="MeshInstance2D" parent="Sol-0/CollisionShape" unique_id=991810615]
-texture = SubResource("ImageTexture_rnpgx")
+[node name="Ciel" type="Sprite2D" parent="Sol-0" unique_id=1761447842]
+position = Vector2(0, -5)
+texture = ExtResource("20_f1jbl")
+centered = false
+
+[node name="Montagne" type="Sprite2D" parent="Sol-0" unique_id=1519693231]
+texture = ExtResource("21_vaj68")
+centered = false
+
+[node name="Vegetation" type="Sprite2D" parent="Sol-0" unique_id=1602485830]
+texture = ExtResource("22_i2p71")
+centered = false
+
+[node name="Arbres" type="Sprite2D" parent="Sol-0" unique_id=1133735891]
+texture = ExtResource("23_xa8c5")
+centered = false
+
+[node name="Herbes" type="Sprite2D" parent="Sol-0" unique_id=1661265271]
+z_index = 4
+texture = ExtResource("20_e36ub")
+centered = false
 
 [connection signal="animation_finished" from="CharacterBody/AnimatedSprite" to="CharacterBody" method="_on_animated_finished"]
 [connection signal="animation_looped" from="CharacterBody/AnimatedSprite" to="CharacterBody" method="_on_animated_looped"]

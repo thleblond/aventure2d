@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		# Dans un premier temps, on s'arrête, puis on saute
 		change_action(ACT.JUMP)
-		
+		#FIXME : check chinging ?
 		
 	if jumping:
 		# Après l'animation, on est vraiment en train de sauter
@@ -200,6 +200,10 @@ var movements : Dictionary = {
 	ACT.STOP: {
 		ACT.WALK : "walk"
 		,ACT.JUMP : "move_jump"
+	},
+	ACT.JUMP: {
+		ACT.STOP : ""
+		,ACT.JUMP : ""
 	}
 }
 
@@ -216,11 +220,9 @@ func move_jump():
 			# C'est bon, on peut sauter
 			change_position(STAND.JUMP)
 		STAND.TOLEFT :
-			#TODO
-			pass
+			change_position(STAND.FACE)
 		STAND.TORIGHT :
-			#TODO
-			pass
+			change_position(STAND.FACE)
 			
 
 func change_action(to: ACT, inter: bool = false):
@@ -241,10 +243,17 @@ func change_action(to: ACT, inter: bool = false):
 			return
 		elif actname is String :
 			if actname == "":
-				# pas d'action
+				# action vide définie, on considère qu'elle se fait automatiquement
+				# FIXME
+				action = actionto
 				return
 			var fn = Callable(self,actname)
 			fn.call()
+		else:
+			# Il n'y a pas d'action de définie, on considère qu'elle se fait automatiquement
+			# FIXME
+			action = actionto
+			pass
 
 func _on_animated_finished() -> void:
 	changing = false
@@ -252,11 +261,16 @@ func _on_animated_finished() -> void:
 	from = to
 	match to:
 		STAND.FACE:
-			moving = false # TODO
-			action = ACT.STOP
+			moving = false
+			jumping = false
+			velocity.x = 0.0 # FIXME
+			change_action(actionto)
 		STAND.JUMP:
-			jumping = true
-			moving = false # TODO
+			jumping = true  # On peut déclencher au sens gravitationnel
+			actionto = ACT.STOP #FIXME : 
+			action = ACT.STOP #FIXME : 
+			velocity.x = 0.0 # FIXME
+			moving = false
 		_:
 			moving = true # TODO
 
@@ -270,6 +284,7 @@ func _on_animated_looped() -> void:
 			# On a fini par s'arrêter
 			stoping = false
 			action = ACT.STOP
+			velocity.x = 0.0 # TODO : à mettre ailleurs ?
 			change_action(actionto) # On relance l'action initiale (qui est peut-être la même que STOP ?)
 		else:
 			pass

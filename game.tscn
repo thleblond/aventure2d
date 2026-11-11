@@ -131,7 +131,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"walkjump",
-"speed": 10.0
+"speed": 15.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pgee"]
@@ -152,8 +152,6 @@ unique_name_in_owner = true
 position = Vector2(49, -42)
 sprite_frames = SubResource("SpriteFrames_vpl4w")
 animation = &"walkjump"
-frame = 5
-frame_progress = 1.0
 metadata/to = 0
 
 [node name="CollisionShape" type="CollisionShape2D" parent="CharacterBody" unique_id=923058806]

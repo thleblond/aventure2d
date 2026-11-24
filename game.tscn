@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cwd6fk4dhd1lf"]
 
+[ext_resource type="Script" uid="uid://dn04jxrp43j3m" path="res://game.gd" id="1_eow3j"]
 [ext_resource type="PackedScene" uid="uid://y7n7n1rgwj57" path="res://perso.tscn" id="1_ryrav"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
@@ -11,34 +12,63 @@
 size = Vector2(1151, 20)
 
 [node name="Game" type="Node2D" unique_id=1594605043]
+script = ExtResource("1_eow3j")
 
 [node name="Perso" parent="." unique_id=77222200 instance=ExtResource("1_ryrav")]
 position = Vector2(16, 587)
 
-[node name="Sol-0" type="StaticBody2D" parent="." unique_id=1636743814]
+[node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
 
-[node name="CollisionShape" type="CollisionShape2D" parent="Sol-0" unique_id=1053579343]
+[node name="CollisionShape" type="CollisionShape2D" parent="Sol0" unique_id=1053579343]
 position = Vector2(577, 607)
 shape = SubResource("RectangleShape2D_vpl4w")
 
-[node name="Ciel" type="Sprite2D" parent="Sol-0" unique_id=1761447842]
+[node name="ParallaxCiel" type="Parallax2D" parent="Sol0" unique_id=1493967090]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Ciel" type="Sprite2D" parent="Sol0/ParallaxCiel" unique_id=1761447842]
 position = Vector2(0, -5)
 texture = ExtResource("20_f1jbl")
 centered = false
 
-[node name="Montagne" type="Sprite2D" parent="Sol-0" unique_id=1519693231]
+[node name="ParallaxMontagne" type="Parallax2D" parent="Sol0" unique_id=1500681372]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Montagne" type="Sprite2D" parent="Sol0/ParallaxMontagne" unique_id=1519693231]
 texture = ExtResource("21_vaj68")
 centered = false
 
-[node name="Vegetation" type="Sprite2D" parent="Sol-0" unique_id=1602485830]
+[node name="ParallaxVegetation" type="Parallax2D" parent="Sol0" unique_id=1267639834]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Vegetation" type="Sprite2D" parent="Sol0/ParallaxVegetation" unique_id=1602485830]
 texture = ExtResource("22_i2p71")
 centered = false
 
-[node name="Arbres" type="Sprite2D" parent="Sol-0" unique_id=1133735891]
+[node name="Parallax2D" type="Parallax2D" parent="Sol0" unique_id=596034325]
+repeat_size = Vector2(1142, 0)
+
+[node name="Arbres" type="Sprite2D" parent="Sol0/Parallax2D" unique_id=1133735891]
 texture = ExtResource("23_xa8c5")
 centered = false
 
-[node name="Herbes" type="Sprite2D" parent="Sol-0" unique_id=1661265271]
+[node name="Herbes" type="Sprite2D" parent="Sol0" unique_id=1661265271]
 z_index = 4
 texture = ExtResource("20_e36ub")
 centered = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
+anchor_mode = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=978811652]
+color = Color(1, 1, 0.9063318, 1)
+energy = 0.0
+height = 1.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2083259477]
+color = Color(0.067905776, 0.26890782, 0.37182045, 1)

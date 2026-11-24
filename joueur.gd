@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
+const RUNFACTOR = 4.0
 
 var moving : bool = false
 
@@ -81,6 +82,8 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor(): #FIXME : doublon avec test de début de func
 				# On avance volontairement
 				velocity.x = direction * SPEED
+				if Input.is_action_pressed("run"):
+					velocity.x *= RUNFACTOR
 				if not %AnimatedSprite.is_playing():
 					action = ACT.WALK
 					%AnimatedSprite.play("walk")
@@ -102,7 +105,9 @@ func _physics_process(delta: float) -> void:
 		elif direction > 0:
 			change_position(STAND.TORIGHT)
 	move_and_slide()
-	if is_on_floor() : printstatus()
+	if is_on_floor() :
+		pass
+		#printstatus()
 	
 	if is_on_floor() and action == ACT.JUMP :
 		# On vient d'aterrir
@@ -219,7 +224,7 @@ func change_position(to : STAND):
 		###moving = true #FIXME ?!? quand passe-t-on en moving ? quand l'animation est finie
 		
 	else:
-		printstatus()
+		#printstatus()
 		changing = true 
 		# FIXME : on ne doit jamais arriver là
 

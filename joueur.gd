@@ -21,6 +21,9 @@ var walkjumping : bool = false
 var action : ACT = ACT.STOP
 var actionto : ACT = ACT.STOP
 
+## Signal indiquant que le personnage a pris un objet
+signal taken
+
 func printstatus():
 		print("from ",str(from))
 		print("action ",str(action), " to ", actionto)
@@ -32,6 +35,7 @@ func printstatus():
 		print ("-------------------------")
 	
 func _input(event : InputEvent):
+	pass
 	if event.is_action_pressed("debug"):
 		printstatus()
 
@@ -280,6 +284,10 @@ func move_walkjump():
 		STAND.TORIGHT :
 			change_position(STAND.JUMPRIGHT)
 			
+
+func take(objet : Area2D):
+	print("took ",objet.name)
+	taken.emit(objet)
 
 func change_action(to: ACT, inter: bool = false):
 	if action == to:

@@ -1,13 +1,15 @@
 extends Node2D
 
 @onready var cam : Camera2D = $Camera2D
+@onready var ui : Control = $Camera2D/UI
 
 var reachcenter : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$CanvasModulate.color = Color.WHITE
-	pass # Replace with function body.
+	$CanvasJourNuit.color = Color.WHITE
+	$CanvasJourNuit.show()
+	$Perso.taken.connect(objecttaken.bind())
 
 func showinfoplayer(val = null) :
 	if val != null :
@@ -16,7 +18,12 @@ func showinfoplayer(val = null) :
 		$Perso/Label1.text = "%f" % [$Perso.global_position.x ]
 		$Perso/Label2.text = "%f" % [cam.position.x]
 		$Perso/Label3.text = "%f" % [cam.get_screen_center_position().x ]
+
+func objecttaken(element : Area2D):
+	ui.addtoinventory(element)
 	
+func objectuse():
+	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	movecamera()
@@ -56,7 +63,7 @@ func changelight():
 		var fr : float =  1.0 - factor*(1.0-NIGHTCOLOR.r)
 		var fg : float =  1.0 - factor*(1.0-NIGHTCOLOR.g)
 		var fb : float =  1.0 - factor*(1.0-NIGHTCOLOR.b)
-		$CanvasModulate.color = Color(fr,fg,0.8*fb,1.0)
+		$CanvasJourNuit.color = Color(fr,fg,0.8*fb,1.0)
 		showinfoplayer(fr)
 	pass
 

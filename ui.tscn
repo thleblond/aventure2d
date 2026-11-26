@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cnqlv4pa3dmql" path="res://ui.gd" id="1_fyqef"]
 [ext_resource type="Texture2D" uid="uid://b5es7erhrtvup" path="res://resources/sprites/objets_atlas.tres" id="2_m6e0p"]
-[ext_resource type="Shape2D" uid="uid://bijidx0sgvsd2" path="res://resources/sprites/new_circle_shape_2d.tres" id="3_27fn8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hve3p"]
 
@@ -11,6 +10,9 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_cju3x"]
 atlas = ExtResource("2_m6e0p")
 region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyfee"]
+radius = 20.0
 
 [node name="UI" type="PanelContainer" unique_id=911893994]
 offset_right = 1142.0
@@ -54,4 +56,4 @@ expand_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList/TextureRect2/Area2D" unique_id=1477536390]
 position = Vector2(32, 32)
-shape = ExtResource("3_27fn8")
+shape = SubResource("CircleShape2D_lyfee")

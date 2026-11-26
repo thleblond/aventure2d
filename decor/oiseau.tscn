@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c4hd8d6gk0p41"]
+
+[ext_resource type="Script" uid="uid://ceyi38hbq2bc" path="res://decor/oiseau.gd" id="1_qkluw"]
+[ext_resource type="Texture2D" uid="uid://pn3jbyuehef7" path="res://resources/sprites/oiseau0000.png" id="1_ywi6y"]
+[ext_resource type="Texture2D" uid="uid://cha1l8f2vl8w0" path="res://resources/sprites/oiseau0001.png" id="2_qkluw"]
+[ext_resource type="Texture2D" uid="uid://i8bsfffiriuv" path="res://resources/sprites/oiseau0002.png" id="3_fbj33"]
+[ext_resource type="Texture2D" uid="uid://ccj7d42mhs8mx" path="res://resources/sprites/oiseau0003.png" id="4_m0nog"]
+[ext_resource type="Texture2D" uid="uid://diw7s6uenf15e" path="res://resources/sprites/oiseau0004.png" id="5_ykpnr"]
+[ext_resource type="Texture2D" uid="uid://cx2r2a07psvxr" path="res://resources/sprites/oiseau0005.png" id="6_2skrj"]
+[ext_resource type="Texture2D" uid="uid://biks1epcf81be" path="res://resources/sprites/oiseau0006.png" id="7_ghfk5"]
+[ext_resource type="Texture2D" uid="uid://bufsnx0axdlfu" path="res://resources/sprites/oiseau0007.png" id="8_sp7u2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ywi6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qkluw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fbj33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m0nog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ykpnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2skrj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ghfk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_sp7u2")
+}],
+"loop": 1,
+"name": &"vol",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
+radius = 4.0
+height = 18.0
+
+[node name="Oiseau" type="CharacterBody2D" unique_id=1196283160]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_qkluw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2066755610]
+sprite_frames = SubResource("SpriteFrames_vpl4w")
+animation = &"vol"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=81842775]
+position = Vector2(0, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vpl4w")

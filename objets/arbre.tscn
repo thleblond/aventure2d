@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b4cc31j5fk5tk"]
+
+[ext_resource type="Script" uid="uid://b3jyucbmpy5c2" path="res://objets/porte.gd" id="1_s11th"]
+[ext_resource type="Texture2D" uid="uid://cq1xsnom0s8" path="res://resources/sprites/porte.png" id="2_57nkj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
+size = Vector2(26, 28)
+
+[node name="Porte" type="Area2D" unique_id=1160531194 groups=["action"]]
+script = ExtResource("1_s11th")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]
+texture = ExtResource("2_57nkj")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]
+position = Vector2(-7, 4)
+shape = SubResource("RectangleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=2045458573]
+offset_top = -26.0
+offset_right = 44.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Ouvre-moi"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

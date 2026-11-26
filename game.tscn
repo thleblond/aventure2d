@@ -86,3 +86,9 @@ scale = Vector2(2, 2)
 
 [node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
 position = Vector2(825, 545)
+
+[node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

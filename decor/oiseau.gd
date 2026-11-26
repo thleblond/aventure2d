@@ -14,7 +14,7 @@ var cam : Camera2D :
 	
 func _init():
 	direction = randi_range(0,1)*2-1
-	velocity = Vector2(direction*SPEED,0)
+	velocity = Vector2(direction*SPEED,0)*randf_range(0.8,1.2)
 	
 func _ready():
 	$AnimatedSprite2D.play()

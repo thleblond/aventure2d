@@ -5,6 +5,13 @@ extends Node2D
 
 var reachcenter : bool = false
 
+var saisons : Dictionary
+
+func _init():
+	saisons[0] = "res://resources/sprites/decor0000.png"
+	saisons[2000] = "res://resources/sprites/decor0005.png"
+	saisons[4000] = "res://resources/sprites/decor0000.png"
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CanvasJourNuit.color = Color.WHITE
@@ -76,6 +83,15 @@ func addherbes():
 		return
 	var newsprite : Sprite2D = refsprite.duplicate()
 	newsprite.position = refsprite.position + nbherbesprites*Vector2(spritelength,0)
+	var png : String = saisons[0]
+	var saisonskeys =saisons.keys()
+	saisonskeys.sort()
+	saisonskeys.reverse()
+	for pos in saisonskeys:
+		if newsprite.position.x > pos :
+			png = saisons[pos]
+			break
+	newsprite.texture = load(png)
 	nbherbesprites += 1
 	$Sol0.add_child(newsprite)
 	$Sol0/CollisionShape.shape.size.x = spritelength * nbherbesprites

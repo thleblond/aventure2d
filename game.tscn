@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://vn03jmviwyee" path="res://objets/porte.tscn" id="10_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
@@ -37,7 +39,7 @@ texture = ExtResource("20_f1jbl")
 centered = false
 
 [node name="ParallaxMontagne" type="Parallax2D" parent="Sol0" unique_id=1500681372]
-scroll_scale = Vector2(0.2, 1)
+scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(1142, 0)
 
 [node name="Montagne" type="Sprite2D" parent="Sol0/ParallaxMontagne" unique_id=1519693231]
@@ -45,7 +47,7 @@ texture = ExtResource("21_vaj68")
 centered = false
 
 [node name="ParallaxVegetation" type="Parallax2D" parent="Sol0" unique_id=1267639834]
-scroll_scale = Vector2(0.5, 1)
+scroll_scale = Vector2(0.8, 1)
 repeat_size = Vector2(1142, 0)
 
 [node name="Vegetation" type="Sprite2D" parent="Sol0/ParallaxVegetation" unique_id=1602485830]
@@ -78,14 +80,20 @@ height = 1.0
 [node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=2083259477]
 
 [node name="Cle" parent="." unique_id=279741529 instance=ExtResource("8_j5wjh")]
-position = Vector2(368, 558)
+position = Vector2(322, 558)
+
+[node name="Champignon" parent="." unique_id=1827017011 instance=ExtResource("11_215e1")]
+position = Vector2(612, 583)
+
+[node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("10_lc2xo")]
+position = Vector2(875, 582)
 
 [node name="Porte" parent="." unique_id=1160531194 instance=ExtResource("10_mfdv2")]
-position = Vector2(558, 539)
+position = Vector2(1483, 565)
 scale = Vector2(2, 2)
 
 [node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
-position = Vector2(825, 545)
+position = Vector2(467, 555)
 
 [node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
 wait_time = 2.0

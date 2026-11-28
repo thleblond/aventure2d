@@ -47,6 +47,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1088462744]
+visible = false
 z_index = 10
 layout_mode = 2
 texture = SubResource("AtlasTexture_cju3x")

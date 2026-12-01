@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ndjkkeeyq5ns"]
+
+[ext_resource type="Script" uid="uid://ib8qfst4q5be" path="res://inbag.gd" id="1_3o5ba"]
+
+[node name="InBag" type="TextureRect" unique_id=1576503094]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3o5ba")

@@ -8,17 +8,17 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func addtoinventory(element : Objet):
-	var textrect = element.toinventory()
-	textrect.gui_input.connect(on_element_gui_input.bind(),CONNECT_APPEND_SOURCE_OBJECT)
-	textrect.mouse_entered.connect(on_element_mouse_entered.bind(),CONNECT_APPEND_SOURCE_OBJECT)
-	textrect.mouse_exited.connect(on_element_mouse_exited.bind())
-	var area2d : Area2D = textrect.get_child(0)
+	var inbag : InBag = element.toinventory()
+	inbag.gui_input.connect(on_element_gui_input.bind(),CONNECT_APPEND_SOURCE_OBJECT)
+	inbag.mouse_entered.connect(on_element_mouse_entered.bind(),CONNECT_APPEND_SOURCE_OBJECT)
+	inbag.mouse_exited.connect(on_element_mouse_exited.bind())
+	var area2d : Area2D = inbag.get_area2d()
 	area2d.area_entered.connect(_on_area_entered.bind())
 	area2d.area_exited.connect(_on_area_exited.bind())
-	%InventoryList.add_child(textrect)
+	%InventoryList.add_child(inbag)
 	inventory.set(element.name,element)
 	
-func removefrominventory(element : TextureRect):
+func removefrominventory(element : InBag):
 	%InventoryList.remove_child(element)
 	inventory.erase(element.name)
 	print ("remove from inventory : ",element.name)

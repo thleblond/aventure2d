@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://vn03jmviwyee"]
 
 [ext_resource type="Script" uid="uid://b3jyucbmpy5c2" path="res://objets/porte.gd" id="1_o10j0"]
-[ext_resource type="Texture2D" uid="uid://cq1xsnom0s8" path="res://resources/sprites/porte.png" id="1_q8yru"]
+[ext_resource type="Texture2D" uid="uid://2apiwu2i15vx" path="res://resources/sprites/gros_atlas.tres" id="2_o10j0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80cx4"]
+atlas = ExtResource("2_o10j0")
+region = Rect2(42, 0, 42, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
 size = Vector2(26, 28)
@@ -10,7 +14,7 @@ size = Vector2(26, 28)
 script = ExtResource("1_o10j0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]
-texture = ExtResource("1_q8yru")
+texture = SubResource("AtlasTexture_80cx4")
 region_rect = Rect2(0, 0, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]

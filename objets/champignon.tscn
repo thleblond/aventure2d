@@ -10,8 +10,9 @@ region = Rect2(0, 32, 32, 32)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vpl4w"]
 radius = 17.0
 
-[node name="Champignon" type="Area2D" unique_id=279741529]
+[node name="Champignon" type="Area2D" unique_id=1944275164]
 script = ExtResource("1_mgdph")
+metadata/_custom_type_script = "uid://bdy03oa3okaus"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=246641877]
 texture = SubResource("AtlasTexture_hk7wf")

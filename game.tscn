@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://vn03jmviwyee" path="res://objets/porte.tscn" id="10_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
+[ext_resource type="PackedScene" uid="uid://5ln1mdvgbyp1" path="res://objets/bonhomme.tscn" id="14_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="14_215e1"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
@@ -26,7 +27,7 @@ region = Rect2(64, 0, 32, 32)
 script = ExtResource("1_eow3j")
 
 [node name="Perso" parent="." unique_id=77222200 groups=["perso"] instance=ExtResource("1_ryrav")]
-position = Vector2(16, 587)
+position = Vector2(138, 601)
 
 [node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
 
@@ -100,13 +101,16 @@ scale = Vector2(2, 2)
 [node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
 position = Vector2(467, 555)
 
+[node name="Bonhommme" parent="." unique_id=253881720 instance=ExtResource("14_7sc4i")]
+position = Vector2(971, 615)
+
 [node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
 wait_time = 2.0
 autostart = true
 
 [node name="Neige" type="CPUParticles2D" parent="." unique_id=1762886185]
 position = Vector2(600, 0)
-amount = 50
+amount = 100
 texture = SubResource("AtlasTexture_7sc4i")
 lifetime = 12.0
 randomness = 0.57

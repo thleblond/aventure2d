@@ -89,7 +89,7 @@ func _on_area_entered(area: Area2D) -> void:
 		print ("in droppable -- ",area)
 		# on est dans une zone de dépôt
 		droppable = true
-		dropzone = area # Ca peut être la porte par exemple
+		dropzone = area # Ca peut être la porte par exemple, ou le bonhomme de neige
 		pass # Replace with function body.
 
 func _on_area_exited(area: Area2D) -> void:

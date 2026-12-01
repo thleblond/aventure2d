@@ -6,14 +6,23 @@ extends Node2D
 var reachcenter : bool = false
 
 var saisons : Dictionary
+var saisonskeys : Array
+var saison_now : Dictionary
+var saison_next : Dictionary
 var window_width : int = 1142
+## Nombre de tableaux déjà remplis (par l'herbe)
+var nbgrounds = 1
 
 func _init():
 	get_property_list()
 	#TODO get window_width from property display/window/size/viewport_height
 	saisons[0] = {"res" : "res://resources/sprites/decor0000.png", "neige" : false }
-	saisons[window_width*2+1] = {"res" : "res://resources/sprites/decor0005.png", "neige" : true }
-	saisons[window_width*4+1] = {"res" : "res://resources/sprites/decor0000.png", "neige" : false }
+	saisons[1] = {"res" : "res://resources/sprites/decor0005.png", "neige" : true }
+	saisons[5] = {"res" : "res://resources/sprites/decor0000.png", "neige" : false }
+	# tableau des clés de saison, pour éviter le calcul à chaque _process
+	saisonskeys =saisons.keys()
+	saisonskeys.sort()
+	saisonskeys.reverse()
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -35,8 +44,22 @@ func objecttaken(element : Area2D):
 	
 func objectuse():
 	pass
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var posperso = int($Perso.position.x/window_width)
+	saison_now = saisons[0]
+	saison_next = saisons[0]
+	
+	for pos in saisonskeys:
+		if posperso >= pos :
+			saison_now = saisons[pos]
+			break
+	for pos in saisonskeys:
+		if (posperso+1) >= pos :
+			saison_next = saisons[pos]
+			break
+
 	movecamera()
 	changelight()
 
@@ -53,7 +76,9 @@ func movecamera():
 		#cam.position.x = (persopos.x - (center.x + winsize.x/6))*2 - 1
 		cam.position.x = persopos.x - winsize.x*2/3
 		#showinfoplayer()
-		addground() # Ici on n'utilise pas le parallax
+		if (cam.position.x - 1) / window_width >= nbgrounds - 1 :
+			addground() # Ici on n'utilise pas le parallax
+		
 	elif reachcenter and persopos.x < center.x - winsize.x/6 :
 		cam.position.x = persopos.x - winsize.x/3
 		pass
@@ -78,30 +103,18 @@ func changelight():
 		showinfoplayer(fr)
 	pass
 
-var nbherbesprites = 1
-
 func addground():
 	var refsprite = $Sol0/Herbes
-	var spritelength = refsprite.texture.get_size().x
-	if (cam.position.x - 1) / spritelength < nbherbesprites - 1 :
-		return
 	var newsprite : Sprite2D = refsprite.duplicate()
-	newsprite.position = refsprite.position + nbherbesprites*Vector2(spritelength,0)
-	var png : String = saisons[0]["res"]
-	var neige = false
-	var saisonskeys =saisons.keys()
-	saisonskeys.sort()
-	saisonskeys.reverse()
-	for pos in saisonskeys:
-		if newsprite.position.x > pos :
-			png = saisons[pos]["res"]
-			neige = saisons[pos]["neige"]
-			break
+	newsprite.position = refsprite.position + nbgrounds*Vector2(window_width,0)
+
+	var png : String = saison_next["res"]
+	var neige = saison_next["neige"]
 	newsprite.texture = load(png)
-	nbherbesprites += 1
+	nbgrounds += 1
 	$Sol0.add_child(newsprite)
-	$Sol0/CollisionShape.shape.size.x = spritelength * nbherbesprites
-	$Sol0/CollisionShape.position.x = spritelength * nbherbesprites / 2
+	$Sol0/CollisionShape.shape.size.x = window_width * nbgrounds
+	$Sol0/CollisionShape.position.x = window_width * nbgrounds / 2
 	
 	if neige :
 		$Neige.position.x = int(newsprite.position.x + window_width/2)
@@ -109,7 +122,6 @@ func addground():
 	else:
 		$Neige.emitting = false
 	
-
 func _on_timer_oiseau_timeout() -> void:
 	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
 	if randf() < 0.9 :

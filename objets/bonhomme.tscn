@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://5ln1mdvgbyp1"]
+
+[ext_resource type="Script" uid="uid://dwwoejj240ai8" path="res://objets/bonhomme.gd" id="1_v48u8"]
+[ext_resource type="Texture2D" uid="uid://ceavwosb62mgd" path="res://resources/sprites/gros.png" id="2_v48u8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65y51"]
+atlas = ExtResource("2_v48u8")
+region = Rect2(0, 0, 42, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
+size = Vector2(19.5, 27.5)
+
+[node name="Bonhommme" type="Area2D" unique_id=1160531194 groups=["action"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_v48u8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]
+position = Vector2(0, -32.5)
+texture = SubResource("AtlasTexture_65y51")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]
+position = Vector2(0, -30.5)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=2045458573]
+offset_left = 9.0
+offset_top = -66.0
+offset_right = 53.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 8
+text = "Casse-moi"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

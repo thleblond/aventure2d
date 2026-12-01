@@ -10,6 +10,7 @@ var dragged : bool = false
 var dropable : bool = false
 var dropzone : Node2D
 var startpos : Vector2
+@export var maxusage : int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

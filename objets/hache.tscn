@@ -12,6 +12,7 @@ radius = 17.0
 
 [node name="Hache" type="Area2D" unique_id=598834281]
 script = ExtResource("1_rnsrd")
+maxusage = 2
 metadata/_custom_type_script = "uid://bdy03oa3okaus"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=246641877]

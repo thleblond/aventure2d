@@ -10,7 +10,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 ## traitement d'une action après un drag'n drop
-func action(element : TextureRect):
+func action(element : InBag):
 	if element.get_meta("name") == "Hache" and incontact :  #FIXME
 		interaction()
 		return true

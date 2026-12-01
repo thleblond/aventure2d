@@ -86,10 +86,10 @@ height = 1.0
 [node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=2083259477]
 
 [node name="Cle" parent="." unique_id=279741529 instance=ExtResource("8_j5wjh")]
-position = Vector2(322, 558)
+position = Vector2(1096, 576)
 
 [node name="Champignon" parent="." unique_id=1827017011 instance=ExtResource("11_215e1")]
-position = Vector2(612, 583)
+position = Vector2(627, 590)
 
 [node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("10_lc2xo")]
 position = Vector2(875, 582)
@@ -99,7 +99,7 @@ position = Vector2(1483, 565)
 scale = Vector2(2, 2)
 
 [node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
-position = Vector2(467, 555)
+position = Vector2(398, 578)
 
 [node name="Bonhommme" parent="." unique_id=253881720 instance=ExtResource("14_7sc4i")]
 position = Vector2(971, 615)

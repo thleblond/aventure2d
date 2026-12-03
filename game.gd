@@ -121,7 +121,7 @@ func addground():
 		$Neige.emitting = true
 	else:
 		$Neige.emitting = false
-	
+
 func _on_timer_oiseau_timeout() -> void:
 	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
 	if randf() < 0.9 :
@@ -135,4 +135,17 @@ func _on_timer_oiseau_timeout() -> void:
 			if oiseau.global_position.x > cam.get_screen_center_position().x + 1000 or \
 			   oiseau.global_position.x < cam.get_screen_center_position().x - 1000 :
 				oiseau.queue_free()
-	pass # Replace with function body.
+
+func _on_timer_milan_timeout() -> void:
+	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
+	if randf() < 0.5 :
+		var tscn : Resource = load("res://objets/milan.tscn")
+		var milan = tscn.instantiate()
+		milan.cam = get_viewport().get_camera_2d()
+		self.add_child(milan)
+		
+	for milan in get_children() :
+		if milan is Milan :
+			if milan.global_position.x > cam.get_screen_center_position().x + 1000 or \
+			   milan.global_position.x < cam.get_screen_center_position().x - 1000 :
+				milan.queue_free()

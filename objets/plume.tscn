@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://hkq0issr4chs"]
+
+[ext_resource type="Script" uid="uid://bdy03oa3okaus" path="res://objets/objet.gd" id="1_o3rum"]
+[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_fophy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b5kr"]
+atlas = ExtResource("2_fophy")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vpl4w"]
+radius = 17.0
+
+[node name="Plume" type="Area2D" unique_id=598834281]
+script = ExtResource("1_o3rum")
+maxusage = 2
+vmax = 100.0
+metadata/_custom_type_script = "uid://bdy03oa3okaus"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246641877]
+texture = SubResource("AtlasTexture_2b5kr")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=496201592]
+position = Vector2(-4, -1)
+shape = SubResource("CircleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=1081494352]
+offset_top = -26.0
+offset_right = 44.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Prend-moi"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

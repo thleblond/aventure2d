@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://dq7mt3fn33otg"]
+
+[ext_resource type="Script" uid="uid://fso7fg68w3we" path="res://objets/milan.gd" id="1_pbax0"]
+[ext_resource type="Texture2D" uid="uid://b2g2kb45y0fm7" path="res://resources/sprites/milan0000.png" id="2_pbax0"]
+[ext_resource type="Texture2D" uid="uid://c2v6joiurd0pw" path="res://resources/sprites/milan0001.png" id="3_cl3d7"]
+[ext_resource type="Texture2D" uid="uid://djcjg87uhrfc6" path="res://resources/sprites/milan0002.png" id="4_1j8ur"]
+[ext_resource type="Texture2D" uid="uid://7xuaafxn0x82" path="res://resources/sprites/milan0003.png" id="5_13iwd"]
+[ext_resource type="Texture2D" uid="uid://86gg55t4imky" path="res://resources/sprites/milan0004.png" id="6_0md1q"]
+[ext_resource type="Texture2D" uid="uid://dln4x7wvwjo0j" path="res://resources/sprites/milan0005.png" id="7_0f006"]
+[ext_resource type="Texture2D" uid="uid://b1w7ol2ga255y" path="res://resources/sprites/milan0006.png" id="8_65jbw"]
+[ext_resource type="Texture2D" uid="uid://co7mmyu8irkte" path="res://resources/sprites/milan0007.png" id="9_nyqgg"]
+[ext_resource type="Texture2D" uid="uid://dfksibl2btcwt" path="res://resources/sprites/milan0008.png" id="10_40ejo"]
+[ext_resource type="Texture2D" uid="uid://eom6ofidkapv" path="res://resources/sprites/milan0009.png" id="11_07po0"]
+[ext_resource type="Texture2D" uid="uid://ct5a4nlyyyhe2" path="res://resources/sprites/milan0010.png" id="12_0tfpl"]
+[ext_resource type="Texture2D" uid="uid://pq2cbmiw0lxs" path="res://resources/sprites/milan0011.png" id="13_pl7xp"]
+[ext_resource type="Texture2D" uid="uid://cakb538psaaqh" path="res://resources/sprites/milan0013.png" id="14_07po0"]
+[ext_resource type="Texture2D" uid="uid://dsoatjmc71v0x" path="res://resources/sprites/milan0014.png" id="15_0tfpl"]
+[ext_resource type="Texture2D" uid="uid://c0x5cp1t53fnq" path="res://resources/sprites/milan0015.png" id="16_pl7xp"]
+[ext_resource type="Texture2D" uid="uid://cqi15g6xgwvmq" path="res://resources/sprites/milan0016.png" id="17_euc75"]
+[ext_resource type="Texture2D" uid="uid://dsqgw4jeb8x6j" path="res://resources/sprites/milan0017.png" id="18_lqs3s"]
+[ext_resource type="Texture2D" uid="uid://q8x8acit1dy" path="res://resources/sprites/milan0018.png" id="19_w161c"]
+[ext_resource type="Texture2D" uid="uid://dovhf0ykyu50g" path="res://resources/sprites/milan0019.png" id="20_knndi"]
+[ext_resource type="Texture2D" uid="uid://brcg5snvv6sji" path="res://resources/sprites/milan0020.png" id="21_6c6p6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pbax0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cl3d7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1j8ur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_13iwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0md1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0f006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_65jbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nyqgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_40ejo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_07po0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0tfpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_pl7xp")
+}],
+"loop": 1,
+"name": &"vol",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0pgee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_07po0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_0tfpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_pl7xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_euc75")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_euc75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_lqs3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_w161c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_knndi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_6c6p6")
+}],
+"loop": 0,
+"name": &"vanish",
+"speed": 5.0
+}]
+
+[node name="Milan" type="CharacterBody2D" unique_id=1196283160 groups=["action"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_pbax0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2066755610]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_vpl4w")
+animation = &"vol"
+frame = 7
+frame_progress = 0.14639327
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=81842775]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vpl4w")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1193463233 groups=["action"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=42917973]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vpl4w")
+
+[node name="ExplodeSprite2D" type="AnimatedSprite2D" parent="." unique_id=769324754]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_0pgee")
+animation = &"vanish"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_exited"]
+[connection signal="animation_finished" from="ExplodeSprite2D" to="." method="_on_explode_finished"]

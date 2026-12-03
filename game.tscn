@@ -108,6 +108,10 @@ position = Vector2(971, 615)
 wait_time = 2.0
 autostart = true
 
+[node name="TimerMilan" type="Timer" parent="." unique_id=1634599484]
+wait_time = 4.0
+autostart = true
+
 [node name="Neige" type="CPUParticles2D" parent="." unique_id=1762886185]
 position = Vector2(600, 0)
 amount = 100
@@ -125,3 +129,4 @@ angular_velocity_min = -40.0
 angular_velocity_max = 40.0
 
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]
+[connection signal="timeout" from="TimerMilan" to="." method="_on_timer_milan_timeout"]

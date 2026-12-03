@@ -64,7 +64,7 @@ func on_element_mouse_exited():
 		#element = null
 
 var droppable : bool = false
-var dropzone : Node2D #FIXME
+var dropzone : CollisionObject2D  # peut être un Area2D ou un Physics
 
 func on_gui_input(event : InputEvent):
 	if event is InputEventMouseButton :
@@ -76,16 +76,9 @@ func on_gui_input(event : InputEvent):
 			dragging = false
 			# On a relaché le drag, que faut-il faire ?
 			if droppable :
-				var result = dropzone.action(self)
-				if result :
-					# On retire l'objet de l'inventaire
-					discard()
-					on_inbag_used.emit(self)
-				else:
-					discard()
+				call_action(dropzone)
 			else:
 				discard()
-			
 	elif event is InputEventMouseMotion and dragging :
 		var motionevent : InputEventMouseMotion = event as InputEventMouseMotion
 		#print (motionevent.global_position, " versus ",element.global_position)
@@ -94,6 +87,20 @@ func on_gui_input(event : InputEvent):
 		self.global_position += motionevent.screen_relative
 		pass
 
+func call_action(objet : CollisionObject2D):
+	var actionnable : CollisionObject2D = objet
+	if actionnable.has_method("action") :
+		if actionnable.action(self) :
+			# On retire l'objet de l'inventaire
+			discard()
+			on_inbag_used.emit(self)
+		else:
+			discard()
+	else :
+		actionnable = objet.get_parent()
+		if actionnable != null :
+			call_action(actionnable)
+		# else on va finir par sortir définitivement de la fonction
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("action"):

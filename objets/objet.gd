@@ -12,6 +12,8 @@ var dropzone : Node2D
 var startpos : Vector2
 @export var maxusage : int = 1
 
+@export var vmax : float = 0.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Label.hide()
@@ -45,3 +47,18 @@ func _on_body_exited(abody: Node2D) -> void:
 		catchable = false
 		body = null
 		$Label.hide()
+
+const GROUND_POSITION_Y = 580.0
+var velocity : Vector2 = Vector2.ZERO
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if vmax != 0.0 and position.y < GROUND_POSITION_Y :
+		velocity.x = randf_range(-5.0,5.0)
+		velocity.y += get_gravity() * delta
+		if velocity.y > vmax :
+			velocity.y = vmax
+		position.y = min(position.y + velocity.y * delta, GROUND_POSITION_Y) 
+		position.x = position.x + velocity.x * delta
+		#print (velocity.y, " --> ", position.y)
+	else:
+		position.y = GROUND_POSITION_Y

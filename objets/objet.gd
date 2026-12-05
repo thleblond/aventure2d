@@ -1,6 +1,8 @@
 extends Area2D
 class_name Objet
 
+var inbagtscn = preload("res://inbag.tscn")
+
 @export var autocatch : bool = false
 var catchable : bool = false
 var body : CharacterBody2D = null
@@ -22,8 +24,8 @@ func _ready() -> void:
 func get_sprite():
 	return $Sprite2D
 
-func toinventory() -> TextureRect:
-	var inbag = InBag.new()
+func toinventory() -> InBag:
+	var inbag : InBag = inbagtscn.instantiate()
 	inbag.create(self)
 	return inbag
 

@@ -1,7 +1,6 @@
-extends TextureRect
+extends CenterContainer
 class_name InBag
 
-var _area2d : Area2D
 var _label : Label
 var maxusage : int 
 
@@ -11,57 +10,43 @@ signal on_inbag_used
 func create(from : Objet) ->void:
 	var sprite : Sprite2D = from.get_sprite()
 	
-	self.texture = AtlasTexture.new()
-	self.texture.atlas = sprite.texture.atlas
-	self.texture.region = sprite.texture.region
-	self.size_flags_horizontal = TextureRect.SizeFlags.SIZE_FILL
-	self.expand_mode = TextureRect.EXPAND_FIT_HEIGHT
-	self.z_index = 10
-	self.set_meta("name",from.name)
+	$IconRect.texture = sprite.texture.duplicate()
+	$IconRect.texture.region = sprite.texture.region
+	#$IconRect.size_flags_horizontal = TextureRect.SizeFlags.SIZE_FILL
+	#$IconRect.expand_mode = TextureRect.EXPAND_FIT_HEIGHT
+	z_index = 10
+	set_meta("name",from.name)
 	
 	self.maxusage = from.maxusage
 	
-	_area2d = Area2D.new()
-	_area2d.position = Vector2(32,32) #TODO : calcul ?
-	_area2d.area_entered.connect(_on_area_entered.bind())
-	_area2d.area_exited.connect(_on_area_exited.bind())
-	
-	var collision : CollisionShape2D
-	collision = CollisionShape2D.new()
-	
-	var shape = CircleShape2D.new()
-	shape.radius = 20.0
-	
-	collision.shape = shape
-	_area2d.add_child(collision)
-	self.add_child(_area2d)
-	
-	_label = Label.new()
+	if _label == null : _label = $LabelContainer/Label # car create peut être appelé avant le ready
 	_label.text = from.name
-	self.add_child(_label)
-	_label.hide()
 	
-	self.mouse_entered.connect(on_element_mouse_entered.bind())
-	self.mouse_exited.connect(on_element_mouse_exited.bind())
-	self.gui_input.connect(on_gui_input.bind())
-
+	$SelectRect.hide()
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_label = $LabelContainer/Label
+	_label.hide()
+	$SelectRect.hide()
+	print ($IconRect.texture)
 
 var dragging = false
 var startpos : Vector2
 
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
-	#print ("entered ", self)
-	_label.show()
-	pass
+	if not dragging :
+		#print ("entered ", self)
+		$SelectRect.show()
+		_label.show()
 
 func on_element_mouse_exited():
-	_label.hide()
-	#if not dragging :
-		##print ("exited")
-		#element = null
+	if not dragging :
+		$SelectRect.hide()
+		_label.hide()
+		#print ("exited")
+		#if not dragging :
+			#element = null
 
 var droppable : bool = false
 var dropzone : CollisionObject2D  # peut être un Area2D ou un Physics
@@ -71,6 +56,8 @@ func on_gui_input(event : InputEvent):
 		var mouseevent : InputEventMouseButton = event as InputEventMouseButton
 		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
 			dragging = true
+			_label.hide()
+			$SelectRect.hide()
 			startpos = position
 		elif not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :
 			dragging = false
@@ -108,12 +95,10 @@ func _on_area_entered(area: Area2D) -> void:
 		# on est dans une zone de dépôt
 		droppable = true
 		dropzone = area # Ca peut être la porte par exemple, ou le bonhomme de neige
-		pass # Replace with function body.
 
 func _on_area_exited(area: Area2D) -> void:
 	print ("out droppable ",area)
 	droppable = false
-	pass # Replace with function body.
 
 func discard():
 	self.position = startpos

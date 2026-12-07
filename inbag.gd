@@ -90,7 +90,7 @@ func call_action(objet : CollisionObject2D):
 		# else on va finir par sortir définitivement de la fonction
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("action"):
+	if area.is_in_group("action") and dragging:
 		print ("in droppable -- ",area)
 		# on est dans une zone de dépôt
 		droppable = true

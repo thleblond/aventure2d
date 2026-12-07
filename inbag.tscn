@@ -68,5 +68,7 @@ text = "do it too long, too long"
 horizontal_alignment = 2
 
 [connection signal="gui_input" from="." to="." method="on_gui_input"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_exited"]
 [connection signal="mouse_entered" from="IconRect" to="." method="on_element_mouse_entered"]
 [connection signal="mouse_exited" from="IconRect" to="." method="on_element_mouse_exited"]

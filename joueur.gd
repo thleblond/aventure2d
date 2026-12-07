@@ -23,6 +23,7 @@ var actionto : ACT = ACT.STOP
 
 ## Signal indiquant que le personnage a pris un objet
 signal taken
+signal inventaire_keypad
 
 func printstatus():
 		print("from ",str(from))
@@ -33,15 +34,17 @@ func printstatus():
 		print("stoping ",stoping)
 		if is_on_floor() : print("  on floor ")
 		print ("-------------------------")
-	
-func _input(event : InputEvent):
-	pass
-	if event.is_action_pressed("debug"):
-		printstatus()
 
 func _ready():
 	%AnimatedSprite.play("default")
-	
+
+func _input(event : InputEvent):
+	if event.is_action_pressed("debug"):
+		printstatus()
+	elif event.is_action_pressed("inventaire"):
+		# C'est pas joli, mais on n'a pas réussi à catcher les inputs dans game
+		inventaire_keypad.emit()
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

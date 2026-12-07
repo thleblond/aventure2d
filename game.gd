@@ -30,6 +30,7 @@ func _ready() -> void:
 	$CanvasJourNuit.show()
 	$Neige.emitting = false
 	$Perso.taken.connect(objecttaken.bind())
+	$Perso.inventaire_keypad.connect(ui.goto_inventaire.bind())
 
 func showinfoplayer(val = null) :
 	if val != null :

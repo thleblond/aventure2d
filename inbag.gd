@@ -22,27 +22,34 @@ func create(from : Objet) ->void:
 	if _label == null : _label = $LabelContainer/Label # car create peut être appelé avant le ready
 	_label.text = from.name
 	
-	$SelectRect.hide()
+	hideselect()
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_label = $LabelContainer/Label
 	_label.hide()
-	$SelectRect.hide()
+	hideselect()
 	print ($IconRect.texture)
 
 var dragging = false
 var startpos : Vector2
 
+func showselect():
+	$SelectRect.show()
+	
+func hideselect():
+	$SelectRect.hide()
+	
+	
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
 	if not dragging :
 		#print ("entered ", self)
-		$SelectRect.show()
+		showselect()
 		_label.show()
 
 func on_element_mouse_exited():
 	if not dragging :
-		$SelectRect.hide()
+		hideselect()
 		_label.hide()
 		#print ("exited")
 		#if not dragging :
@@ -57,7 +64,7 @@ func on_gui_input(event : InputEvent):
 		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
 			dragging = true
 			_label.hide()
-			$SelectRect.hide()
+			hideselect()
 			startpos = position
 		elif not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :
 			dragging = false

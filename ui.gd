@@ -76,4 +76,11 @@ func _input(event : InputEvent):
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	for inbag in %InventoryList.get_children():
+		if inbag.position.y - %ScrollContainer.scroll_vertical < 0 :
+			inbag.hideicon()
+		elif inbag.position.y - %ScrollContainer.scroll_vertical > %ScrollContainer.size.y - inbag.size.y :
+			inbag.hideicon()
+		else:
+			inbag.showicon()
 	pass

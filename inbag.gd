@@ -38,7 +38,14 @@ func showselect():
 	
 func hideselect():
 	$SelectRect.hide()
+
+func showicon():
+	$Area2D.input_pickable = true
+	$IconRect.show()
 	
+func hideicon():
+	$Area2D.input_pickable = false
+	$IconRect.hide()
 	
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
 	if not dragging :

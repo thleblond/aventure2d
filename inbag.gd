@@ -29,7 +29,6 @@ func _ready() -> void:
 	_label = $LabelContainer/Label
 	_label.hide()
 	hideselect()
-	print ($IconRect.texture)
 
 var dragging = false
 var startpos : Vector2
@@ -51,9 +50,6 @@ func on_element_mouse_exited():
 	if not dragging :
 		hideselect()
 		_label.hide()
-		#print ("exited")
-		#if not dragging :
-			#element = null
 
 var droppable : bool = false
 var dropzone : CollisionObject2D  # peut être un Area2D ou un Physics
@@ -75,11 +71,9 @@ func on_gui_input(event : InputEvent):
 				discard()
 	elif event is InputEventMouseMotion and dragging :
 		var motionevent : InputEventMouseMotion = event as InputEventMouseMotion
-		#print (motionevent.global_position, " versus ",element.global_position)
 		
 		# Maintenant, ça dépend 
 		self.global_position += motionevent.screen_relative
-		pass
 
 func call_action(objet : CollisionObject2D):
 	var actionnable : CollisionObject2D = objet

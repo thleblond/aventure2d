@@ -26,6 +26,14 @@ region = Rect2(64, 0, 32, 32)
 [node name="Game" type="Node2D" unique_id=1594605043]
 script = ExtResource("1_eow3j")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
+z_index = 1
+anchor_mode = 0
+position_smoothing_speed = 20.0
+
+[node name="UI" parent="Camera2D" unique_id=911893994 instance=ExtResource("10_hve3p")]
+z_index = 9
+
 [node name="Perso" parent="." unique_id=77222200 groups=["perso"] instance=ExtResource("1_ryrav")]
 position = Vector2(138, 601)
 
@@ -71,12 +79,6 @@ centered = false
 z_index = 4
 texture = ExtResource("20_e36ub")
 centered = false
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
-anchor_mode = 0
-position_smoothing_speed = 20.0
-
-[node name="UI" parent="Camera2D" unique_id=911893994 instance=ExtResource("10_hve3p")]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=978811652]
 color = Color(1, 1, 0.9063318, 1)

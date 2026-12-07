@@ -35,19 +35,45 @@ func _on_element_body_exited(abody: Node2D) -> void:
 
 func position_in_ui(c : Control) -> Vector2:
 	if c == self : return Vector2.ZERO
+	var decale : Vector2
+	if c is ScrollContainer :
+		var scroll = c as ScrollContainer
+		decale = Vector2(scroll.scroll_horizontal,scroll.scroll_vertical)
 	return c.position + position_in_ui(c.get_parent())
 	
 var inventairemode : bool = false
+var inventaireselected : int = 0
 func goto_inventaire() -> bool:
-		if %InventoryList.get_child_count() == 0 :
-			return false
-		var inbag : InBag = %InventoryList.get_child(0)
-		inbag.showselect()
-		inventairemode = true
-		Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
-		return true
+	inventaireselected = 0
+	if %InventoryList.get_child_count() == 0 :
+		return false
+	var inbag : InBag = %InventoryList.get_child(0)
+	inventairemode = true
+	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+	return true
+
+func selectinbag(idx : int):
+	print ("selected : ",idx)
+	var inbag : InBag = %InventoryList.get_child(idx)
+	inventairemode = true
+	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+	inbag.grab_focus()
+	if idx > 6 :
+		%ScrollContainer.scroll_vertical += inbag.size.y
+	elif idx * inbag.size.y < %ScrollContainer.scroll_vertical : # FIXME
+		%ScrollContainer.scroll_vertical -= inbag.size.y
 		
-		
+func _input(event : InputEvent):
+	if Input.is_action_just_pressed("ui_down"):
+		if inventaireselected+1 >= %InventoryList.get_child_count() :
+			return
+		inventaireselected += 1
+		selectinbag(inventaireselected)
+	elif Input.is_action_just_pressed("ui_up"):
+		if inventaireselected == 0 : return
+		inventaireselected -= 1
+		selectinbag(inventaireselected)
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

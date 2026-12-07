@@ -39,7 +39,6 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
-tooltip_text = "tooltip text"
 texture = SubResource("AtlasTexture_xhlia")
 expand_mode = 4
 stretch_mode = 3
@@ -56,14 +55,16 @@ layout_mode = 2
 mouse_filter = 1
 
 [node name="Label" type="Label" parent="LabelContainer" unique_id=608128808]
+z_index = 20
 layout_mode = 0
 offset_left = -200.0
 offset_top = -17.0
 offset_right = -14.0
 offset_bottom = -3.0
 size_flags_horizontal = 8
+tooltip_text = "too long text"
 mouse_filter = 1
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "do it too long, too long"
 horizontal_alignment = 2
 

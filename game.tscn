@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
 [ext_resource type="PackedScene" uid="uid://5ln1mdvgbyp1" path="res://objets/bonhomme.tscn" id="14_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="14_215e1"]
+[ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="16_80cx4"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
@@ -91,10 +92,10 @@ height = 1.0
 position = Vector2(1096, 576)
 
 [node name="Champignon" parent="." unique_id=1827017011 instance=ExtResource("11_215e1")]
-position = Vector2(627, 596)
+position = Vector2(609, 594)
 
 [node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("10_lc2xo")]
-position = Vector2(875, 582)
+position = Vector2(895, 582)
 
 [node name="Porte" parent="." unique_id=1160531194 instance=ExtResource("10_mfdv2")]
 position = Vector2(1483, 565)
@@ -130,6 +131,10 @@ initial_velocity_min = 80.0
 initial_velocity_max = 100.0
 angular_velocity_min = -40.0
 angular_velocity_max = 40.0
+
+[node name="Place" parent="." unique_id=1269938662 instance=ExtResource("16_80cx4")]
+position = Vector2(1221, 633)
+scale = Vector2(1, 1)
 
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]
 [connection signal="timeout" from="TimerMilan" to="." method="_on_timer_milan_timeout"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnqlv4pa3dmql" path="res://ui.gd" id="1_fyqef"]
 [ext_resource type="PackedScene" uid="uid://ndjkkeeyq5ns" path="res://inbag.tscn" id="3_27fn8"]
+[ext_resource type="PackedScene" uid="uid://b2t5qnpq2lin" path="res://workplace.tscn" id="3_nltto"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hve3p"]
 
@@ -31,7 +32,7 @@ horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1791490809]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(32, 550)
+custom_minimum_size = Vector2(32, 590)
 custom_maximum_size = Vector2(650, -1)
 clip_contents = false
 layout_mode = 2
@@ -46,34 +47,51 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="InBag" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1456988325 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag2" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1593579736 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag3" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1782465147 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag4" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1972217905 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag5" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1466703807 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag6" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1772950095 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag7" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=899865327 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag8" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=211475295 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag9" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=160085451 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag10" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=1084884821 instance=ExtResource("3_27fn8")]
+visible = false
 layout_mode = 2
 
 [node name="InBag11" parent="MarginContainer/VBoxContainer/ScrollContainer/InventoryList" unique_id=87275789 instance=ExtResource("3_27fn8")]
+visible = false
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1140236778]
+layout_mode = 2
+
+[node name="Place" parent="CenterContainer" unique_id=312604391 instance=ExtResource("3_nltto")]
 layout_mode = 2

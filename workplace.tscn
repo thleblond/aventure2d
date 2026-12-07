@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b2t5qnpq2lin"]
+
+[ext_resource type="Texture2D" uid="uid://bxp4yp3ha4i1e" path="res://resources/sprites/place.png" id="1_2a0aw"]
+[ext_resource type="Script" uid="uid://dssluvo2764g2" path="res://workplace.gd" id="2_aqlwe"]
+[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_xlm1k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
+radius = 30.0
+height = 136.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpl4w"]
+atlas = ExtResource("2_xlm1k")
+region = Rect2(32, 64, 32, 32)
+
+[node name="TextureRect" type="TextureRect" unique_id=312604391]
+texture = ExtResource("1_2a0aw")
+script = ExtResource("2_aqlwe")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1812131976]
+position = Vector2(106, 65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=211517436]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vpl4w")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=966879322]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture = SubResource("AtlasTexture_vpl4w")
+
+[connection signal="gui_input" from="TextureRect" to="." method="_on_gui_input"]

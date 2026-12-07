@@ -31,6 +31,11 @@ func _ready() -> void:
 	$Neige.emitting = false
 	$Perso.taken.connect(objecttaken.bind())
 	$Perso.inventaire_keypad.connect(ui.goto_inventaire.bind())
+	ui.in_inventaire.connect(disableperso.bind())
+	$Place.ui = ui
+
+func disableperso(x: bool):
+	$Perso.hold = true
 
 func showinfoplayer(val = null) :
 	if val != null :

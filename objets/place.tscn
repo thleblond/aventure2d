@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cjxgwtgft3yvx"]
+
+[ext_resource type="Script" uid="uid://bn7wsomc2eb5f" path="res://objets/place.gd" id="1_lr65r"]
+[ext_resource type="Texture2D" uid="uid://bxp4yp3ha4i1e" path="res://resources/sprites/place.png" id="2_1as2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
+size = Vector2(77, 35.25)
+
+[node name="Place" type="Area2D" unique_id=1160531194 groups=["action"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_lr65r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]
+position = Vector2(0, -32.5)
+texture = ExtResource("2_1as2k")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]
+position = Vector2(2, -38.25)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=2045458573]
+offset_left = -83.5
+offset_top = -94.5
+offset_right = -39.5
+offset_bottom = -82.5
+theme_override_font_sizes/font_size = 8
+text = "Prépare des outils"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

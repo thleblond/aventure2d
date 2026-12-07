@@ -5,8 +5,11 @@ var inventory : Dictionary
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$CenterContainer/Place.hide()
 
+func showplace():
+	$CenterContainer/Place.show()
+	
 func addtoinventory(element : Objet):
 	var inbag : InBag = element.toinventory()
 	inbag.on_inbag_used.connect(use_inbag.bind())
@@ -41,23 +44,26 @@ func position_in_ui(c : Control) -> Vector2:
 		decale = Vector2(scroll.scroll_horizontal,scroll.scroll_vertical)
 	return c.position + position_in_ui(c.get_parent())
 	
+signal in_inventaire(start : bool)
 var inventairemode : bool = false
 var inventaireselected : int = 0
-func goto_inventaire() -> bool:
+func goto_inventaire(start : bool) -> bool:
 	inventaireselected = 0
 	if %InventoryList.get_child_count() == 0 :
 		return false
 	var inbag : InBag = %InventoryList.get_child(0)
 	inventairemode = true
 	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+	inbag.showselect()
+	in_inventaire.emit(true)
 	return true
 
 func selectinbag(idx : int):
-	print ("selected : ",idx)
+	#print ("selected : ",idx)
 	var inbag : InBag = %InventoryList.get_child(idx)
 	inventairemode = true
 	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
-	inbag.grab_focus()
+	inbag.hideselect()
 	if idx > 6 :
 		%ScrollContainer.scroll_vertical += inbag.size.y
 	elif idx * inbag.size.y < %ScrollContainer.scroll_vertical : # FIXME
@@ -77,9 +83,9 @@ func _input(event : InputEvent):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	for inbag in %InventoryList.get_children():
-		if inbag.position.y - %ScrollContainer.scroll_vertical < 0 :
+		if not inbag.dragging and inbag.position.y - %ScrollContainer.scroll_vertical < 0 :
 			inbag.hideicon()
-		elif inbag.position.y - %ScrollContainer.scroll_vertical > %ScrollContainer.size.y - inbag.size.y :
+		elif not inbag.dragging and inbag.position.y - %ScrollContainer.scroll_vertical > %ScrollContainer.size.y - inbag.size.y :
 			inbag.hideicon()
 		else:
 			inbag.showicon()

@@ -1,5 +1,10 @@
 extends CharacterBody2D
 
+var hold : bool :
+	set(value) :
+		hold = value
+	get():
+		return hold
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
@@ -55,13 +60,13 @@ func _physics_process(delta: float) -> void:
 		return #FIXME : il faut peut-être traiter quand même l'aterrissage ?
 		
 	var direction : float
-	if is_on_floor():
+	if is_on_floor() and not hold:
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
 		direction = Input.get_axis("left", "right")
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not hold:
 		#FIXME : check changing ?
 		if moving and direction != 0 :
 			change_action(ACT.WALKJUMP)

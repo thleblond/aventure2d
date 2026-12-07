@@ -82,6 +82,35 @@ func on_gui_input(event : InputEvent):
 		# Maintenant, ça dépend 
 		self.global_position += motionevent.screen_relative
 
+var joyspeed : Vector2
+func _input(event : InputEvent) -> void :
+	if event is InputEventJoypadButton :
+		var padevent : InputEventJoypadButton = event as InputEventJoypadButton
+		if $SelectRect.visible and \
+				( padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) \
+				and padevent.pressed :
+			dragging = true
+			joyspeed = Vector2.ZERO
+			_label.hide()
+			hideselect()
+			startpos = position
+		elif dragging and not padevent.pressed and \
+				(padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK  or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) :
+			dragging = false
+			# On a relaché le drag, que faut-il faire ?
+			if droppable :
+				call_action(dropzone)
+			else:
+				discard()
+	elif event is InputEventJoypadMotion and dragging :
+		var motionevent : InputEventJoypadMotion = event as InputEventJoypadMotion
+		print(motionevent)
+		if motionevent.axis == 0:
+			joyspeed.x = motionevent.axis_value
+		elif motionevent.axis == 1:
+			joyspeed.y = motionevent.axis_value
+
+
 func call_action(objet : CollisionObject2D):
 	var actionnable : CollisionObject2D = objet
 	if actionnable.has_method("action") :
@@ -105,7 +134,7 @@ func _on_area_entered(area: Area2D) -> void:
 		dropzone = area # Ca peut être la porte par exemple, ou le bonhomme de neige
 
 func _on_area_exited(area: Area2D) -> void:
-	print ("out droppable ",area)
+	#print ("out droppable ",area)
 	droppable = false
 
 func discard():
@@ -113,4 +142,8 @@ func discard():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if dragging and joyspeed != Vector2.ZERO :
+		self.global_position += joyspeed * 8 #TODO : constante
+		
+		#Input.warp_mouse(position)
 	pass

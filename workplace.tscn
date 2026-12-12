@@ -3,34 +3,176 @@
 [ext_resource type="Texture2D" uid="uid://bxp4yp3ha4i1e" path="res://resources/sprites/place.png" id="1_2a0aw"]
 [ext_resource type="Script" uid="uid://dssluvo2764g2" path="res://workplace.gd" id="2_aqlwe"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_xlm1k"]
+[ext_resource type="Texture2D" uid="uid://cgdk1pwhph6ri" path="res://resources/sprites/wizz0012.png" id="4_c6ys8"]
+[ext_resource type="Texture2D" uid="uid://v17cickimtnv" path="res://resources/sprites/wizz0013.png" id="5_j0j1o"]
+[ext_resource type="Texture2D" uid="uid://djbrs1obgfbhr" path="res://resources/sprites/wizz0014.png" id="6_rsiv6"]
+[ext_resource type="Texture2D" uid="uid://cvxq8sa56k815" path="res://resources/sprites/wizz0015.png" id="7_hnc0m"]
+[ext_resource type="Texture2D" uid="uid://6dt6iry6oglb" path="res://resources/sprites/wizz0016.png" id="8_566eo"]
+[ext_resource type="Texture2D" uid="uid://dd6ee4q46b18o" path="res://resources/sprites/wizz0017.png" id="9_7wgka"]
+[ext_resource type="Texture2D" uid="uid://cgrmhhogcuye5" path="res://resources/sprites/wizz0018.png" id="10_wj3mr"]
+[ext_resource type="Texture2D" uid="uid://bhbei3qmj7ii6" path="res://resources/sprites/wizz0019.png" id="11_dl8xd"]
+[ext_resource type="Texture2D" uid="uid://cbpmq6hgway3l" path="res://resources/sprites/wizz0020.png" id="12_v48gl"]
+[ext_resource type="Texture2D" uid="uid://57e7xfytm3h1" path="res://resources/sprites/wizz0021.png" id="13_x7pjr"]
+[ext_resource type="Texture2D" uid="uid://dllhup8yan5o8" path="res://resources/sprites/wizz0022.png" id="14_ihane"]
+[ext_resource type="Texture2D" uid="uid://chkxolfn6tyww" path="res://resources/sprites/wizz0023.png" id="15_ao8xn"]
+[ext_resource type="Texture2D" uid="uid://bnlc58ubg1ulx" path="res://resources/sprites/wizz0024.png" id="16_qmq0h"]
+[ext_resource type="Texture2D" uid="uid://k25b7cyysgyp" path="res://resources/sprites/wizz0000.png" id="17_6arm4"]
+[ext_resource type="Texture2D" uid="uid://hlt7hub27h0u" path="res://resources/sprites/wizz0001.png" id="18_rpnu3"]
+[ext_resource type="Texture2D" uid="uid://cq3xkas3ptruj" path="res://resources/sprites/wizz0002.png" id="19_qfulf"]
+[ext_resource type="Texture2D" uid="uid://betlif3wa6mmp" path="res://resources/sprites/wizz0003.png" id="20_0072g"]
+[ext_resource type="Texture2D" uid="uid://cj1ymfgsngi6n" path="res://resources/sprites/wizz0004.png" id="21_matqj"]
+[ext_resource type="Texture2D" uid="uid://kyuyeo5ngn13" path="res://resources/sprites/wizz0005.png" id="22_c660r"]
+[ext_resource type="Texture2D" uid="uid://c66bsg143dtmg" path="res://resources/sprites/wizz0006.png" id="23_yfthm"]
+[ext_resource type="Texture2D" uid="uid://ogdcw20v7c3c" path="res://resources/sprites/wizz0007.png" id="24_fb6uj"]
+[ext_resource type="Texture2D" uid="uid://bjupf5c6jtfel" path="res://resources/sprites/wizz0008.png" id="25_fj7ku"]
+[ext_resource type="Texture2D" uid="uid://v3po1mswd2ly" path="res://resources/sprites/wizz0009.png" id="26_od51i"]
+[ext_resource type="Texture2D" uid="uid://b4rkxa3vhvvew" path="res://resources/sprites/wizz0010.png" id="27_8fgoy"]
+[ext_resource type="Texture2D" uid="uid://bwcsvixo0xdry" path="res://resources/sprites/wizz0011.png" id="28_2oque"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vpl4w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
-radius = 30.0
-height = 136.0
+radius = 46.0
+height = 250.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vpl4w"]
 atlas = ExtResource("2_xlm1k")
 region = Rect2(32, 64, 32, 32)
 
-[node name="TextureRect" type="TextureRect" unique_id=312604391]
-texture = ExtResource("1_2a0aw")
+[sub_resource type="SpriteFrames" id="SpriteFrames_0pgee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_c6ys8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_j0j1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rsiv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hnc0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_566eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7wgka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wj3mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dl8xd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_v48gl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_x7pjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ihane")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ao8xn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qmq0h")
+}],
+"loop": 0,
+"name": &"unwizz",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_qmq0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6arm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rpnu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qfulf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_0072g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_matqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_c660r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_yfthm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_fb6uj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_fj7ku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_od51i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_8fgoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_2oque")
+}],
+"loop": 0,
+"name": &"wizz",
+"speed": 12.0
+}]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1658389266]
+offset_top = -50.0
+offset_right = 320.0
+offset_bottom = 190.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vpl4w")
 script = ExtResource("2_aqlwe")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1812131976]
-position = Vector2(106, 65)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=312604391]
+custom_minimum_size = Vector2(320, 240)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("1_2a0aw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=211517436]
+[node name="Area2D" type="Area2D" parent="TextureRect" unique_id=1812131976 groups=["action"]]
+position = Vector2(160, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Area2D" unique_id=211517436]
+position = Vector2(6.000004, -3)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vpl4w")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=966879322]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
+[node name="IconeClose" type="TextureRect" parent="." unique_id=966879322]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 0
 texture = SubResource("AtlasTexture_vpl4w")
 
-[connection signal="gui_input" from="TextureRect" to="." method="_on_gui_input"]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2099638626]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252140846]
+z_index = 1
+position = Vector2(173.5, 111)
+scale = Vector2(1.9, 1.68)
+sprite_frames = SubResource("SpriteFrames_0pgee")
+animation = &"wizz"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="area_entered" from="TextureRect/Area2D" to="." method="_on_area_entered"]
+[connection signal="area_exited" from="TextureRect/Area2D" to="." method="_on_area_exited"]
+[connection signal="gui_input" from="IconeClose" to="." method="_on_close_gui_input"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_finished"]

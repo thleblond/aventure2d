@@ -3,8 +3,12 @@ class_name InBag
 
 var _label : Label
 var maxusage : int 
+var movingback : bool = false
+# Contournement pas joli pour éviter l'apparition dans le SAc avant le déplacement
+var movingfrom : Vector2 = Vector2.ZERO
 
 signal on_inbag_used
+signal on_returned
 
 ## Creation de toute la structure de l'objet en inventaire à partir de l'Objet ramassé
 func create(from : Objet) ->void:
@@ -62,6 +66,9 @@ var droppable : bool = false
 var dropzone : CollisionObject2D  # peut être un Area2D ou un Physics
 
 func on_gui_input(event : InputEvent):
+	# On ignore les interactions si on est en moveback
+	if movingback : return
+	
 	if event is InputEventMouseButton :
 		var mouseevent : InputEventMouseButton = event as InputEventMouseButton
 		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
@@ -111,15 +118,16 @@ func _input(event : InputEvent) -> void :
 			joyspeed.y = motionevent.axis_value
 
 
-func call_action(objet : CollisionObject2D):
-	var actionnable : CollisionObject2D = objet
+func call_action(objet : Node):
+	var actionnable = objet
 	if actionnable.has_method("action") :
 		if actionnable.action(self) :
 			# On retire l'objet de l'inventaire
-			discard()
+			#discard()   FIXME
 			on_inbag_used.emit(self)
 		else:
-			discard()
+			#discard()  FIXME
+			pass
 	else :
 		actionnable = objet.get_parent()
 		if actionnable != null :
@@ -140,10 +148,36 @@ func _on_area_exited(area: Area2D) -> void:
 func discard():
 	self.position = startpos
 
+func moveback(from : Vector2):
+	#print ("-pos=",position)
+	global_position = from
+	#print ("+pos=",position)
+	movingfrom = position
+	movingback = true
+	firstmove = true
+	#print("moveback from ",movingfrom, " to ",Vector2.ZERO)
+
+const SPEED = 8.0*80
+
+var firstmove : bool = true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if dragging and joyspeed != Vector2.ZERO :
-		self.global_position += joyspeed * 8 #TODO : constante
+	if movingback :
+		if firstmove :
+			#print ("-pos=",position)
+			position = movingfrom
+			#print ("+pos=",position)
+			firstmove = false
 		
-		#Input.warp_mouse(position)
-	pass
+		var deplacement : float = SPEED * delta
+		if position == Vector2.ZERO or deplacement > (position).length() : # distance par rapport à ZERO
+			# On est arrivé
+			movingback = false
+			on_returned.emit()
+		else :
+			#print("--",position)
+			position -= (position).normalized() * deplacement
+			#print("++",position)
+	
+	elif dragging and joyspeed != Vector2.ZERO :
+		self.global_position += joyspeed * 8 #TODO : constante

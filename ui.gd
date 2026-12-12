@@ -1,21 +1,37 @@
 extends PanelContainer
 
 ## Dictionnaire des objets dans l'inventaire
-var inventory : Dictionary
+var workplace : Container
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$CenterContainer/Place.hide()
+	workplace = $CenterContainer/WorkPlace
+	workplace.back_to_inventory.connect(backtoinventory.bind())
+	workplace.new_in_inventory.connect(addtoinventory.bind())
+	hideworkplace()
 
-func showplace():
-	$CenterContainer/Place.show()
+func showworkplace():
+	workplace.show()
+	
+func hideworkplace():
+	workplace.hide()
 	
 func addtoinventory(element : Objet):
 	var inbag : InBag = element.toinventory()
 	inbag.on_inbag_used.connect(use_inbag.bind())
-	
+	inbag.on_returned.connect(returnininventory.bind(),CONNECT_APPEND_SOURCE_OBJECT)
 	%InventoryList.add_child(inbag)
-	inventory.set(element.name,element)
+
+## Démarre un déplacement de la position courante vers l'InventoryList
+func backtoinventory(inbag : InBag, gpos : Vector2):
+	#print(gpos, " in back")
+	%InventoryList.add_child(inbag)
+	print ("to pos : ",inbag.position)
+	inbag.moveback(gpos)
+
+func returnininventory(inbag):
+	%InventoryList.remove_child(inbag)
+	%InventoryList.add_child(inbag)
 
 func use_inbag(elt : InBag):
 	elt.maxusage -= 1
@@ -24,7 +40,6 @@ func use_inbag(elt : InBag):
 
 func removefrominventory(elt : InBag):
 	%InventoryList.remove_child(elt)
-	inventory.erase(elt.name)
 	print ("remove from inventory : ",elt.name)
 
 var body
@@ -38,7 +53,7 @@ func _on_element_body_exited(abody: Node2D) -> void:
 
 func position_in_ui(c : Control) -> Vector2:
 	if c == self : return Vector2.ZERO
-	var decale : Vector2
+	var decale : Vector2 # FIXME : inutile
 	if c is ScrollContainer :
 		var scroll = c as ScrollContainer
 		decale = Vector2(scroll.scroll_horizontal,scroll.scroll_vertical)
@@ -82,7 +97,9 @@ func _input(event : InputEvent):
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#Gestion supplémentaire de l'affichage des inbags dans le scrollcontainer
 	for inbag in %InventoryList.get_children():
+		if inbag.movingback : return
 		if not inbag.dragging and inbag.position.y - %ScrollContainer.scroll_vertical < 0 :
 			inbag.hideicon()
 		elif not inbag.dragging and inbag.position.y - %ScrollContainer.scroll_vertical > %ScrollContainer.size.y - inbag.size.y :

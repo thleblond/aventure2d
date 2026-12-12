@@ -27,7 +27,7 @@ func _on_body_exited(abody: Node2D) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("take") and incontact and body != null:
-		ui.showplace()
+		ui.showworkplace()
 
 var acting : bool = false
 var actor : Area2D

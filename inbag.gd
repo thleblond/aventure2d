@@ -4,7 +4,7 @@ class_name InBag
 var _label : Label
 var maxusage : int 
 var movingback : bool = false
-# Contournement pas joli pour éviter l'apparition dans le SAc avant le déplacement
+# Mémorisation de la position du inbag avant le 1er _process
 var movingfrom : Vector2 = Vector2.ZERO
 
 signal on_inbag_used

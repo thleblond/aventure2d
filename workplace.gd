@@ -1,12 +1,5 @@
 extends PanelContainer
 
-var constructions = {
-	"Soupe" : {"res" : "res://objets/soupe.tscn", "elts" : ["Champignon", "Fleur"] },
-	"Arme" : {"res" : "res://objets/plume.tscn", "elts" : ["Hache"] }
-}
-var building : bool = false
-var outilbuilt : String
-
 signal back_to_inventory(elt : InBag)
 signal new_in_inventory(elt : Objet)
 
@@ -15,9 +8,8 @@ func _ready() -> void:
 	%AnimatedSprite2D.hide()
 	pass # Replace with function body.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+var building : bool = false
+var outilbuilt : String
 
 func action(element : InBag) -> bool:
 	if building :
@@ -32,6 +24,11 @@ func action(element : InBag) -> bool:
 		%AnimatedSprite2D.play("wizz")
 		# et on attend la fin de l'animation wizz pour tranformer réellement
 	return false
+
+var constructions = {
+	"Soupe" : {"res" : "res://objets/soupe.tscn", "elts" : ["Champignon", "Fleur"] },
+	"Arme" : {"res" : "res://objets/plume.tscn", "elts" : ["Hache"] }
+}
 
 func checktransform() -> String:
 	for outil in constructions.keys() :
@@ -105,5 +102,10 @@ func _on_animated_finished() -> void:
 	else:
 		# fin du unwizz
 		# on renvoie ce qui reste dans le bag
-		%AnimatedSprite2D.hide()
 		reset()
+		%AnimatedSprite2D.hide()
+		hide()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass

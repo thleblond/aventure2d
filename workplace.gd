@@ -12,7 +12,7 @@ signal new_in_inventory(elt : Objet)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$AnimatedSprite2D.hide()
+	%AnimatedSprite2D.hide()
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,8 +28,8 @@ func action(element : InBag) -> bool:
 	outilbuilt = checktransform()
 	if outilbuilt != "" :
 		building = true
-		$AnimatedSprite2D.show()
-		$AnimatedSprite2D.play("wizz")
+		%AnimatedSprite2D.show()
+		%AnimatedSprite2D.play("wizz")
 		# et on attend la fin de l'animation wizz pour tranformer réellement
 	return false
 
@@ -100,10 +100,10 @@ func _on_animated_finished() -> void:
 		# fin du wizz
 		transform(outilbuilt)
 		building = false
-		$AnimatedSprite2D.play("unwizz")
+		%AnimatedSprite2D.play("unwizz")
 		# et on attend la fin du unwizz
 	else:
 		# fin du unwizz
 		# on renvoie ce qui reste dans le bag
-		$AnimatedSprite2D.hide()
+		%AnimatedSprite2D.hide()
 		reset()

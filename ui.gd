@@ -26,7 +26,7 @@ func addtoinventory(element : Objet):
 func backtoinventory(inbag : InBag, gpos : Vector2):
 	#print(gpos, " in back")
 	%InventoryList.add_child(inbag)
-	print ("to pos : ",inbag.position)
+	#print ("to pos : ",inbag.position)
 	inbag.moveback(gpos)
 
 func returnininventory(inbag):
@@ -106,4 +106,9 @@ func _process(delta: float) -> void:
 			inbag.hideicon()
 		else:
 			inbag.showicon()
-	pass
+
+	if Input.is_action_just_pressed("cheat"):
+		for i in ["baton", "plume", "hache", "fleur", "cle"]:
+			var tscn = load("res://objets/"+i+".tscn")
+			addtoinventory(tscn.instantiate())
+		workplace.show()

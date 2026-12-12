@@ -83,7 +83,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"unwizz",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -142,6 +142,8 @@ script = ExtResource("2_aqlwe")
 custom_minimum_size = Vector2(320, 240)
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 15)
 texture = ExtResource("1_2a0aw")
 
 [node name="Area2D" type="Area2D" parent="TextureRect" unique_id=1812131976 groups=["action"]]
@@ -163,16 +165,23 @@ texture = SubResource("AtlasTexture_vpl4w")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -20)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252140846]
-z_index = 1
+[node name="Control" type="Control" parent="." unique_id=1778662031]
+z_index = 2
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1252140846]
+unique_name_in_owner = true
+z_index = 100
 position = Vector2(173.5, 111)
 scale = Vector2(1.9, 1.68)
 sprite_frames = SubResource("SpriteFrames_0pgee")
-animation = &"wizz"
+animation = &"unwizz"
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="area_entered" from="TextureRect/Area2D" to="." method="_on_area_entered"]
 [connection signal="area_exited" from="TextureRect/Area2D" to="." method="_on_area_exited"]
 [connection signal="gui_input" from="IconeClose" to="." method="_on_close_gui_input"]
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_finished"]
+[connection signal="animation_finished" from="Control/AnimatedSprite2D" to="." method="_on_animated_finished"]

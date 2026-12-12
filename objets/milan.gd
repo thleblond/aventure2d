@@ -39,11 +39,11 @@ func _on_area_exited(area: Area2D) -> void:
 	pass # Replace with function body.
 
 ## traitement d'une action après un drag'n drop
-func action(element : InBag):
+func action(element : InBag) -> InBag.ActionResult:
 	if element.get_meta("name") == "Baton" and not exploding and not vanishing :
 		interaction()
-		return true
-	return false
+		return InBag.ActionResult.CONSUME
+	return InBag.ActionResult.NONE
 
 var exploding : bool = false
 var vanishing : bool = false

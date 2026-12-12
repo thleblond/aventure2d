@@ -6,11 +6,11 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 ## traitement d'une action après un drag'n drop
-func action(element : TextureRect):
+func action(element : TextureRect) -> InBag.ActionResult:
 	if element.get_meta("name") == "Cle" :
 		self.queue_free()
-		return true
-	return false
+		return InBag.ActionResult.CONSUME
+	return InBag.ActionResult.NONE
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

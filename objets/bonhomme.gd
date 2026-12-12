@@ -10,11 +10,11 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 ## traitement d'une action après un drag'n drop
-func action(element : InBag):
+func action(element : InBag) -> InBag.ActionResult:
 	if element.get_meta("name") == "Hache" and incontact :  #FIXME
 		interaction()
-		return true
-	return false
+		return InBag.ActionResult.CONSUME
+	return InBag.ActionResult.NONE
 
 func interaction():
 	disappearing = true

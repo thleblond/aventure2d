@@ -11,9 +11,10 @@ func _ready() -> void:
 var building : bool = false
 var outilbuilt : String
 
-func action(element : InBag) -> bool:
+func action(element : InBag) -> InBag.ActionResult:
 	if building :
-		return false # On est déjà en train d'agir FIXME valeur et controle retour
+		# On est déjà en train d'agir, on ignore
+		return InBag.ActionResult.NONE
 	
 	element.get_parent().remove_child(element)
 	$HBoxContainer.add_child(element)
@@ -23,7 +24,7 @@ func action(element : InBag) -> bool:
 		%AnimatedSprite2D.show()
 		%AnimatedSprite2D.play("wizz")
 		# et on attend la fin de l'animation wizz pour tranformer réellement
-	return false
+	return InBag.ActionResult.INUSE
 
 var constructions = {
 	"Soupe" : {"res" : "res://objets/soupe.tscn", "elts" : ["Champignon", "Fleur"] },
@@ -81,9 +82,6 @@ func _on_close_gui_input(event: InputEvent) -> void:
 			self.hide()
 			# et nettoyer ce qui a été posé
 			reset()
-
-func _on_gui_input(event: InputEvent) -> void:
-	pass
 
 func _on_area_entered(_area: Area2D) -> void:
 	#print(_area)

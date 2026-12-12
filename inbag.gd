@@ -10,6 +10,8 @@ var movingfrom : Vector2 = Vector2.ZERO
 signal on_inbag_used
 signal on_returned
 
+enum ActionResult { NONE, CONSUME, INUSE}
+
 ## Creation de toute la structure de l'objet en inventaire à partir de l'Objet ramassé
 func create(from : Objet) ->void:
 	var sprite : Sprite2D = from.get_sprite()
@@ -118,20 +120,21 @@ func _input(event : InputEvent) -> void :
 			joyspeed.y = motionevent.axis_value
 
 
-func call_action(objet : Node):
-	var actionnable = objet
+func call_action(actionnable : Node):
 	if actionnable.has_method("action") :
-		if actionnable.action(self) :
-			# On retire l'objet de l'inventaire
-			#discard()   FIXME
-			on_inbag_used.emit(self)
-		else:
-			#discard()  FIXME
-			pass
+		match actionnable.action(self) :
+			InBag.ActionResult.NONE :
+				discard()
+			InBag.ActionResult.CONSUME :
+				# On retire l'objet de l'inventaire
+				on_inbag_used.emit(self)
+			InBag.ActionResult.INUSE :
+				pass #FIXME ?
 	else :
-		actionnable = objet.get_parent()
-		if actionnable != null :
-			call_action(actionnable)
+		# On vérifie si l'action n'est pas portée par le parent
+		var parent = actionnable.get_parent()
+		if parent != null :
+			call_action(parent)
 		# else on va finir par sortir définitivement de la fonction
 
 func _on_area_entered(area: Area2D) -> void:

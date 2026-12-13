@@ -15,6 +15,7 @@ var startpos : Vector2
 @export var maxusage : int = 1
 
 @export var vmax : float = 0.0
+const VMAX_LIGHT = 150.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,7 +37,6 @@ func _process(delta: float) -> void:
 		body.take(self)
 		self.queue_free()
 	pass
-	
 
 func _on_body_entered(abody: Node2D) -> void:
 	if abody.is_in_group("perso"):
@@ -55,7 +55,8 @@ var velocity : Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if vmax != 0.0 and position.y < GROUND_POSITION_Y :
-		velocity.x = randf_range(-5.0,5.0)
+		if vmax < VMAX_LIGHT :
+			velocity.x = randf_range(-50.0,50.0)
 		velocity.y += get_gravity() * delta
 		if velocity.y > vmax :
 			velocity.y = vmax

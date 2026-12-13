@@ -130,7 +130,7 @@ animations = [{
 "speed": 12.0
 }]
 
-[node name="PanelContainer" type="PanelContainer" unique_id=1658389266]
+[node name="Workplace" type="PanelContainer" unique_id=1658389266]
 offset_top = -50.0
 offset_right = 320.0
 offset_bottom = 190.0
@@ -167,13 +167,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 
-[node name="Control" type="Control" parent="." unique_id=1778662031]
+[node name="Wizz" type="Control" parent="." unique_id=1778662031]
+visible = false
 z_index = 2
 layout_mode = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1252140846]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Wizz" unique_id=1252140846]
 unique_name_in_owner = true
-visible = false
 z_index = 100
 position = Vector2(173.5, 111)
 scale = Vector2(1.9, 1.68)
@@ -183,4 +183,4 @@ animation = &"unwizz"
 [connection signal="area_entered" from="TextureRect/Area2D" to="." method="_on_area_entered"]
 [connection signal="area_exited" from="TextureRect/Area2D" to="." method="_on_area_exited"]
 [connection signal="gui_input" from="IconeClose" to="." method="_on_close_gui_input"]
-[connection signal="animation_finished" from="Control/AnimatedSprite2D" to="." method="_on_animated_finished"]
+[connection signal="animation_finished" from="Wizz/AnimatedSprite2D" to="." method="_on_animated_finished"]

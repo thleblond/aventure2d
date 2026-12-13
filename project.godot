@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Simple 2D"
-run/main_scene="uid://cwd6fk4dhd1lf"
+run/main_scene="uid://hxnk7fdi5385"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

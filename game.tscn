@@ -1,140 +1,18 @@
-[gd_scene format=3 uid="uid://cwd6fk4dhd1lf"]
+[gd_scene format=3 uid="uid://hxnk7fdi5385"]
 
-[ext_resource type="Script" uid="uid://dn04jxrp43j3m" path="res://game.gd" id="1_eow3j"]
-[ext_resource type="PackedScene" uid="uid://y7n7n1rgwj57" path="res://perso.tscn" id="1_ryrav"]
-[ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
-[ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
-[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="10_hve3p"]
-[ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]
-[ext_resource type="PackedScene" uid="uid://vn03jmviwyee" path="res://objets/porte.tscn" id="10_mfdv2"]
-[ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
-[ext_resource type="PackedScene" uid="uid://5ln1mdvgbyp1" path="res://objets/bonhomme.tscn" id="14_7sc4i"]
-[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="14_215e1"]
-[ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="16_80cx4"]
-[ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
-[ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
-[ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
-[ext_resource type="Texture2D" uid="uid://bgvctn6qv3cnh" path="res://resources/sprites/decor0002.png" id="22_i2p71"]
-[ext_resource type="Texture2D" uid="uid://ct1ka8etwiloe" path="res://resources/sprites/decor0001.png" id="23_xa8c5"]
+[ext_resource type="Script" uid="uid://b1ps6fyx8ajl1" path="res://game.gd" id="1_eow3j"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
-size = Vector2(1151, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7sc4i"]
-atlas = ExtResource("14_215e1")
-region = Rect2(64, 0, 32, 32)
-
-[node name="Game" type="Node2D" unique_id=1594605043]
+[node name="Game" type="Node2D" unique_id=282634688]
 script = ExtResource("1_eow3j")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
-z_index = 1
-anchor_mode = 0
-position_smoothing_speed = 20.0
+[node name="UI" type="CenterContainer" parent="." unique_id=948374769]
+custom_minimum_size = Vector2(1142, 648)
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="UI" parent="Camera2D" unique_id=911893994 instance=ExtResource("10_hve3p")]
-z_index = 9
+[node name="Start" type="Button" parent="UI" unique_id=1079190841]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "START !"
 
-[node name="Perso" parent="." unique_id=77222200 groups=["perso"] instance=ExtResource("1_ryrav")]
-position = Vector2(138, 601)
-
-[node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
-
-[node name="CollisionShape" type="CollisionShape2D" parent="Sol0" unique_id=1053579343]
-position = Vector2(577, 607)
-shape = SubResource("RectangleShape2D_vpl4w")
-
-[node name="ParallaxCiel" type="Parallax2D" parent="Sol0" unique_id=1493967090]
-scroll_scale = Vector2(0.1, 1)
-repeat_size = Vector2(1142, 0)
-
-[node name="Ciel" type="Sprite2D" parent="Sol0/ParallaxCiel" unique_id=1761447842]
-position = Vector2(0, -5)
-texture = ExtResource("20_f1jbl")
-centered = false
-
-[node name="ParallaxMontagne" type="Parallax2D" parent="Sol0" unique_id=1500681372]
-scroll_scale = Vector2(0.3, 1)
-repeat_size = Vector2(1142, 0)
-
-[node name="Montagne" type="Sprite2D" parent="Sol0/ParallaxMontagne" unique_id=1519693231]
-texture = ExtResource("21_vaj68")
-centered = false
-
-[node name="ParallaxVegetation" type="Parallax2D" parent="Sol0" unique_id=1267639834]
-scroll_scale = Vector2(0.8, 1)
-repeat_size = Vector2(1142, 0)
-
-[node name="Vegetation" type="Sprite2D" parent="Sol0/ParallaxVegetation" unique_id=1602485830]
-texture = ExtResource("22_i2p71")
-centered = false
-
-[node name="Parallax2D" type="Parallax2D" parent="Sol0" unique_id=596034325]
-repeat_size = Vector2(1142, 0)
-
-[node name="Arbres" type="Sprite2D" parent="Sol0/Parallax2D" unique_id=1133735891]
-texture = ExtResource("23_xa8c5")
-centered = false
-
-[node name="Herbes" type="Sprite2D" parent="Sol0" unique_id=1661265271]
-z_index = 4
-texture = ExtResource("20_e36ub")
-centered = false
-
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=978811652]
-color = Color(1, 1, 0.9063318, 1)
-energy = 0.0
-height = 1.0
-
-[node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=2083259477]
-
-[node name="Cle" parent="." unique_id=279741529 instance=ExtResource("8_j5wjh")]
-position = Vector2(1096, 576)
-
-[node name="Champignon" parent="." unique_id=1827017011 instance=ExtResource("11_215e1")]
-position = Vector2(609, 594)
-
-[node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("10_lc2xo")]
-position = Vector2(895, 582)
-
-[node name="Porte" parent="." unique_id=1160531194 instance=ExtResource("10_mfdv2")]
-position = Vector2(1483, 565)
-scale = Vector2(2, 2)
-
-[node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
-position = Vector2(398, 585)
-scale = Vector2(2, 2)
-
-[node name="Bonhommme" parent="." unique_id=253881720 instance=ExtResource("14_7sc4i")]
-position = Vector2(971, 615)
-
-[node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
-wait_time = 2.0
-autostart = true
-
-[node name="TimerMilan" type="Timer" parent="." unique_id=1634599484]
-wait_time = 4.0
-autostart = true
-
-[node name="Neige" type="CPUParticles2D" parent="." unique_id=1762886185]
-position = Vector2(600, 0)
-amount = 100
-texture = SubResource("AtlasTexture_7sc4i")
-lifetime = 12.0
-randomness = 0.57
-emission_shape = 3
-emission_rect_extents = Vector2(600, 1)
-direction = Vector2(0, 1)
-spread = 1.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 80.0
-initial_velocity_max = 100.0
-angular_velocity_min = -40.0
-angular_velocity_max = 40.0
-
-[node name="Place" parent="." unique_id=1269938662 instance=ExtResource("16_80cx4")]
-position = Vector2(1221, 633)
-scale = Vector2(1, 1)
-
-[connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]
-[connection signal="timeout" from="TimerMilan" to="." method="_on_timer_milan_timeout"]
+[connection signal="pressed" from="UI/Start" to="." method="_on_start_pressed"]

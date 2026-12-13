@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b7p0c8e2r8qf1"]
+
+[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="1_wkxbi"]
+[ext_resource type="Texture2D" uid="uid://dsm8xfbx2g077" path="res://resources/sprites/grotte0004.png" id="2_26ifg"]
+[ext_resource type="Texture2D" uid="uid://cgqobb0t1it8q" path="res://resources/sprites/grotte0003.png" id="3_bwclf"]
+[ext_resource type="Texture2D" uid="uid://dkodasgwdh23f" path="res://resources/sprites/grotte0000.png" id="4_b76wi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cckc8"]
+size = Vector2(1151, 20)
+
+[node name="LevelGrotte" type="Node2D" unique_id=1911648084]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1643402080]
+z_index = 1
+anchor_mode = 0
+position_smoothing_speed = 20.0
+
+[node name="UI" parent="Camera2D" unique_id=911893994 instance=ExtResource("1_wkxbi")]
+visible = false
+z_index = 9
+
+[node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=1206316113]
+
+[node name="Sol0" type="StaticBody2D" parent="." unique_id=85207588]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Sol0" unique_id=37563393]
+position = Vector2(577, 607)
+shape = SubResource("RectangleShape2D_cckc8")
+
+[node name="ParallaxCiel" type="Parallax2D" parent="Sol0" unique_id=943565206]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Ciel" type="Sprite2D" parent="Sol0/ParallaxCiel" unique_id=452584444]
+position = Vector2(0, -5)
+texture = ExtResource("2_26ifg")
+centered = false
+
+[node name="ParallaxParoi" type="Parallax2D" parent="Sol0" unique_id=1091221356]
+scroll_scale = Vector2(0.9, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Paroi" type="Sprite2D" parent="Sol0/ParallaxParoi" unique_id=518791144]
+texture = ExtResource("3_bwclf")
+centered = false
+
+[node name="Terre" type="Sprite2D" parent="Sol0" unique_id=1655307089]
+z_index = 4
+texture = ExtResource("4_b76wi")
+centered = false

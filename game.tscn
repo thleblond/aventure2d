@@ -1,18 +1,28 @@
 [gd_scene format=3 uid="uid://hxnk7fdi5385"]
 
 [ext_resource type="Script" uid="uid://b1ps6fyx8ajl1" path="res://game.gd" id="1_eow3j"]
+[ext_resource type="PackedScene" uid="uid://y7n7n1rgwj57" path="res://perso.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=282634688]
 script = ExtResource("1_eow3j")
 
-[node name="UI" type="CenterContainer" parent="." unique_id=948374769]
+[node name="UIGame" type="CenterContainer" parent="." unique_id=948374769]
 custom_minimum_size = Vector2(1142, 648)
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Start" type="Button" parent="UI" unique_id=1079190841]
+[node name="Start" type="Button" parent="UIGame" unique_id=1079190841]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "START !"
 
-[connection signal="pressed" from="UI/Start" to="." method="_on_start_pressed"]
+[node name="Perso" parent="." unique_id=77222200 groups=["perso"] instance=ExtResource("2_e2o6t")]
+visible = false
+position = Vector2(138, 601)
+
+[node name="UILevel" parent="." unique_id=911893994 instance=ExtResource("3_feb5d")]
+visible = false
+z_index = 9
+
+[connection signal="pressed" from="UIGame/Start" to="." method="_on_start_pressed"]

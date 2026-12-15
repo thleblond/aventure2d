@@ -1,7 +1,11 @@
+@abstract
+class_name Level
 extends Node2D
 
 @onready var cam : Camera2D = $Camera2D
-@onready var ui : Control = $Camera2D/UI
+var ui : Control
+var joueur : CharacterBody2D
+var refspritesol : Sprite2D
 
 var reachcenter : bool = false
 
@@ -9,43 +13,74 @@ var saisons : Dictionary
 var saisonskeys : Array
 var saison_now : Dictionary
 var saison_next : Dictionary
-var window_width : int = 1142
+
+var window_width : int = 1142  # TODO : retrouver la valeur autrement
+
 ## Nombre de tableaux déjà remplis (par l'herbe)
 var nbgrounds = 1
 
 signal end_of_level(success : bool)
 
 func _init():
-	get_property_list()
-	#TODO get window_width from property display/window/size/viewport_height
-	saisons[0] = {"res" : "res://resources/sprites/decor0000.png", "neige" : false }
-	saisons[1] = {"res" : "res://resources/sprites/decor0005.png", "neige" : true }
-	saisons[5] = {"res" : "res://resources/sprites/decor0000.png", "neige" : false }
-	# tableau des clés de saison, pour éviter le calcul à chaque _process
-	saisonskeys =saisons.keys()
-	saisonskeys.sort()
-	saisonskeys.reverse()
-	
+	pass
+
+func build(initjoueur, initui):
+	if initjoueur == null :
+		var tscn = load("res://perso.tscn")
+		joueur = tscn.instantiate()
+		joueur.position = $StartPosMarker.position
+	else :
+		joueur = initjoueur
+	add_child(joueur)
+	joueur.show()
+		
+	if initui == null :
+		var tscn = load("res://ui.tscn")
+		ui = tscn.instantiate()
+		ui.size = Vector2(1142,648)  # TODO récupérer cette valeur
+	else : 
+		ui = initui
+	$Camera2D.add_child(ui)
+	ui.show()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$CanvasJourNuit.color = Color.WHITE
-	$CanvasJourNuit.show()
-	$Neige.emitting = false
-	$Perso.taken.connect(objecttaken.bind())
-	$Perso.inventaire_keypad.connect(ui.goto_inventaire.bind())
+	if (joueur == null or ui == null) :
+		build(joueur,ui)
+	
+	initjournuit()
+	initneige()
+	
+	joueur.taken.connect(objecttaken.bind())
+	joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
 	ui.in_inventaire.connect(disableperso.bind())
-	$Place.ui = ui
+	if get_node_or_null("Place"):
+		var place = get_node_or_null("Place")
+		place.ui = ui
+
+var journuit : CanvasModulate
+func initjournuit():
+	journuit = get_node_or_null("CanvasJourNuit")
+	if journuit != null :
+		journuit.color = Color.WHITE
+		journuit.show()
+
+var neige : CPUParticles2D
+func initneige():
+	neige = get_node_or_null("Neige")
+	if neige != null :
+		neige.emitting = false
 
 func disableperso(x: bool):
-	$Perso.hold = true
+	joueur.hold = true
 
 func showinfoplayer(val = null) :
 	if val != null :
-		$Perso/Label1.text = "%f" % [val]
+		joueur.get_node("Label1").text = "%f" % [val]
 	else :
-		$Perso/Label1.text = "%f" % [$Perso.global_position.x ]
-		$Perso/Label2.text = "%f" % [cam.position.x]
-		$Perso/Label3.text = "%f" % [cam.get_screen_center_position().x ]
+		joueur.get_node("Label1").text = "%f" % [joueur.global_position.x ]
+		joueur.get_node("Label2").text = "%f" % [cam.position.x]
+		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
 func objecttaken(element : Area2D):
 	ui.addtoinventory(element)
@@ -55,25 +90,16 @@ func objectuse():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var posperso = int($Perso.position.x/window_width)
-	saison_now = saisons[0]
-	saison_next = saisons[0]
-	
-	for pos in saisonskeys:
-		if posperso >= pos :
-			saison_now = saisons[pos]
-			break
-	for pos in saisonskeys:
-		if (posperso+1) >= pos :
-			saison_next = saisons[pos]
-			break
-
+	process_saison()
 	movecamera()
 	changelight()
 
+@abstract func has_saison()
+@abstract func process_saison()
+
 func movecamera():
 	var center = cam.get_screen_center_position()
-	var persopos = $Perso.global_position
+	var persopos = joueur.global_position
 	var winsize = get_viewport().get_visible_rect().size
 	if not reachcenter and persopos.x >= center.x - winsize.x/6 :
 		# on a dépassé le 1er tiers de l'écran, on y restera
@@ -97,38 +123,44 @@ const STOPNIGHT = 5000.0
 const MIDNIGHT = (STOPNIGHT+STARTNIGHT)/2
 const HALFNIGHT = (STOPNIGHT-STARTNIGHT)/2
 
+# FIXME : doit dépendre du composant
 const NIGHTCOLOR = Color(0.0,0.06,0.114)
 const DAYCOLOR = Color(1.0,1.0,0.8)
 
 func changelight():
-	var persopos = $Perso.global_position
+	var persopos = joueur.global_position
 	if persopos.x > STARTNIGHT and persopos.x < STOPNIGHT :
 		var factor : float = (HALFNIGHT-abs(persopos.x-MIDNIGHT))/HALFNIGHT
 		var fr : float =  1.0 - factor*(1.0-NIGHTCOLOR.r)
 		var fg : float =  1.0 - factor*(1.0-NIGHTCOLOR.g)
 		var fb : float =  1.0 - factor*(1.0-NIGHTCOLOR.b)
-		$CanvasJourNuit.color = Color(fr,fg,0.8*fb,1.0)
+		if journuit != null :
+			journuit.color = Color(fr,fg,0.8*fb,1.0)
 		showinfoplayer(fr)
 	pass
 
 func addground():
-	var refsprite = $Sol0/Herbes
-	var newsprite : Sprite2D = refsprite.duplicate()
-	newsprite.position = refsprite.position + nbgrounds*Vector2(window_width,0)
+	var newsprite : Sprite2D = refspritesol.duplicate()
+	newsprite.position = refspritesol.position + nbgrounds*Vector2(window_width,0)
 
-	var png : String = saison_next["res"]
-	var neige = saison_next["neige"]
-	newsprite.texture = load(png)
+	if has_saison() :
+		var png : String = saison_next["res"]
+		newsprite.texture = load(png)
+	else:
+		# On garde la texture copiée
+		pass
+	
 	nbgrounds += 1
 	$Sol0.add_child(newsprite)
 	$Sol0/CollisionShape.shape.size.x = window_width * nbgrounds
 	$Sol0/CollisionShape.position.x = window_width * nbgrounds / 2
 	
-	if neige :
-		$Neige.position.x = int(newsprite.position.x + window_width/2)
-		$Neige.emitting = true
-	else:
-		$Neige.emitting = false
+	if neige != null :
+		if saison_next["neige"]:
+			neige.position.x = int(newsprite.position.x + window_width/2)
+			neige.emitting = true
+		else:
+			neige.emitting = false
 
 func _on_timer_oiseau_timeout() -> void:
 	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
@@ -157,3 +189,7 @@ func _on_timer_milan_timeout() -> void:
 			if milan.global_position.x > cam.get_screen_center_position().x + 1000 or \
 			   milan.global_position.x < cam.get_screen_center_position().x - 1000 :
 				milan.queue_free()
+
+
+func _on_porte_end_of_level() -> void:
+	end_of_level.emit(true) # Success

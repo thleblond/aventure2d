@@ -106,9 +106,3 @@ func _process(delta: float) -> void:
 			inbag.hideicon()
 		else:
 			inbag.showicon()
-
-	if Input.is_action_just_pressed("cheat"):
-		for i in ["baton", "plume", "hache", "fleur", "cle"]:
-			var tscn = load("res://objets/"+i+".tscn")
-			addtoinventory(tscn.instantiate())
-		workplace.show()

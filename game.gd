@@ -1,33 +1,78 @@
 extends Node2D
 
-var levels = ["montagne" , "grotte" ]
-var level = 0
-
+var levels = [{ "name" : "montagne" }, \
+			  {"name" : "grotte" } \
+			] 
+var _level = 0
+var joueur : CharacterBody2D
+var uilevel : Container
+var nodelevel : Node2D
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	joueur = $Perso
+	joueur.hide()
+	uilevel = $UILevel
+	uilevel.hide()
+	
+	$UIGame.show()
+
+func endoflevel(success : bool):
+	if success :
+		nextlevel()
+	pass # TODO
 
 func nextlevel():
-	# Récupérer le joueur
-	pass
-	# Et le mettre dans la scène, au début
-	pass
+	_level += 1
+	
 	# Récupérer l'UI (avec l'inventaire)
-	pass
-	# Et le mettre dans la scène, au début
-	pass
+	joueur.get_parent().remove_child(joueur)
+	# Récupérer le joueur
+	uilevel.get_parent().remove_child(uilevel)
+	
+	remove_child(nodelevel)
+	nodelevel.queue_free()
+	
+	# lancer le level
+	startlevel(_level)
+	
+
+func startlevel(level : int):
+	var tscn = load("res://level_"+levels[level]["name"]+".tscn")
+	nodelevel = tscn.instantiate()
+	nodelevel.end_of_level.connect(endoflevel.bind(),) #TODO
+	
+	# Charger le level
+	nodelevel.build(joueur,uilevel)
+	
+	# Mettre le joueur au début
+	joueur.position = Vector2(138,601)
+	# Mettre l'UI au premier plan
+	uilevel.z_index = 9
+	
+	add_child(nodelevel)
+	
 	# lancer la scène
 	pass
 
 func _on_start_pressed() -> void:
-	$UI.hide()
-	var tscn = load("res://level_"+levels[level]+".tscn")
-	var nodelevel = tscn.instantiate()
-	
-	# Créer le joueur
-	
-	add_child(nodelevel)
+	$UIGame.hide()
+	joueur.get_parent().remove_child(joueur)
+	uilevel.get_parent().remove_child(uilevel)
+	startlevel(_level)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	# traitement des modes triche (Chtrl+Fxx)
+	if Input.is_action_just_pressed("cheat"):
+		for i in ["baton", "plume", "hache", "fleur", "cle"]:
+			var tscn = load("res://objets/"+i+".tscn")
+			uilevel.addtoinventory(tscn.instantiate())
+		uilevel.workplace.show()
+
+	if Input.is_action_just_pressed("nextlevel"):
+		nextlevel()
+
+	
 	pass

@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]
-[ext_resource type="PackedScene" uid="uid://vn03jmviwyee" path="res://objets/porte.tscn" id="10_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
 [ext_resource type="PackedScene" uid="uid://5ln1mdvgbyp1" path="res://objets/bonhomme.tscn" id="14_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="14_215e1"]
 [ext_resource type="PackedScene" uid="uid://b2eh3tsmyyj4a" path="res://composants/journuit.tscn" id="15_6fu5h"]
+[ext_resource type="PackedScene" uid="uid://ccvnxm5xubj04" path="res://objets/entree_grotte.tscn" id="15_8llm3"]
 [ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="16_80cx4"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
@@ -88,16 +88,15 @@ position = Vector2(609, 594)
 [node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("10_lc2xo")]
 position = Vector2(895, 582)
 
-[node name="Porte" parent="." unique_id=1160531194 instance=ExtResource("10_mfdv2")]
-position = Vector2(1483, 565)
-scale = Vector2(2, 2)
-
 [node name="Hache" parent="." unique_id=364889079 instance=ExtResource("9_vef74")]
 position = Vector2(398, 585)
 scale = Vector2(2, 2)
 
 [node name="Bonhommme" parent="." unique_id=253881720 instance=ExtResource("14_7sc4i")]
 position = Vector2(971, 615)
+
+[node name="EntreeGrotte" parent="." unique_id=1160531194 instance=ExtResource("15_8llm3")]
+position = Vector2(7800, 544)
 
 [node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
 wait_time = 2.0
@@ -134,6 +133,6 @@ position = Vector2(138, 601)
 startnight = 3000.0
 stopnight = 5000.0
 
-[connection signal="end_of_level" from="Porte" to="." method="_on_porte_end_of_level"]
+[connection signal="end_of_level" from="EntreeGrotte" to="." method="_on_passage_end_of_level"]
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]
 [connection signal="timeout" from="TimerMilan" to="." method="_on_timer_milan_timeout"]

@@ -36,7 +36,6 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("take") and catchable and body != null:
 		body.take(self)
 		self.queue_free()
-	pass
 
 func _on_body_entered(abody: Node2D) -> void:
 	if abody.is_in_group("perso"):

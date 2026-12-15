@@ -325,7 +325,6 @@ func change_action(to: ACT, inter: bool = false):
 			# Il n'y a pas d'action de définie, on considère qu'elle se fait automatiquement
 			# FIXME
 			action = actionto
-			pass
 
 func _on_animated_finished() -> void:
 	changing = false

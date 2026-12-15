@@ -168,6 +168,5 @@ func _on_timer_milan_timeout() -> void:
 			   milan.global_position.x < cam.get_screen_center_position().x - 1000 :
 				milan.queue_free()
 
-
-func _on_porte_end_of_level() -> void:
+func _on_passage_end_of_level() -> void:
 	end_of_level.emit(true) # Success

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4cc31j5fk5tk"]
 
-[ext_resource type="Script" uid="uid://b3jyucbmpy5c2" path="res://objets/porte.gd" id="1_s11th"]
+[ext_resource type="Script" uid="uid://b3jyucbmpy5c2" path="res://objets/passage.gd" id="1_s11th"]
 [ext_resource type="Texture2D" uid="uid://cq1xsnom0s8" path="res://resources/sprites/porte.png" id="2_57nkj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]

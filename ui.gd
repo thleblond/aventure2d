@@ -8,8 +8,11 @@ func _ready() -> void:
 	workplace = $CenterContainer/WorkPlace
 	workplace.back_to_inventory.connect(backtoinventory.bind())
 	workplace.new_in_inventory.connect(addtoinventory.bind())
-	hideworkplace()
+	reset()
 
+func reset():
+	hideworkplace()
+	
 func showworkplace():
 	workplace.show()
 	

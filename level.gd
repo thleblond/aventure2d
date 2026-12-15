@@ -92,7 +92,6 @@ func objectuse():
 func _process(delta: float) -> void:
 	process_saison()
 	movecamera()
-	changelight()
 
 @abstract func has_saison()
 @abstract func process_saison()
@@ -117,27 +116,6 @@ func movecamera():
 		cam.position.x = persopos.x - winsize.x/3
 		pass
 
-
-const STARTNIGHT = 3000.0
-const STOPNIGHT = 5000.0
-const MIDNIGHT = (STOPNIGHT+STARTNIGHT)/2
-const HALFNIGHT = (STOPNIGHT-STARTNIGHT)/2
-
-# FIXME : doit dépendre du composant
-const NIGHTCOLOR = Color(0.0,0.06,0.114)
-const DAYCOLOR = Color(1.0,1.0,0.8)
-
-func changelight():
-	var persopos = joueur.global_position
-	if persopos.x > STARTNIGHT and persopos.x < STOPNIGHT :
-		var factor : float = (HALFNIGHT-abs(persopos.x-MIDNIGHT))/HALFNIGHT
-		var fr : float =  1.0 - factor*(1.0-NIGHTCOLOR.r)
-		var fg : float =  1.0 - factor*(1.0-NIGHTCOLOR.g)
-		var fb : float =  1.0 - factor*(1.0-NIGHTCOLOR.b)
-		if journuit != null :
-			journuit.color = Color(fr,fg,0.8*fb,1.0)
-		showinfoplayer(fr)
-	pass
 
 func addground():
 	var newsprite : Sprite2D = refspritesol.duplicate()

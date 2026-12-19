@@ -40,7 +40,13 @@ func build(initjoueur, initui):
 		ui.size = Vector2(1142,648)  # TODO récupérer cette valeur
 	else : 
 		ui = initui
-	$Camera2D.add_child(ui)
+		
+	var canvas : CanvasLayer = $Camera2D/CanvasLayer
+	if canvas == null :
+		canvas = CanvasLayer.new()
+		$Camera2D.add_child(canvas)
+	canvas.layer = 1
+	canvas.add_child(ui)
 	ui.show()
 
 # Called when the node enters the scene tree for the first time.

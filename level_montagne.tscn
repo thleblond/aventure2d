@@ -130,8 +130,9 @@ scale = Vector2(1, 1)
 position = Vector2(138, 601)
 
 [node name="JourNuit" parent="." unique_id=605892424 instance=ExtResource("15_6fu5h")]
-startnight = 3000.0
-stopnight = 5000.0
+z_index = 1
+startnight = 600.0
+stopnight = 1500.0
 
 [connection signal="end_of_level" from="EntreeGrotte" to="." method="_on_passage_end_of_level"]
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

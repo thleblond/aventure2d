@@ -132,7 +132,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pgee"]
 size = Vector2(61, 113)
 
-[node name="Perso" type="CharacterBody2D" unique_id=77222200]
+[node name="Perso" type="CharacterBody2D" unique_id=77222200 groups=["action"]]
 z_index = 2
 collision_layer = 2
 collision_mask = 5

@@ -141,7 +141,7 @@ func call_action(actionnable : Node):
 		# else on va finir par sortir définitivement de la fonction
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("action") and dragging:
+	if area.is_in_group("action") and dragging and not droppable:
 		print ("in droppable -- ",area)
 		# on est dans une zone de dépôt
 		droppable = true
@@ -149,7 +149,10 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_area_exited(area: Area2D) -> void:
 	#print ("out droppable ",area)
-	droppable = false
+	if dropzone != null and dropzone is Area2D :
+		# TODO : risque de conflit si on est déjà dans une dropzone body
+		droppable = false
+		dropzone = null
 
 func discard():
 	self.position = startpos
@@ -193,10 +196,18 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Luciole :
 		var luciole : Luciole = body as Luciole
 		luciole.action(self)
+	elif body is Perso and not droppable:
+		droppable = true
+		dropzone = body
+	elif body.is_in_group("action") and not droppable :
+		droppable = true
+		dropzone = body
 
 func _on_body_exited(body: Node2D) -> void:
 	#print ("out of contact avec ", body)
-	pass # Replace with function body.
+	if dropzone != null and dropzone is PhysicsBody2D :
+		droppable = false # TODO : risque de conflit si on est déjà dans une dropzone area
+		dropzone = null
 
 func capture(contenant : Node2D):
 	$Capturing.capture(contenant) # TODO : pas joli, à refactorer

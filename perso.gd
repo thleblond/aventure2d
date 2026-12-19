@@ -24,7 +24,7 @@ var stoping : bool = false
 var jumping : bool = false
 var walkjumping : bool = false
 
-var action : ACT = ACT.STOP
+var actionself : ACT = ACT.STOP
 var actionto : ACT = ACT.STOP
 
 ## Signal indiquant que le personnage a pris un objet
@@ -33,7 +33,7 @@ signal inventaire_keypad
 
 func printstatus():
 		print("from ",str(from))
-		print("action ",str(action), " to ", actionto)
+		print("action ",str(actionself), " to ", actionto)
 		print("moving ",moving)
 		print("changing ",changing)
 		print("jumping ",jumping)
@@ -78,18 +78,18 @@ func _physics_process(delta: float) -> void:
 	if jumping :
 		# Après l'animation, on est vraiment en train de sauter
 		velocity.y = JUMP_VELOCITY
-		action = ACT.JUMP
+		actionself = ACT.JUMP
 		jumping = false
 	elif walkjumping: #TODO : fusionner jumping et walkjumping
 		# Après l'animation, on est vraiment en train de sauter
 		velocity.y = JUMP_VELOCITY
-		action = ACT.WALKJUMP
+		actionself = ACT.WALKJUMP
 		moving = true
 		walkjumping = false
 
 	if moving : # WALK ? RUN ? WALKJUMP ?
 		# On ne change d'allure que si n'est pas juste entrainé par l'élan du saut.
-		if action == ACT.WALKJUMP :
+		if actionself == ACT.WALKJUMP :
 			pass
 		elif direction != 0 :
 			if is_on_floor(): #FIXME : doublon avec test de début de func
@@ -98,13 +98,13 @@ func _physics_process(delta: float) -> void:
 				if Input.is_action_pressed("run"):
 					velocity.x *= RUNFACTOR
 				if not %AnimatedSprite.is_playing():
-					action = ACT.WALK
+					actionself = ACT.WALK
 					%AnimatedSprite.play("walk")
 		else:
 			# On ne s'arrête que si on est au sol
 			if is_on_floor():
 				# Passage à l'Arrêt
-				if action == ACT.WALK  or  action == ACT.RUN:
+				if actionself == ACT.WALK  or  actionself == ACT.RUN:
 					change_action(ACT.STOP)
 				else:
 					velocity.x = 0.0
@@ -122,10 +122,10 @@ func _physics_process(delta: float) -> void:
 		pass
 		#printstatus()
 	
-	if is_on_floor() and action == ACT.JUMP :
+	if is_on_floor() and actionself == ACT.JUMP :
 		# On vient d'aterrir
 		change_position(STAND.FACE)
-	elif is_on_floor() and action == ACT.WALKJUMP :
+	elif is_on_floor() and actionself == ACT.WALKJUMP :
 		# On vient d'aterrir
 		if from == STAND.JUMPRIGHT :
 			change_position(STAND.TORIGHT) #FIXME
@@ -304,8 +304,19 @@ func take(objet : Area2D):
 	print("took ",objet.name)
 	taken.emit(objet)
 
+## Interaction éventuelle avec l'objet InBag passé en paramètre
+func action(inbag : InBag):
+	if inbag.get_meta("name") == "Lanterne" :
+		accroche(inbag, $AccrocheHaut)
+		return InBag.ActionResult.INUSE
+
+func accroche(inbag : InBag, point : Marker2D) :
+		inbag.get_parent().remove_child(inbag)
+		inbag.position = Vector2.ZERO
+		point.add_child(inbag)
+	
 func change_action(to: ACT, inter: bool = false):
-	if action == to:
+	if actionself == to:
 		# On est toujours dans le même action, on laisse aller
 		return
 	
@@ -313,9 +324,9 @@ func change_action(to: ACT, inter: bool = false):
 		# Ce n'est pas une action intermédiaire, on fixe l'action finale
 		actionto = to # ici ?
 	
-	if movements.has(action) and movements.get(action).has(to):
+	if movements.has(actionself) and movements.get(actionself).has(to):
 		# fonctionnement générique
-		var actname = movements.get(action).get(to)
+		var actname = movements.get(actionself).get(to)
 		if actname is int :
 			# il faut commencer par changer de position
 			change_action(actname,true)
@@ -324,14 +335,14 @@ func change_action(to: ACT, inter: bool = false):
 			if actname == "":
 				# action vide définie, on considère qu'elle se fait automatiquement
 				# FIXME
-				action = actionto
+				actionself = actionto
 				return
 			var fn = Callable(self,actname)
 			fn.call()
 		else:
 			# Il n'y a pas d'action de définie, on considère qu'elle se fait automatiquement
 			# FIXME
-			action = actionto
+			actionself = actionto
 
 func _on_animated_finished() -> void:
 	changing = false
@@ -346,13 +357,13 @@ func _on_animated_finished() -> void:
 		STAND.JUMP:
 			jumping = true  # On peut déclencher au sens gravitationnel
 			actionto = ACT.STOP #FIXME : 
-			action = ACT.STOP #FIXME : 
+			actionself = ACT.STOP #FIXME : 
 			velocity.x = 0.0 # FIXME
 			moving = false
 		STAND.JUMPRIGHT , STAND.JUMPLEFT :
 			walkjumping = true  # On peut déclencher au sens gravitationnel
 			actionto = ACT.WALK #FIXME : 
-			action = ACT.WALKJUMP #FIXME : 
+			actionself = ACT.WALKJUMP #FIXME : 
 			moving = true
 		_:
 			moving = true # TODO
@@ -364,7 +375,7 @@ func _on_animated_looped() -> void:
 				%AnimatedSprite.animation == "run" :
 			# On est en train de faire un saut latéral, on a fini le pas
 			%AnimatedSprite.stop()
-			action = ACT.WALKJUMP
+			actionself = ACT.WALKJUMP
 			change_action(actionto) # On relance l'action initiale (qui est peut-être la même que STOP ?)
 		else:
 			pass
@@ -376,7 +387,7 @@ func _on_animated_looped() -> void:
 			%AnimatedSprite.stop()
 			# On a fini par s'arrêter
 			stoping = false
-			action = ACT.STOP
+			actionself = ACT.STOP
 			velocity.x = 0.0 # TODO : à mettre ailleurs ?
 			change_action(actionto) # On relance l'action initiale (qui est peut-être la même que STOP ?)
 		else:

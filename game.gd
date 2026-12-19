@@ -16,6 +16,12 @@ func _ready() -> void:
 	uilevel.hide()
 	
 	$UIGame.show()
+	$UIGame/Start.grab_focus()
+	warp_mouse_to_control($UIGame/Start) # FIXME : ça ne semble pas marcher
+
+func warp_mouse_to_control(ctrl: Control) -> void:
+	var target_pos := ctrl.get_global_rect().get_center()
+	get_viewport().warp_mouse(target_pos)
 
 func endoflevel(success : bool):
 	if success :

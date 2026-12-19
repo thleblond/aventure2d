@@ -28,6 +28,12 @@ func _init():
 	direction = randi_range(0,1)*2-1
 	_velocity = Vector2(direction*speed,0)*(1-randf_range(0,speed_factor))
 
+func slowdown(factor : float):
+	_velocity /= factor
+
+func speedup(factor : float):
+	_velocity *= factor
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	cam = body.get_viewport().get_camera_2d()

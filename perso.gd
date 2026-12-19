@@ -134,7 +134,7 @@ func _physics_process(delta: float) -> void:
 		change_action(ACT.WALK)
 
 func face_to_toright():
-	%AnimatedSprite.flip_h = false
+	flip(false)
 	%AnimatedSprite.play("turn")
 	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
 	
@@ -147,12 +147,12 @@ func toright_to_jump():
 	%AnimatedSprite.set_meta("to",STAND.JUMPRIGHT)
 
 func jump_to_toright():
-	%AnimatedSprite.flip_h = false
+	flip(false)
 	%AnimatedSprite.play_backwards("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
 	
 func face_to_toleft():
-	%AnimatedSprite.flip_h = true
+	flip(true)
 	%AnimatedSprite.play("turn")
 	%AnimatedSprite.set_meta("to",STAND.TOLEFT)
 	
@@ -165,20 +165,26 @@ func toleft_to_jump():
 	%AnimatedSprite.set_meta("to",STAND.JUMPLEFT)
 	
 func face_to_jump():
-	%AnimatedSprite.flip_h = false
+	flip(false)
 	%AnimatedSprite.play("jump")
 	%AnimatedSprite.set_meta("to",STAND.JUMP)
 
 func jump_to_toleft():
-	%AnimatedSprite.flip_h = true
+	flip(true)
 	%AnimatedSprite.play_backwards("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.TOLEFT)
 
 func jump_to_face():
-	%AnimatedSprite.flip_h = false
+	flip(false)
 	%AnimatedSprite.play_backwards("jump")
 	%AnimatedSprite.set_meta("to",STAND.FACE)
 
+func flip(versgauche : bool) :
+	if %AnimatedSprite.flip_h != versgauche :
+		$AccrocheBas.position.x *= -1
+		$AccrocheHaut.position.x *= -1
+	%AnimatedSprite.flip_h = versgauche
+	
 var transitions : Dictionary = {
 	STAND.FACE : {
 		STAND.TORIGHT : "face_to_toright"

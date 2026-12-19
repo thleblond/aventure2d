@@ -37,3 +37,25 @@ func process_saison():
 		if (posperso+1) >= pos :
 			saison_next = saisons[pos]
 			break
+
+func _on_timer_oiseau_timeout() -> void:
+	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
+	if randf() < 0.9 :
+		var tscn : Resource = load("res://decor/oiseau.tscn")
+		var oiseau = tscn.instantiate()
+		oiseau.cam = get_viewport().get_camera_2d()
+		self.add_child(oiseau)
+		
+	for oiseau in get_children() :
+		if oiseau is Oiseau :
+			if oiseau.global_position.x > cam.get_screen_center_position().x + 1000 or \
+			   oiseau.global_position.x < cam.get_screen_center_position().x - 1000 :
+				oiseau.queue_free()
+
+func _on_timer_milan_timeout() -> void:
+	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
+	if randf() < 0.5 :
+		var tscn : Resource = load("res://objets/milan.tscn")
+		var milan = tscn.instantiate()
+		self.add_child(milan)
+		

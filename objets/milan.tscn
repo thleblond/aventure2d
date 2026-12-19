@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://q8x8acit1dy" path="res://resources/sprites/milan0018.png" id="19_w161c"]
 [ext_resource type="Texture2D" uid="uid://dovhf0ykyu50g" path="res://resources/sprites/milan0019.png" id="20_knndi"]
 [ext_resource type="Texture2D" uid="uid://brcg5snvv6sji" path="res://resources/sprites/milan0020.png" id="21_6c6p6"]
+[ext_resource type="Script" uid="uid://b0w153yhexabu" path="res://composants/flying.gd" id="22_07po0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
 animations = [{
@@ -128,6 +129,8 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vpl4w")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1193463233 groups=["action"]]
+collision_layer = 4
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=42917973]
 position = Vector2(0, -2)
@@ -138,6 +141,11 @@ shape = SubResource("CapsuleShape2D_vpl4w")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_0pgee")
 animation = &"vanish"
+
+[node name="FlyingComp" type="Node" parent="." unique_id=1706042794 node_paths=PackedStringArray("body")]
+script = ExtResource("22_07po0")
+body = NodePath("..")
+metadata/_custom_type_script = "uid://b0w153yhexabu"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_exited"]

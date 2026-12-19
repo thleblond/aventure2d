@@ -130,8 +130,10 @@ func addground():
 	
 	nbgrounds += 1
 	$Sol0.add_child(newsprite)
-	$Sol0/CollisionShape.shape.size.x = window_width * nbgrounds
-	$Sol0/CollisionShape.position.x = window_width * nbgrounds / 2
+	for child in $Sol0.get_children() :
+		if child is CollisionShape2D :
+			child.shape.size.x = window_width * nbgrounds
+			child.position.x = window_width * nbgrounds / 2
 	
 	if neige != null :
 		if saison_next["neige"]:
@@ -140,33 +142,6 @@ func addground():
 		else:
 			neige.emitting = false
 
-func _on_timer_oiseau_timeout() -> void:
-	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
-	if randf() < 0.9 :
-		var tscn : Resource = load("res://decor/oiseau.tscn")
-		var oiseau = tscn.instantiate()
-		oiseau.cam = get_viewport().get_camera_2d()
-		self.add_child(oiseau)
-		
-	for oiseau in get_children() :
-		if oiseau is Oiseau :
-			if oiseau.global_position.x > cam.get_screen_center_position().x + 1000 or \
-			   oiseau.global_position.x < cam.get_screen_center_position().x - 1000 :
-				oiseau.queue_free()
-
-func _on_timer_milan_timeout() -> void:
-	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
-	if randf() < 0.5 :
-		var tscn : Resource = load("res://objets/milan.tscn")
-		var milan = tscn.instantiate()
-		milan.cam = get_viewport().get_camera_2d()
-		self.add_child(milan)
-		
-	for milan in get_children() :
-		if milan is Milan :
-			if milan.global_position.x > cam.get_screen_center_position().x + 1000 or \
-			   milan.global_position.x < cam.get_screen_center_position().x - 1000 :
-				milan.queue_free()
 
 func _on_passage_end_of_level() -> void:
 	end_of_level.emit(true) # Success

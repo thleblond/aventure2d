@@ -19,6 +19,9 @@ const VMAX_LIGHT = 150.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	set_collision_layer_value(3,true)
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(2,true) # interaction avec le joueur
 	$Label.hide()
 	pass # Replace with function body.
 

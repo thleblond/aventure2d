@@ -78,13 +78,13 @@ func find_node(nom : String, innode : Node2D = null):
 func _process(delta: float) -> void:
 	# traitement des modes triche (Chtrl+Fxx)
 	if Input.is_action_just_pressed("cheat"):
-		for i in ["baton", "plume", "hache", "fleur", "cle"]:
+		for i in ["baton", "plume", "hache", "fleur", "cle", "champignon"]:
 			var tscn = load("res://objets/"+i+".tscn")
 			uilevel.addtoinventory(tscn.instantiate())
 		uilevel.workplace.show()
 		var entree = find_node("EntreeGrotte")
 		if entree != null :
-			entree.position.x = 350
+			entree.position.x = 300
 
 	if Input.is_action_just_pressed("nextlevel"):
 		nextlevel()

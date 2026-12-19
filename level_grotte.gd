@@ -17,3 +17,10 @@ func has_saison() -> bool:
 
 func process_saison():
 	pass
+
+func _on_timer_luciole_timeout() -> void:
+	# Toutes les X secondes, on ajoute un luciole  aléatoirement
+	if randf() < 0.9 :
+		var tscn : Resource = load("res://objets/luciole.tscn")
+		var luciole = tscn.instantiate()
+		self.add_child(luciole)

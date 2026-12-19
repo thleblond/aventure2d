@@ -148,6 +148,8 @@ texture = ExtResource("1_2a0aw")
 
 [node name="Area2D" type="Area2D" parent="TextureRect" unique_id=1812131976 groups=["action"]]
 position = Vector2(160, 110)
+collision_layer = 4
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Area2D" unique_id=211517436]
 position = Vector2(6.000004, -3)

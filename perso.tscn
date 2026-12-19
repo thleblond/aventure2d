@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://y7n7n1rgwj57"]
 
-[ext_resource type="Script" uid="uid://dqx02yxrwxes2" path="res://joueur.gd" id="1_rh12d"]
+[ext_resource type="Script" uid="uid://dqx02yxrwxes2" path="res://perso.gd" id="1_rh12d"]
 [ext_resource type="Texture2D" uid="uid://bgp2861q6igjn" path="res://resources/sprites/perso0000.png" id="2_xi5vv"]
 [ext_resource type="Texture2D" uid="uid://dhur1bu1rsnvn" path="res://resources/sprites/perso0015.png" id="3_p6lyw"]
 [ext_resource type="Texture2D" uid="uid://d0uvi0cwn5dww" path="res://resources/sprites/perso0016.png" id="4_54428"]
@@ -132,8 +132,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pgee"]
 size = Vector2(61, 113)
 
-[node name="CharacterBody" type="CharacterBody2D" unique_id=77222200]
+[node name="Perso" type="CharacterBody2D" unique_id=77222200]
 z_index = 2
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_rh12d")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=970206293]

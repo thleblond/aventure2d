@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://eyaiym4dkbew"]
+
+[ext_resource type="Script" uid="uid://blmak6d87wl6y" path="res://objets/luciole.gd" id="1_hcykk"]
+[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_hcykk"]
+[ext_resource type="Script" uid="uid://b0w153yhexabu" path="res://composants/flying.gd" id="3_hcykk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk7wf"]
+atlas = ExtResource("2_hcykk")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vpl4w"]
+radius = 3.0
+
+[sub_resource type="Gradient" id="Gradient_hcykk"]
+offsets = PackedFloat32Array(0, 0.06912442, 0.25345623)
+colors = PackedColorArray(1, 1, 0.36396736, 1, 0.9779088, 0.8604862, 0.84171426, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hcykk"]
+gradient = SubResource("Gradient_hcykk")
+width = 400
+height = 400
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="Luciole" type="CharacterBody2D" unique_id=527102332]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_hcykk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246641877]
+texture = SubResource("AtlasTexture_hk7wf")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=496201592]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=1081494352]
+visible = false
+offset_top = -26.0
+offset_right = 44.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Attrape-moi"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=7012652]
+energy = 0.5
+texture = SubResource("GradientTexture2D_hcykk")
+
+[node name="FlyingComp" type="Node" parent="." unique_id=1164320044 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("3_hcykk")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+speed = 40.0
+altitude_moyenne = 445.0
+altitude_ecart = 40.0
+noise = 0.2
+metadata/_custom_type_script = "uid://b0w153yhexabu"

@@ -11,6 +11,8 @@ region = Rect2(32, 0, 32, 32)
 radius = 17.0
 
 [node name="Hache" type="Area2D" unique_id=598834281]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_rnsrd")
 maxusage = 2
 metadata/_custom_type_script = "uid://bdy03oa3okaus"

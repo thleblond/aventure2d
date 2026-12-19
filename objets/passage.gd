@@ -40,11 +40,13 @@ var actor : CharacterBody2D
 #		pass # Replace with function body.
 
 func _on_body_entered(body: Node2D) -> void:
-	acting = true
-	actor = body as CharacterBody2D
-	print ("passage area entered by ", body)
+	if body is Perso :
+		acting = true
+		actor = body as CharacterBody2D
+		print ("passage area entered by ", body)
 
 func _on_body_exited(body: Node2D) -> void:
 	if acting :
 		acting = false
 		actor = null
+		print ("passage area exited by ", body)

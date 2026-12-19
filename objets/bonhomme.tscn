@@ -55,6 +55,8 @@ animations = [{
 
 [node name="Bonhommme" type="Area2D" unique_id=1160531194 groups=["action"]]
 scale = Vector2(2, 2)
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_v48u8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]

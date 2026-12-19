@@ -121,13 +121,16 @@ func _input(event : InputEvent) -> void :
 
 
 func call_action(actionnable : Node):
+	# Le actionnable est l'objet/??? avec qui on agit et qui gère les conséquences de l'interaction
 	if actionnable.has_method("action") :
 		match actionnable.action(self) :
 			InBag.ActionResult.NONE :
+				# Action sans résultat, retour dans l'inventaire
 				discard()
 			InBag.ActionResult.CONSUME :
-				# On retire l'objet de l'inventaire
+				# On retire l'objet de l'inventaire FIXME
 				on_inbag_used.emit(self)
+				discard()
 			InBag.ActionResult.INUSE :
 				pass #FIXME ?
 	else :
@@ -184,3 +187,16 @@ func _process(delta: float) -> void:
 	
 	elif dragging and joyspeed != Vector2.ZERO :
 		self.global_position += joyspeed * 8 #TODO : constante
+
+func _on_body_entered(body: Node2D) -> void:
+	#print ("contact avec ", body)
+	if body is Luciole :
+		var luciole : Luciole = body as Luciole
+		luciole.action(self)
+
+func _on_body_exited(body: Node2D) -> void:
+	#print ("out of contact avec ", body)
+	pass # Replace with function body.
+
+func capture(contenant : Node2D):
+	$Capturing.capture(contenant) # TODO : pas joli, à refactorer

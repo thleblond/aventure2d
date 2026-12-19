@@ -7,6 +7,7 @@
 size = Vector2(63, 105)
 
 [node name="EntreeGrotte" type="Area2D" unique_id=2117267746 groups=["action"]]
+collision_mask = 3
 script = ExtResource("1_2s8if")
 metadata/_custom_type_script = "uid://b3jyucbmpy5c2"
 

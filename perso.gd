@@ -181,8 +181,15 @@ func jump_to_face():
 
 func flip(versgauche : bool) :
 	if %AnimatedSprite.flip_h != versgauche :
-		$AccrocheBas.position.x *= -1
-		$AccrocheHaut.position.x *= -1
+		# donc il y a changement de position
+		for marker in [ $AccrocheHaut, $AccrocheBas ] :
+			for child in marker.get_children() :
+				if versgauche :
+					child.position.x = -child.size.x
+					pass
+				else :
+					child.position.x = 0
+			marker.position.x *= -1
 	%AnimatedSprite.flip_h = versgauche
 	
 var transitions : Dictionary = {

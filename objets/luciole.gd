@@ -13,16 +13,12 @@ var captured : bool = false
 func _on_area_entered(area: Area2D) -> void:
 	acting = true
 	actor = area
-	print ("luciole area entered")
-	#area.area_entered.emit(self) #FIXME/TODO
-	pass # Replace with function body.
+	#print ("luciole area entered")
 
 func _on_area_exited(area: Area2D) -> void:
 	acting = false
 	actor = null
-	print ("luciole area exited")
-	#area.area_exited.emit(self) #FIXME/TODO
-	pass # Replace with function body.
+	#print ("luciole area exited")
 
 ## traitement d'une action après un drag'n drop
 func action(element : InBag) -> InBag.ActionResult:

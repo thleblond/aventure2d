@@ -12,16 +12,12 @@ var actor : Area2D
 func _on_area_entered(area: Area2D) -> void:
 	acting = true
 	actor = area
-	print ("milan area entered")
-	#area.area_entered.emit(self) #FIXME/TODO
-	pass # Replace with function body.
+	#print ("milan area entered")
 
 func _on_area_exited(area: Area2D) -> void:
 	acting = false
 	actor = null
-	print ("milan area exited")
-	#area.area_exited.emit(self) #FIXME/TODO
-	pass # Replace with function body.
+	#print ("milan area exited")
 
 ## traitement d'une action après un drag'n drop
 func action(element : InBag) -> InBag.ActionResult:

@@ -65,7 +65,7 @@ func _input(event : InputEvent):
 	if event is InputEventMouseButton :
 		var mouseevent : InputEventMouseButton = event as InputEventMouseButton
 		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
-			assert(false,"A priori, on est déjà en dragging, cas impossible")
+			#assert(false,"A priori, on est déjà en dragging, cas impossible")
 			dragging = true
 			startpos = position
 		elif not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :

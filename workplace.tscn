@@ -168,6 +168,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
+offset_transform_position = Vector2(-32, -32)
 
 [node name="Wizz" type="Control" parent="." unique_id=1778662031]
 visible = false

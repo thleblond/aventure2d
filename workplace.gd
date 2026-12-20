@@ -16,8 +16,10 @@ func action(element : InBag) -> InBag.ActionResult:
 		# On est déjà en train d'agir, on ignore
 		return InBag.ActionResult.NONE
 	
-	element.get_parent().remove_child(element)
+	element.get_parent().remove_child(element) # cela déclenche aussi le retrait dans la liste des dropzones
 	$HBoxContainer.add_child(element)
+	element.position = Vector2.ZERO
+	element.dragging = false
 	outilbuilt = checktransform()
 	if outilbuilt != "" :
 		building = true
@@ -62,7 +64,7 @@ func transform(outil : String):
 	
 	var inbagtscn = load("res://inbag.tscn")
 	var inbag : InBag = inbagtscn.instantiate()
-	inbag.create(objet)
+	inbag.createfrom(objet)
 	
 	$HBoxContainer.add_child(inbag)
 	

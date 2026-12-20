@@ -18,7 +18,7 @@ func capture(elt : Node2D):
 		elt.position = center.position
 		elt.captured = true
 		#FIXME : E 0:00:08:155   capturing.gd:20 @ capture(): Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
-		self.get_parent().add_child(elt)
+		self.get_parent().call_deferred("add_child",elt)
 		tell_to_others(elt)
 
 func tell_to_others(newelt):

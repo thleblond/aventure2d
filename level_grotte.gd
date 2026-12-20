@@ -24,3 +24,9 @@ func _on_timer_luciole_timeout() -> void:
 		var tscn : Resource = load("res://objets/luciole.tscn")
 		var luciole = tscn.instantiate()
 		self.add_child(luciole)
+
+func cheat():
+	for i in ["lanterne"]:
+		var tscn = load("res://objets/"+i+".tscn")
+		var inbagicon = ui.addtoinventory(tscn.instantiate())
+		inbagicon.add_inbag_to_level.connect(addinbag.bind())

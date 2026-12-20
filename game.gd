@@ -67,30 +67,11 @@ func _on_start_pressed() -> void:
 	uilevel.get_parent().remove_child(uilevel)
 	startlevel(_level)
 
-func find_node(nom : String, innode : Node2D = null):
-	if innode == null :
-		innode = self
-	if innode.name == nom :
-		return innode
-	else :
-		for child in innode.get_children() :
-			if not child is Node2D : continue
-			var found = find_node(nom, child)
-			if found != null :
-				return found
-		return null
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# traitement des modes triche (Chtrl+Fxx)
-	if Input.is_action_just_pressed("cheat"):
-		for i in ["baton", "plume", "hache", "fleur", "cle", "champignon"]:
-			var tscn = load("res://objets/"+i+".tscn")
-			uilevel.addtoinventory(tscn.instantiate())
-		uilevel.workplace.show()
-		var entree = find_node("EntreeGrotte")
-		if entree != null :
-			entree.position.x = 300
+	if Input.is_action_just_pressed("cheat") and nodelevel.has_method("cheat"):
+		nodelevel.cheat()
 
 	if Input.is_action_just_pressed("nextlevel"):
 		nextlevel()

@@ -16,7 +16,6 @@ func _ready() -> void:
 	super._ready()
 	refspritesol = $Sol0/Herbes
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -58,4 +57,14 @@ func _on_timer_milan_timeout() -> void:
 		var tscn : Resource = load("res://objets/milan.tscn")
 		var milan = tscn.instantiate()
 		self.add_child(milan)
+
+func cheat():
+	for i in ["baton", "plume", "hache", "fleur", "cle", "champignon"]:
+		var tscn = load("res://objets/"+i+".tscn")
+		var inbagicon = ui.addtoinventory(tscn.instantiate())
+		inbagicon.add_inbag_to_level.connect(addinbag.bind())
 		
+		ui.workplace.show()
+		var entree = Utils.find_node("EntreeGrotte",self)
+		if entree != null :
+			entree.position.x = 300

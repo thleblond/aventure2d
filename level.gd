@@ -41,7 +41,7 @@ func build(initjoueur, initui):
 	else : 
 		ui = initui
 		
-	var canvas : CanvasLayer = $Camera2D/CanvasLayer
+	var canvas : CanvasLayer = get_node_or_null("Camera2D/CanvasLayer")
 	if canvas == null :
 		canvas = CanvasLayer.new()
 		$Camera2D.add_child(canvas)
@@ -53,12 +53,12 @@ func build(initjoueur, initui):
 func _ready() -> void:
 	if (joueur == null or ui == null) :
 		build(joueur,ui)
+		joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
 	
 	initjournuit()
 	initneige()
 	
 	joueur.taken.connect(objecttaken.bind())
-	joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
 	ui.in_inventaire.connect(disableperso.bind())
 	if get_node_or_null("Place"):
 		var place = get_node_or_null("Place")
@@ -89,8 +89,16 @@ func showinfoplayer(val = null) :
 		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
 func objecttaken(element : Area2D):
-	ui.addtoinventory(element)
-	
+	var inbagicon : InBagIcon
+	inbagicon = ui.addtoinventory(element)
+	inbagicon.add_inbag_to_level.connect(addinbag.bind())
+
+func addinbag(inbag : InBag):
+	add_child(inbag)
+	var sprite : Sprite2D = inbag.get_node("Sprite2D")
+	var rect := sprite.get_rect()
+	inbag.global_position = get_global_mouse_position() - rect.size/2
+
 func objectuse():
 	pass
 

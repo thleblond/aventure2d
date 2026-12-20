@@ -30,7 +30,7 @@ var exploding : bool = false
 var vanishing : bool = false
 
 func interaction():
-	velocity /= 10 #Vector2.ZERO
+	$FlyingComp.slowdown(10)
 	exploding = true
 	$ExplodeSprite2D.show()
 	$ExplodeSprite2D.play("explode")

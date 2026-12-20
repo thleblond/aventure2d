@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cttgqr0oqbndo"]
+
+[ext_resource type="Script" uid="uid://dmbye1udcitnu" path="res://inbagicon.gd" id="1_yoa7w"]
+[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_kmg5e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aalny"]
+load_path = "res://.godot/imported/objets.png-adeb87ada7da47879ed77fe8dc519a22.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhlia"]
+atlas = SubResource("CompressedTexture2D_aalny")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5ude"]
+atlas = ExtResource("2_kmg5e")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm6us"]
+atlas = SubResource("AtlasTexture_n5ude")
+
+[node name="InBagIcon" type="CenterContainer" unique_id=1456988325]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 0
+script = ExtResource("1_yoa7w")
+
+[node name="IconRect" type="TextureRect" parent="." unique_id=1453345178]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_xhlia")
+expand_mode = 4
+stretch_mode = 3
+
+[node name="SelectRect" type="TextureRect" parent="." unique_id=1537111916]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_lm6us")
+
+[node name="LabelContainer" type="Control" parent="." unique_id=1089261484]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="LabelContainer" unique_id=608128808]
+z_index = 20
+layout_mode = 0
+offset_left = -200.0
+offset_top = -17.0
+offset_right = -14.0
+offset_bottom = -3.0
+size_flags_horizontal = 8
+tooltip_text = "too long text"
+mouse_filter = 1
+theme_override_font_sizes/font_size = 12
+text = "do it too long, too long"
+horizontal_alignment = 2
+
+[connection signal="gui_input" from="." to="." method="on_gui_input"]
+[connection signal="mouse_entered" from="IconRect" to="." method="on_element_mouse_entered"]
+[connection signal="mouse_exited" from="IconRect" to="." method="on_element_mouse_exited"]

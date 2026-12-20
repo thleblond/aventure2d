@@ -1,7 +1,7 @@
 extends Area2D
 class_name Objet
 
-var inbagtscn = preload("res://inbag.tscn")
+var inbagicontscn = preload("res://inbagicon.tscn")
 
 @export var autocatch : bool = false
 var catchable : bool = false
@@ -28,14 +28,14 @@ func _ready() -> void:
 func get_sprite():
 	return $Sprite2D
 
-func toinventory() -> InBag:
-	var inbag : InBag = inbagtscn.instantiate()
-	inbag.create(self)
-	return inbag
+func toinventory() -> InBagIcon:
+	var inbagicon : InBagIcon = inbagicontscn.instantiate()
+	inbagicon.create(self)
+	return inbagicon
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("take") and catchable and body != null:
 		body.take(self)
 		self.queue_free()

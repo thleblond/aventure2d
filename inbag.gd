@@ -1,7 +1,6 @@
-extends CenterContainer
+extends Area2D
 class_name InBag
 
-var _label : Label
 var maxusage : int 
 var movingback : bool = false
 # Mémorisation de la position du inbag avant le 1er _process
@@ -12,103 +11,93 @@ signal on_returned
 
 enum ActionResult { NONE, CONSUME, INUSE}
 
+# le _inbagicon à partir de qui on a été créé
+var _inbagicon : InBagIcon
+
 ## Creation de toute la structure de l'objet en inventaire à partir de l'Objet ramassé
-func create(from : Objet) ->void:
-	var sprite : Sprite2D = from.get_sprite()
+func createfrom(from : InBagIcon) ->void:
+	_inbagicon = from
+	var rect := from.get_rect()
+	var texture = from.get_texture().duplicate()
+	var sprite = $Sprite2D
+	sprite.texture = texture
+	var rect2 = sprite.get_rect()
+	sprite.scale = rect.size / rect2.size
+	#TODO : ménage dans ces variables et calculs inutiles
 	
-	$IconRect.texture = sprite.texture.duplicate()
-	$IconRect.texture.region = sprite.texture.region
-	#$IconRect.size_flags_horizontal = TextureRect.SizeFlags.SIZE_FILL
-	#$IconRect.expand_mode = TextureRect.EXPAND_FIT_HEIGHT
-	z_index = 10
-	set_meta("name",from.name)
+	# à la création à partir d'un InBagIcon, on se considère déjà en dragging
+	dragging = true # TODO à déplacer plutôt par l'appelant
+	z_index = 10 # TODO : chek ? modify ?
+	set_meta("name",from.get_meta("name"))
 	
 	self.maxusage = from.maxusage
 	
-	if _label == null : _label = $LabelContainer/Label # car create peut être appelé avant le ready
-	_label.text = from.name
-	
-	hideselect()
-	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_label = $LabelContainer/Label
-	_label.hide()
-	hideselect()
+	pass
 
 var dragging = false
 var startpos : Vector2
-
-func showselect():
-	$SelectRect.show()
-	
-func hideselect():
-	$SelectRect.hide()
-
-func showicon():
-	$Area2D.input_pickable = true
-	$IconRect.show()
-	
-func hideicon():
-	$Area2D.input_pickable = false
-	$IconRect.hide()
 	
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
-	if not dragging :
-		#print ("entered ", self)
-		showselect()
-		_label.show()
+	if not dragging : # TODO ? check
+		print ("[inbag] mouse entered ", self)
+		pass
 
 func on_element_mouse_exited():
-	if not dragging :
-		hideselect()
-		_label.hide()
+	if not dragging : # TODO ? check
+		print ("[inbag] mouse exited ", self)
+		pass
 
-var droppable : bool = false
-var dropzone : CollisionObject2D  # peut être un Area2D ou un Physics
+var dropzones : Array[CollisionObject2D]  # peuvent être un Area2D ou un Physics
+var droppable : bool :
+	get():
+		return dropzones.size() > 0
+	set(_value):
+		assert(false,"droppable should not be set !!!")
 
-func on_gui_input(event : InputEvent):
+
+var joyspeed : Vector2
+func _input(event : InputEvent):
 	# On ignore les interactions si on est en moveback
 	if movingback : return
 	
 	if event is InputEventMouseButton :
 		var mouseevent : InputEventMouseButton = event as InputEventMouseButton
 		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
+			assert(false,"A priori, on est déjà en dragging, cas impossible")
 			dragging = true
-			_label.hide()
-			hideselect()
 			startpos = position
 		elif not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :
 			dragging = false
 			# On a relaché le drag, que faut-il faire ?
 			if droppable :
-				call_action(dropzone)
+				for zone in dropzones :
+					if call_action(zone) :
+						break
 			else:
 				discard()
 	elif event is InputEventMouseMotion and dragging :
 		var motionevent : InputEventMouseMotion = event as InputEventMouseMotion
 		
 		# Maintenant, ça dépend 
-		self.global_position += motionevent.screen_relative
+		self.position += motionevent.screen_relative
 
-var joyspeed : Vector2
-func _input(event : InputEvent) -> void :
-	if event is InputEventJoypadButton :
+	elif event is InputEventJoypadButton :
 		var padevent : InputEventJoypadButton = event as InputEventJoypadButton
 		if $SelectRect.visible and \
 				( padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) \
 				and padevent.pressed :
 			dragging = true
 			joyspeed = Vector2.ZERO
-			_label.hide()
-			hideselect()
 			startpos = position
 		elif dragging and not padevent.pressed and \
 				(padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK  or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) :
 			dragging = false
 			# On a relaché le drag, que faut-il faire ?
 			if droppable :
-				call_action(dropzone)
+				for zone in dropzones :
+					if call_action(zone): break
 			else:
 				discard()
 	elif event is InputEventJoypadMotion and dragging :
@@ -120,43 +109,47 @@ func _input(event : InputEvent) -> void :
 			joyspeed.y = motionevent.axis_value
 
 
-func call_action(actionnable : Node):
+func call_action(actionnable : Node) -> bool:
 	# Le actionnable est l'objet/??? avec qui on agit et qui gère les conséquences de l'interaction
 	if actionnable.has_method("action") :
 		match actionnable.action(self) :
 			InBag.ActionResult.NONE :
 				# Action sans résultat, retour dans l'inventaire
-				discard()
+				discard() #FIXME
+				return false #FIXME
 			InBag.ActionResult.CONSUME :
 				# On retire l'objet de l'inventaire FIXME
 				on_inbag_used.emit(self)
 				discard()
+				return true
 			InBag.ActionResult.INUSE :
 				pass #FIXME ?
+				return true
 	else :
 		# On vérifie si l'action n'est pas portée par le parent
 		var parent = actionnable.get_parent()
 		if parent != null :
-			call_action(parent)
+			return call_action(parent)
 		# else on va finir par sortir définitivement de la fonction
+	return false
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("action") and dragging and not droppable:
+	if area.is_in_group("action") and dragging :
 		print ("in droppable -- ",area)
 		# on est dans une zone de dépôt
-		droppable = true
-		dropzone = area # Ca peut être la porte par exemple, ou le bonhomme de neige
+		dropzones.append(area) # Ca peut être la porte par exemple, ou le bonhomme de neige
 
 func _on_area_exited(area: Area2D) -> void:
 	#print ("out droppable ",area)
-	if dropzone != null and dropzone is Area2D :
-		# TODO : risque de conflit si on est déjà dans une dropzone body
-		droppable = false
-		dropzone = null
+	var idx = dropzones.find(area)
+	if idx >= 0 :
+		dropzones.remove_at(idx)
 
 func discard():
-	self.position = startpos
-
+	# On se détruit et on réactive le InBagIcon
+	_inbagicon.show() #TODO mouvement back
+	self.queue_free()
+	
 func moveback(from : Vector2):
 	#print ("-pos=",position)
 	global_position = from
@@ -192,22 +185,20 @@ func _process(delta: float) -> void:
 		self.global_position += joyspeed * 8 #TODO : constante
 
 func _on_body_entered(body: Node2D) -> void:
-	#print ("contact avec ", body)
+	print ("contact avec ", body)
 	if body is Luciole :
 		var luciole : Luciole = body as Luciole
 		luciole.action(self)
-	elif body is Perso and not droppable:
-		droppable = true
-		dropzone = body
-	elif body.is_in_group("action") and not droppable :
-		droppable = true
-		dropzone = body
+	elif body is Perso :
+		dropzones.append(body)
+	elif body.is_in_group("action") :
+		dropzones.append(body)
 
 func _on_body_exited(body: Node2D) -> void:
-	#print ("out of contact avec ", body)
-	if dropzone != null and dropzone is PhysicsBody2D :
-		droppable = false # TODO : risque de conflit si on est déjà dans une dropzone area
-		dropzone = null
+	print ("out of contact avec ", body)
+	var idx = dropzones.find(body)
+	if idx >= 0 :
+		dropzones.remove_at(idx)
 
 func capture(contenant : Node2D):
 	$Capturing.capture(contenant) # TODO : pas joli, à refactorer

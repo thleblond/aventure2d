@@ -311,11 +311,16 @@ func take(objet : Area2D):
 	print("took ",objet.name)
 	taken.emit(objet)
 
+func use(InBag):
+	pass
+
 ## Interaction éventuelle avec l'objet InBag passé en paramètre
-func action(inbag : InBag):
+func action(inbag : InBag) -> InBag.ActionResult:
 	if inbag.get_meta("name") == "Lanterne" :
 		accroche(inbag, $AccrocheHaut)
 		return InBag.ActionResult.INUSE
+	else:
+		return InBag.ActionResult.NONE
 
 func accroche(inbag : InBag, point : Marker2D) :
 		inbag.get_parent().remove_child(inbag)

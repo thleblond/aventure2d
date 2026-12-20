@@ -19,11 +19,12 @@ func showworkplace():
 func hideworkplace():
 	workplace.hide()
 	
-func addtoinventory(element : Objet):
-	var inbag : InBag = element.toinventory()
-	inbag.on_inbag_used.connect(use_inbag.bind())
-	inbag.on_returned.connect(returnininventory.bind(),CONNECT_APPEND_SOURCE_OBJECT)
-	%InventoryList.add_child(inbag)
+func addtoinventory(element : Objet) -> InBagIcon:
+	var inbagicon : InBagIcon = element.toinventory()
+	# TODO check or move : inbagicon.on_inbag_used.connect(use_inbag.bind())
+	# TODO check: inbagicon.on_returned.connect(returnininventory.bind(),CONNECT_APPEND_SOURCE_OBJECT)
+	%InventoryList.add_child(inbagicon)
+	return inbagicon
 
 ## Démarre un déplacement de la position courante vers l'InventoryList
 func backtoinventory(inbag : InBag, gpos : Vector2):
@@ -32,9 +33,9 @@ func backtoinventory(inbag : InBag, gpos : Vector2):
 	#print ("to pos : ",inbag.position)
 	inbag.moveback(gpos)
 
-func returnininventory(inbag):
-	%InventoryList.remove_child(inbag)
-	%InventoryList.add_child(inbag)
+#func returnininventory(inbag):
+#	%InventoryList.remove_child(inbag)
+#	%InventoryList.add_child(inbag)
 
 func use_inbag(elt : InBag):
 	elt.maxusage -= 1
@@ -69,10 +70,10 @@ func goto_inventaire(start : bool) -> bool:
 	inventaireselected = 0
 	if %InventoryList.get_child_count() == 0 :
 		return false
-	var inbag : InBag = %InventoryList.get_child(0)
+	var inbagicon : InBagIcon = %InventoryList.get_child(0)
 	inventairemode = true
-	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
-	inbag.showselect()
+	# TODO : Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+	inbagicon.showselect()
 	in_inventaire.emit(true)
 	return true
 
@@ -80,7 +81,7 @@ func selectinbag(idx : int):
 	#print ("selected : ",idx)
 	var inbag : InBag = %InventoryList.get_child(idx)
 	inventairemode = true
-	Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+	#TODO : Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
 	inbag.hideselect()
 	if idx > 6 :
 		%ScrollContainer.scroll_vertical += inbag.size.y

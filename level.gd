@@ -41,12 +41,13 @@ func build(initjoueur, initui):
 	else : 
 		ui = initui
 		
-	var canvas : CanvasLayer = get_node_or_null("Camera2D/CanvasLayer")
-	if canvas == null :
-		canvas = CanvasLayer.new()
-		$Camera2D.add_child(canvas)
-	canvas.layer = 1
-	canvas.add_child(ui)
+	var canvasui : CanvasLayer = get_node_or_null("Camera2D/CanvasUI")
+	if canvasui == null :
+		canvasui = CanvasLayer.new()
+		canvasui.name = "CanvasUI"
+		$Camera2D.add_child(canvasui)
+	canvasui.layer = 1
+	canvasui.add_child(ui)
 	ui.show()
 
 # Called when the node enters the scene tree for the first time.
@@ -94,7 +95,14 @@ func objecttaken(element : Area2D):
 	inbagicon.add_inbag_to_level.connect(addinbag.bind())
 
 func addinbag(inbag : InBag):
-	add_child(inbag)
+	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")
+	if canvasinbag == null :
+		canvasinbag = CanvasLayer.new()
+		canvasinbag.name = "CanvasInBag"
+		self.add_child(canvasinbag)
+		canvasinbag.layer = 2
+	canvasinbag.add_child(inbag)
+	
 	var sprite : Sprite2D = inbag.get_node("Sprite2D")
 	var rect := sprite.get_rect()
 	inbag.global_position = get_global_mouse_position() - rect.size/2

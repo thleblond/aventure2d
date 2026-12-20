@@ -13,6 +13,7 @@ size = Vector2(22, 93)
 radius = 20.0
 
 [node name="InBag" type="Area2D" unique_id=1670547527]
+z_index = 50
 collision_mask = 4
 script = ExtResource("1_3o5ba")
 

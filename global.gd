@@ -16,6 +16,11 @@ func find_node(nom : String, innode : Node2D):
 				return found
 		return null
 
+## Recherche le node racine Level auquel appartient le Node2D ou le Control
+func find_level(canvas : CanvasItem) -> Level: #Node2D ou Control
+	var parent = canvas.find_parent("Level*")
+	return parent
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

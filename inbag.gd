@@ -3,11 +3,10 @@ class_name InBag
 
 var maxusage : int 
 var movingback : bool = false
-# Mémorisation de la position du inbag avant le 1er _process
+## Position du inbag avant le 1er _process (TODO : vérifier si encore utile)
 var movingfrom : Vector2 = Vector2.ZERO
-
-signal on_inbag_used
-signal on_returned
+## Control dans lequel on va remettre l'icone
+var movingto : BoxContainer 
 
 enum ActionResult { NONE, CONSUME, INUSE}
 
@@ -29,7 +28,6 @@ func createfrom(from : InBagIcon) ->void:
 	dragging = true # TODO à déplacer plutôt par l'appelant
 	z_index = 10 # TODO : chek ? modify ?
 	set_meta("name",from.get_meta("name"))
-	
 	self.maxusage = from.maxusage
 	
 # Called when the node enters the scene tree for the first time.
@@ -37,7 +35,6 @@ func _ready() -> void:
 	pass
 
 var dragging = false
-var startpos : Vector2
 	
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
 	if not dragging : # TODO ? check
@@ -64,11 +61,7 @@ func _input(event : InputEvent):
 	
 	if event is InputEventMouseButton :
 		var mouseevent : InputEventMouseButton = event as InputEventMouseButton
-		if mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT :
-			#assert(false,"A priori, on est déjà en dragging, cas impossible")
-			dragging = true
-			startpos = position
-		elif not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :
+		if not mouseevent.pressed and mouseevent.button_index == MOUSE_BUTTON_LEFT and dragging :
 			dragging = false
 			# On a relaché le drag, que faut-il faire ?
 			if droppable :
@@ -90,7 +83,6 @@ func _input(event : InputEvent):
 				and padevent.pressed :
 			dragging = true
 			joyspeed = Vector2.ZERO
-			startpos = position
 		elif dragging and not padevent.pressed and \
 				(padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK  or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) :
 			dragging = false
@@ -119,7 +111,7 @@ func call_action(actionnable : Node) -> bool:
 				return false #FIXME
 			InBag.ActionResult.CONSUME :
 				# On retire l'objet de l'inventaire FIXME
-				on_inbag_used.emit(self)
+				_inbagicon.on_inbag_used.emit(self)
 				discard()
 				return true
 			InBag.ActionResult.INUSE :
@@ -150,12 +142,14 @@ func discard():
 	_inbagicon.show() #TODO mouvement back
 	self.queue_free()
 	
-func moveback(from : Vector2):
+func moveback(from : Vector2,to : BoxContainer): #FIXME après le refacto de InBag
 	#print ("-pos=",position)
 	global_position = from
 	#print ("+pos=",position)
 	movingfrom = position
+	movingto = to
 	movingback = true
+	
 	firstmove = true
 	#print("moveback from ",movingfrom, " to ",Vector2.ZERO)
 
@@ -165,20 +159,23 @@ var firstmove : bool = true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if movingback :
-		if firstmove :
+		if firstmove : # Est-ce encore nécessaire ?
 			#print ("-pos=",position)
-			position = movingfrom
+			position = movingfrom #FIXME : movingfrom est un global....
 			#print ("+pos=",position)
 			firstmove = false
 		
+		
+		var direction = (movingto.global_position - global_position)
 		var deplacement : float = SPEED * delta
-		if position == Vector2.ZERO or deplacement > (position).length() : # distance par rapport à ZERO
+		
+		if deplacement > (direction).length() : # distance par rapport à ZERO
 			# On est arrivé
 			movingback = false
-			on_returned.emit()
+			_inbagicon.on_returned.emit(self)
 		else :
 			#print("--",position)
-			position -= (position).normalized() * deplacement
+			position += direction.normalized() * deplacement
 			#print("++",position)
 	
 	elif dragging and joyspeed != Vector2.ZERO :

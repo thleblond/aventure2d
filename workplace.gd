@@ -11,14 +11,25 @@ func _ready() -> void:
 var building : bool = false
 var outilbuilt : String
 
+var text64x64 := load("res://resources/void64x64.tres")
+
+func addinbag(element : InBag):
+	var textrect = TextureRect.new()
+	textrect.set_meta("name",element.get_meta("name"))
+	textrect.texture = text64x64
+	textrect.add_child(element)
+	element.position = Vector2.ZERO
+	$HBoxContainer.add_child(textrect)
+	return textrect
+	
+## Traitement de l'action d'un InBag externe avec le Workplace
 func action(element : InBag) -> InBag.ActionResult:
 	if building :
 		# On est déjà en train d'agir, on ignore
 		return InBag.ActionResult.NONE
 	
 	element.get_parent().remove_child(element) # cela déclenche aussi le retrait dans la liste des dropzones
-	$HBoxContainer.add_child(element)
-	element.position = Vector2.ZERO
+	addinbag(element)
 	element.dragging = false
 	outilbuilt = checktransform()
 	if outilbuilt != "" :
@@ -38,8 +49,8 @@ func checktransform() -> String:
 		var foundall : bool = true
 		for elt in constructions[outil]["elts"] :
 			var found : bool = false
-			for inbag in $HBoxContainer.get_children():
-				if inbag.get_meta("name") == elt :
+			for textrect in $HBoxContainer.get_children():
+				if textrect.get_meta("name") == elt :
 					found = true
 					break
 			if found == false :
@@ -50,31 +61,37 @@ func checktransform() -> String:
 	return ""
 
 func transform(outil : String):
-	for elt in constructions[outil] :
-		for inbag in $HBoxContainer.get_children():
-			if inbag.get_meta("name") == elt :
-				# On supprime l'elt, car on va l'utiliser
-				$HBoxContainer.remove_child(inbag)
-				inbag.queue_free()
+	# On recherche parmi les éléments à construire
+	for elt in constructions[outil]["elts"] :
+		for textrect in $HBoxContainer.get_children():
+			if textrect.get_meta("name") == elt :
+				# On supprime le textrect et le inbag contenu, car on va le consommer
+				# TODO : il faudrait tenir compte de maxusage...
+				$HBoxContainer.remove_child(textrect)
+				textrect.queue_free()
 				break
 	
-	# et il faut créer le InBag, en pasant par un "Objet"...
-	var objettscn = load(constructions[outil]["res"])
-	var objet = objettscn.instantiate()
-	
-	var inbagtscn = load("res://inbag.tscn")
-	var inbag : InBag = inbagtscn.instantiate()
-	inbag.createfrom(objet)
-	
-	$HBoxContainer.add_child(inbag)
-	
+	# et il faut créer le InBag, en passant par un "Objet" et un "InbagIcon"...
+	var objet : Objet = load(constructions[outil]["res"]).instantiate()
+	var inbagicon : InBagIcon = load("res://inbagicon.tscn").instantiate()
+	inbagicon.create(objet)
+	inbagicon.add_inbag_to_level.connect()
+	var inbag : InBag = load("res://inbag.tscn").instantiate()
+	inbag.createfrom(inbagicon)
+	addinbag(inbag)
+	objet.queue_free()
+
 ## Vide ce qui reste encore dans le HBox des éléments déjà posés
 func reset():
-	for inbag in $HBoxContainer.get_children():
+	for elt in $HBoxContainer.get_children():
+		var inbag : InBag = elt.get_child(0)
 		var gpos = inbag.global_position
 		#print(gpos, " in reset")
-		$HBoxContainer.remove_child(inbag)
-		# renvoie le inbag dans l'ui
+		$HBoxContainer.remove_child(elt)
+		elt.remove_child(inbag)
+		elt.queue_free()
+		# renvoie le inbag dans le Canvas spécial des inbag en mouvement
+		Utils.find_level(self).addinbag(inbag, gpos)
 		back_to_inventory.emit(inbag,gpos)
 
 func _on_close_gui_input(event: InputEvent) -> void:

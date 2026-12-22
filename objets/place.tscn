@@ -8,6 +8,8 @@ size = Vector2(77, 35.25)
 
 [node name="Place" type="Area2D" unique_id=1160531194 groups=["action"]]
 scale = Vector2(2, 2)
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_lr65r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]

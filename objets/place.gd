@@ -28,15 +28,3 @@ func _on_body_exited(abody: Node2D) -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("take") and incontact and body != null:
 		ui.showworkplace()
-
-var acting : bool = false
-var actor : Area2D
-func _on_area_entered(area: Area2D) -> void:
-	if incontact:
-		acting = true
-		actor = area
-
-func _on_area_exited(area: Area2D) -> void:
-	acting = false
-	actor = null
-	print ("bonhommme area exited")

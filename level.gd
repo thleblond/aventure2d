@@ -90,11 +90,9 @@ func showinfoplayer(val = null) :
 		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
 func objecttaken(element : Area2D):
-	var inbagicon : InBagIcon
-	inbagicon = ui.addtoinventory(element)
-	inbagicon.add_inbag_to_level.connect(addinbag.bind())
+	ui.addtoinventory(element)
 
-func addinbag(inbag : InBag):
+func addinbag(inbag : InBag, gpos : Vector2 = Vector2.ZERO):
 	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")
 	if canvasinbag == null :
 		canvasinbag = CanvasLayer.new()
@@ -103,9 +101,14 @@ func addinbag(inbag : InBag):
 		canvasinbag.layer = 2
 	canvasinbag.add_child(inbag)
 	
-	var sprite : Sprite2D = inbag.get_node("Sprite2D")
-	var rect := sprite.get_rect()
-	inbag.global_position = get_global_mouse_position() - rect.size/2
+	if gpos != Vector2.ZERO :
+		inbag.global_position = gpos
+	else :
+		#var sprite : Sprite2D = inbag.get_node("Sprite2D")
+		#var rect := sprite.get_rect()
+		# Dans ce cas, c'est à l'appelant de position l'InBag
+		pass
+	
 
 func objectuse():
 	pass

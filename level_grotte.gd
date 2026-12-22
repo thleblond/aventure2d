@@ -28,5 +28,4 @@ func _on_timer_luciole_timeout() -> void:
 func cheat():
 	for i in ["lanterne"]:
 		var tscn = load("res://objets/"+i+".tscn")
-		var inbagicon = ui.addtoinventory(tscn.instantiate())
-		inbagicon.add_inbag_to_level.connect(addinbag.bind())
+		ui.addtoinventory(tscn.instantiate())

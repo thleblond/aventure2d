@@ -11,7 +11,8 @@ enum ActionResult { NONE, CONSUME, INUSE}
 
 @onready var inbagtscn = preload("res://inbag.tscn")
 
-signal add_inbag_to_level
+signal on_returned
+signal on_inbag_used
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,7 +66,6 @@ func on_element_mouse_exited():
 	hideselect()
 	_label.hide()
 
-var inbag : InBag
 var selected : bool = false
 func on_gui_input(event : InputEvent):
 	# On ignore les interactions si on est en moveback
@@ -79,17 +79,18 @@ func on_gui_input(event : InputEvent):
 			selected = false
 			# On a relaché le drag, que faut-il faire ? TODO/FIXME
 	elif event is InputEventMouseMotion and selected :
-		var motionevent : InputEventMouseMotion = event as InputEventMouseMotion
-		
-		#On remplace par l'objet InBag correspondant
-		inbag = inbagtscn.instantiate()
-		inbag.createfrom(self)
-		
+		# On masque l'objet (c'est ailleurs qu'on le détruira si utilisé
 		hide() # le _mouse_exit event se charge de masque le Label et le SelectRect
+
+		#On remplace par l'objet InBag correspondant
+		var inbag : InBag = inbagtscn.instantiate()
+		inbag.createfrom(self)
 		selected = false
 		# Maintenant, ça dépend TODO
-		#self.global_position += motionevent.screen_relative
-		add_inbag_to_level.emit(inbag)
+		Utils.find_level(self).addinbag(inbag)
+		inbag.global_position = self.global_position
+		#get_viewport().get_global_mouse_position()
+		
 		# Après ça, c'est InBag qui est censé prendre le relais TODO check
 		pass
 
@@ -119,40 +120,7 @@ func _input(event : InputEvent) -> void :
 			joyspeed.y = motionevent.axis_value
 
 func discard():
+	assert(false, "FIXME : n'a plus sa place ici")
 	self.position = startpos
 	show()
 	dragging = false
-
-func moveback(from : Vector2):
-	#print ("-pos=",position)
-	global_position = from
-	#print ("+pos=",position)
-	movingfrom = position
-	movingback = true
-	firstmove = true
-	#print("moveback from ",movingfrom, " to ",Vector2.ZERO)
-
-const SPEED = 8.0*80
-
-var firstmove : bool = true
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if movingback :
-		if firstmove :
-			#print ("-pos=",position)
-			position = movingfrom
-			#print ("+pos=",position)
-			firstmove = false
-		
-		var deplacement : float = SPEED * delta
-		if position == Vector2.ZERO or deplacement > (position).length() : # distance par rapport à ZERO
-			# On est arrivé
-			movingback = false
-			#TODO ? on_returned.emit()
-		else :
-			#print("--",position)
-			position -= (position).normalized() * deplacement
-			#print("++",position)
-	
-	elif dragging and joyspeed != Vector2.ZERO :
-		self.global_position += joyspeed * 8 #TODO : constante

@@ -21,28 +21,29 @@ func hideworkplace():
 	
 func addtoinventory(element : Objet) -> InBagIcon:
 	var inbagicon : InBagIcon = element.toinventory()
-	# TODO check or move : inbagicon.on_inbag_used.connect(use_inbag.bind())
-	# TODO check: inbagicon.on_returned.connect(returnininventory.bind(),CONNECT_APPEND_SOURCE_OBJECT)
+	inbagicon.on_inbag_used.connect(use_inbag.bind())
+	inbagicon.on_returned.connect(returnininventory.bind()) #,CONNECT_APPEND_SOURCE_OBJECT)
 	%InventoryList.add_child(inbagicon)
 	return inbagicon
 
 ## Démarre un déplacement de la position courante vers l'InventoryList
 func backtoinventory(inbag : InBag, gpos : Vector2):
 	#print(gpos, " in back")
-	%InventoryList.add_child(inbag)
+	#%InventoryList.add_child(inbag._inbagicon)
 	#print ("to pos : ",inbag.position)
-	inbag.moveback(gpos)
+	inbag.moveback(gpos,%InventoryList)
 
-#func returnininventory(inbag):
-#	%InventoryList.remove_child(inbag)
-#	%InventoryList.add_child(inbag)
+func returnininventory(inbag):
+	var inbagicon : InBagIcon = inbag._inbagicon
+	inbagicon.show()
+	inbag.queue_free()
 
-func use_inbag(elt : InBag):
+func use_inbag(elt : InBagIcon):
 	elt.maxusage -= 1
 	if elt.maxusage <= 0 :
 		removefrominventory(elt)
 
-func removefrominventory(elt : InBag):
+func removefrominventory(elt : InBagIcon):
 	%InventoryList.remove_child(elt)
 	print ("remove from inventory : ",elt.name)
 
@@ -54,14 +55,6 @@ func _on_element_body_entered(abody: Node2D) -> void:
 func _on_element_body_exited(abody: Node2D) -> void:
 	if abody.is_in_group("perso"):
 		body = null
-
-func position_in_ui(c : Control) -> Vector2:
-	if c == self : return Vector2.ZERO
-	var decale : Vector2 # FIXME : inutile
-	if c is ScrollContainer :
-		var scroll = c as ScrollContainer
-		decale = Vector2(scroll.scroll_horizontal,scroll.scroll_vertical)
-	return c.position + position_in_ui(c.get_parent())
 	
 signal in_inventaire(start : bool)
 var inventairemode : bool = false

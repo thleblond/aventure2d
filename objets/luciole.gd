@@ -38,6 +38,8 @@ func action(element : InBag) -> InBag.ActionResult:
 
 func newcapture(elt : Luciole) :
 		$PointLight2D.texture_scale = 2.0
+		$PointLight2D.texture.width += 50
+		$PointLight2D.texture.height += 50
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

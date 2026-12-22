@@ -1,7 +1,8 @@
 extends Node2D
 
 var levels = [{ "name" : "montagne" }, \
-			  {"name" : "grotte" } \
+			  {"name" : "grotte" }, \
+			  {"name" : "plage" } \
 			] 
 var _level = 0
 var joueur : CharacterBody2D

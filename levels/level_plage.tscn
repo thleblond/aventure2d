@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://chompl51r4ox7"]
+
+[ext_resource type="Texture2D" uid="uid://bbnc4y1ktkr7l" path="res://resources/sprites/decor0014.png" id="1_3nxay"]
+[ext_resource type="Script" uid="uid://q5vpujkhxeix" path="res://levels/level_plage.gd" id="1_x4fx4"]
+[ext_resource type="Texture2D" uid="uid://pf4i81fv4l3x" path="res://resources/sprites/decor0012.png" id="2_x4fx4"]
+[ext_resource type="Texture2D" uid="uid://fdtcyp7iu4i5" path="res://resources/sprites/decor0011.png" id="3_24cpg"]
+[ext_resource type="Texture2D" uid="uid://dorform24yyei" path="res://resources/sprites/decor0010.png" id="4_wq5aa"]
+[ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="7_n8dfe"]
+[ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="9_cnr88"]
+[ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="14_ub0t2"]
+[ext_resource type="PackedScene" uid="uid://b2eh3tsmyyj4a" path="res://composants/journuit.tscn" id="15_2c7cl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
+size = Vector2(1151, 44)
+
+[node name="LevelPlage" type="Node2D" unique_id=1594605043]
+script = ExtResource("1_x4fx4")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
+z_index = 1
+anchor_mode = 0
+position_smoothing_speed = 20.0
+
+[node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Sol0" unique_id=1053579343]
+position = Vector2(577, 608)
+shape = SubResource("RectangleShape2D_vpl4w")
+
+[node name="ParallaxCiel" type="Parallax2D" parent="Sol0" unique_id=1493967090]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Ciel" type="Sprite2D" parent="Sol0/ParallaxCiel" unique_id=1761447842]
+position = Vector2(0, -5)
+texture = ExtResource("1_3nxay")
+centered = false
+
+[node name="ParallaxVegetation" type="Parallax2D" parent="Sol0" unique_id=1267639834]
+scroll_scale = Vector2(0.8, 1)
+repeat_size = Vector2(1142, 0)
+
+[node name="Mer" type="Sprite2D" parent="Sol0/ParallaxVegetation" unique_id=1602485830]
+texture = ExtResource("2_x4fx4")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="Sol0" unique_id=596034325]
+repeat_size = Vector2(1142, 0)
+
+[node name="SableBord" type="Sprite2D" parent="Sol0/Parallax2D" unique_id=1133735891]
+texture = ExtResource("3_24cpg")
+centered = false
+
+[node name="Sable" type="Sprite2D" parent="Sol0" unique_id=1661265271]
+z_index = 4
+texture = ExtResource("4_wq5aa")
+centered = false
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=978811652]
+color = Color(1, 1, 0.9063318, 1)
+energy = 0.0
+height = 1.0
+
+[node name="Cle" parent="." unique_id=279741529 instance=ExtResource("7_n8dfe")]
+position = Vector2(1096, 558)
+
+[node name="Fleur" parent="." unique_id=640052988 instance=ExtResource("9_cnr88")]
+position = Vector2(895, 577)
+
+[node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
+wait_time = 2.0
+autostart = true
+
+[node name="Place" parent="." unique_id=1269938662 instance=ExtResource("14_ub0t2")]
+visible = false
+position = Vector2(1221, 633)
+scale = Vector2(1, 1)
+
+[node name="StartPosMarker" type="Marker2D" parent="." unique_id=1821964807]
+position = Vector2(145, 580)
+
+[node name="JourNuit" parent="." unique_id=605892424 instance=ExtResource("15_2c7cl")]
+z_index = 1
+startnight = 600.0
+stopnight = 1500.0
+
+[connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

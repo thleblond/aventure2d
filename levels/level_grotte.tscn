@@ -71,3 +71,4 @@ position = Vector2(400, 602)
 position = Vector2(2156, 488)
 
 [connection signal="timeout" from="TimerLuciole" to="." method="_on_timer_luciole_timeout"]
+[connection signal="end_of_level" from="SortieGrotte" to="." method="_on_passage_end_of_level"]

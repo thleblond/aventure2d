@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwd6fk4dhd1lf"]
 
 [ext_resource type="Script" uid="uid://cybgkgedt2dok" path="res://levels/level_montagne.gd" id="1_dbj1b"]
+[ext_resource type="PackedScene" uid="uid://bxyij4xitfxtp" path="res://objets/blocage.tscn" id="7_df0pq"]
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]
@@ -74,6 +75,10 @@ z_index = 4
 texture = ExtResource("20_e36ub")
 centered = false
 
+[node name="Blocage" parent="Sol0" unique_id=1019778745 instance=ExtResource("7_df0pq")]
+position = Vector2(66, 513)
+collision_layer = 3
+
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=978811652]
 color = Color(1, 1, 0.9063318, 1)
 energy = 0.0
@@ -96,6 +101,7 @@ scale = Vector2(2, 2)
 position = Vector2(971, 615)
 
 [node name="EntreeGrotte" parent="." unique_id=1160531194 instance=ExtResource("15_8llm3")]
+visible = false
 position = Vector2(7800, 544)
 
 [node name="TimerOiseau" type="Timer" parent="." unique_id=1697037205]
@@ -127,7 +133,7 @@ position = Vector2(1221, 633)
 scale = Vector2(1, 1)
 
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1821964807]
-position = Vector2(138, 601)
+position = Vector2(188, 601)
 
 [node name="JourNuit" parent="." unique_id=605892424 instance=ExtResource("15_6fu5h")]
 z_index = 1

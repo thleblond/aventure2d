@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gyv3gmhn3vg7"]
 
 [ext_resource type="Script" uid="uid://b3jyucbmpy5c2" path="res://objets/passage.gd" id="1_uxgon"]
-[ext_resource type="Texture2D" uid="uid://djf2c6yddwkyb" path="res://resources/sprites/entree_grotte.png" id="2_sishx"]
+[ext_resource type="Texture2D" uid="uid://c4rddh843rv64" path="res://resources/sprites/sortie_grotte.png" id="2_uxgon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
 size = Vector2(63, 105)
@@ -13,11 +13,11 @@ metadata/_custom_type_script = "uid://b3jyucbmpy5c2"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=594738425]
 scale = Vector2(2, 2)
-texture = ExtResource("2_sishx")
+texture = ExtResource("2_uxgon")
 region_rect = Rect2(0, 0, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1880691113]
-position = Vector2(1.5, 26.5)
+position = Vector2(1, 46)
 shape = SubResource("RectangleShape2D_vpl4w")
 
 [node name="Label" type="Label" parent="." unique_id=2045458573]
@@ -27,7 +27,5 @@ offset_bottom = -14.0
 theme_override_font_sizes/font_size = 8
 text = "Sors"
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

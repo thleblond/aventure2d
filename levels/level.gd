@@ -90,7 +90,7 @@ func showinfoplayer(val = null) :
 		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
 func objecttaken(element : Area2D):
-	ui.addtoinventory(element)
+	ui.objettoinventory(element)
 
 func addinbag(inbag : InBag, gpos : Vector2 = Vector2.ZERO):
 	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")

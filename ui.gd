@@ -7,7 +7,7 @@ var workplace : Container
 func _ready() -> void:
 	workplace = $CenterContainer/WorkPlace
 	workplace.back_to_inventory.connect(backtoinventory.bind())
-	workplace.new_in_inventory.connect(addtoinventory.bind())
+	workplace.new_in_inventory.connect(inbagtoinventory.bind())
 	reset()
 
 func reset():
@@ -19,8 +19,12 @@ func showworkplace():
 func hideworkplace():
 	workplace.hide()
 	
-func addtoinventory(element : Objet) -> InBagIcon:
+func objettoinventory(element : Objet) -> InBagIcon:
 	var inbagicon : InBagIcon = element.toinventory()
+	inbagtoinventory(inbagicon)
+	return inbagicon
+
+func inbagtoinventory(inbagicon : InBagIcon) -> InBagIcon:
 	inbagicon.on_inbag_used.connect(use_inbag.bind())
 	inbagicon.on_returned.connect(returnininventory.bind()) #,CONNECT_APPEND_SOURCE_OBJECT)
 	%InventoryList.add_child(inbagicon)

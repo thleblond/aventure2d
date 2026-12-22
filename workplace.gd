@@ -1,7 +1,7 @@
 extends PanelContainer
 
 signal back_to_inventory(elt : InBag)
-signal new_in_inventory(elt : Objet)
+signal new_in_inventory(elt : InBagIcon)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -75,7 +75,8 @@ func transform(outil : String):
 	var objet : Objet = load(constructions[outil]["res"]).instantiate()
 	var inbagicon : InBagIcon = load("res://inbagicon.tscn").instantiate()
 	inbagicon.create(objet)
-	inbagicon.add_inbag_to_level.connect()
+	inbagicon.hide()
+	new_in_inventory.emit(inbagicon)
 	var inbag : InBag = load("res://inbag.tscn").instantiate()
 	inbag.createfrom(inbagicon)
 	addinbag(inbag)

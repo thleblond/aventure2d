@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b7p0c8e2r8qf1"]
 
 [ext_resource type="Script" uid="uid://cr02u1sd6jded" path="res://level_grotte.gd" id="1_26ifg"]
-[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="1_wkxbi"]
 [ext_resource type="Texture2D" uid="uid://dsm8xfbx2g077" path="res://resources/sprites/grotte0004.png" id="2_26ifg"]
 [ext_resource type="Texture2D" uid="uid://cgqobb0t1it8q" path="res://resources/sprites/grotte0003.png" id="3_bwclf"]
 [ext_resource type="Texture2D" uid="uid://dkodasgwdh23f" path="res://resources/sprites/grotte0000.png" id="4_b76wi"]
@@ -17,10 +16,6 @@ script = ExtResource("1_26ifg")
 z_index = 1
 anchor_mode = 0
 position_smoothing_speed = 20.0
-
-[node name="UI" parent="Camera2D" unique_id=911893994 instance=ExtResource("1_wkxbi")]
-visible = false
-z_index = 9
 
 [node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=1206316113]
 

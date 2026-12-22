@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwd6fk4dhd1lf"]
 
-[ext_resource type="Script" uid="uid://cybgkgedt2dok" path="res://level_montagne.gd" id="1_dbj1b"]
+[ext_resource type="Script" uid="uid://cybgkgedt2dok" path="res://levels/level_montagne.gd" id="1_dbj1b"]
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="10_lc2xo"]

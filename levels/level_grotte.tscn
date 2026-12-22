@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://b7p0c8e2r8qf1"]
 
-[ext_resource type="Script" uid="uid://cr02u1sd6jded" path="res://level_grotte.gd" id="1_26ifg"]
+[ext_resource type="Script" uid="uid://cr02u1sd6jded" path="res://levels/level_grotte.gd" id="1_26ifg"]
 [ext_resource type="Texture2D" uid="uid://dsm8xfbx2g077" path="res://resources/sprites/grotte0004.png" id="2_26ifg"]
 [ext_resource type="Texture2D" uid="uid://cgqobb0t1it8q" path="res://resources/sprites/grotte0003.png" id="3_bwclf"]
 [ext_resource type="Texture2D" uid="uid://dkodasgwdh23f" path="res://resources/sprites/grotte0000.png" id="4_b76wi"]
+[ext_resource type="PackedScene" uid="uid://gyv3gmhn3vg7" path="res://objets/sortie_grotte.tscn" id="6_b76wi"]
 [ext_resource type="PackedScene" uid="uid://i0t5pwl16mmq" path="res://objets/lanterne.tscn" id="6_bwclf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cckc8"]
@@ -55,6 +56,7 @@ centered = false
 position = Vector2(138, 601)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=675566087]
+visible = false
 color = Color(0.8117647, 0.70980394, 0.5568628, 1)
 blend_mode = 1
 
@@ -64,5 +66,8 @@ autostart = true
 
 [node name="Lanterne" parent="." unique_id=474756727 instance=ExtResource("6_bwclf")]
 position = Vector2(400, 602)
+
+[node name="SortieGrotte" parent="." unique_id=2117267746 instance=ExtResource("6_b76wi")]
+position = Vector2(2156, 488)
 
 [connection signal="timeout" from="TimerLuciole" to="." method="_on_timer_luciole_timeout"]

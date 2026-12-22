@@ -44,7 +44,7 @@ func nextlevel():
 	
 
 func startlevel(level : int):
-	var tscn = load("res://level_"+levels[level]["name"]+".tscn")
+	var tscn = load("res://levels/level_"+levels[level]["name"]+".tscn")
 	nodelevel = tscn.instantiate()
 	nodelevel.end_of_level.connect(endoflevel.bind(),) #TODO
 	

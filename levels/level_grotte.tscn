@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dsm8xfbx2g077" path="res://resources/sprites/grotte0004.png" id="2_26ifg"]
 [ext_resource type="Texture2D" uid="uid://cgqobb0t1it8q" path="res://resources/sprites/grotte0003.png" id="3_bwclf"]
 [ext_resource type="Texture2D" uid="uid://dkodasgwdh23f" path="res://resources/sprites/grotte0000.png" id="4_b76wi"]
+[ext_resource type="PackedScene" uid="uid://bxyij4xitfxtp" path="res://objets/blocage.tscn" id="5_6uwyj"]
 [ext_resource type="PackedScene" uid="uid://gyv3gmhn3vg7" path="res://objets/sortie_grotte.tscn" id="6_b76wi"]
 [ext_resource type="PackedScene" uid="uid://i0t5pwl16mmq" path="res://objets/lanterne.tscn" id="6_bwclf"]
 
@@ -52,8 +53,12 @@ z_index = 4
 texture = ExtResource("4_b76wi")
 centered = false
 
+[node name="Blocage" parent="Sol0" unique_id=1019778745 instance=ExtResource("5_6uwyj")]
+position = Vector2(66, 513)
+collision_layer = 3
+
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1365106342]
-position = Vector2(138, 601)
+position = Vector2(181, 601)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=675566087]
 visible = false

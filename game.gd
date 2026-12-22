@@ -75,4 +75,7 @@ func _process(delta: float) -> void:
 		nodelevel.cheat()
 
 	if Input.is_action_just_pressed("nextlevel"):
-		nextlevel()
+		if nodelevel == null : # Si on a fait Ctrl+F11 avant le début, on démarre
+			_on_start_pressed()
+		else:
+			nextlevel()

@@ -42,7 +42,7 @@ func printstatus():
 		print ("-------------------------")
 
 func _ready():
-	%AnimatedSprite.play("default")
+	playanim("default")
 
 func _input(event : InputEvent):
 	if event.is_action_pressed("debug"):
@@ -99,7 +99,7 @@ func _physics_process(delta: float) -> void:
 					velocity.x *= RUNFACTOR
 				if not %AnimatedSprite.is_playing():
 					actionself = ACT.WALK
-					%AnimatedSprite.play("walk")
+					playanim("walk" + animmodifier())
 		else:
 			# On ne s'arrête que si on est au sol
 			if is_on_floor():
@@ -133,63 +133,97 @@ func _physics_process(delta: float) -> void:
 			change_position(STAND.TOLEFT) #FIXME
 		change_action(ACT.WALK)
 
+
+func animmodifier() -> String:
+	var modifier = ""
+	if $AccrocheHaut.get_child_count() > 0 :
+		modifier += "+acchaut"
+	# TODO : autoriser les 2 modifiers
+	elif $AccrocheBas.get_child_count() > 0 :
+		modifier += "+accbas"
+	return modifier
+
+func realanim(animation : String) -> String :
+	var real = animation+animmodifier()
+	if not %AnimatedSprite.sprite_frames.has_animation(real):
+		real = animation
+	return real
+
+func playanim(animation : StringName, forewards : bool = true):
+	if forewards :
+		%AnimatedSprite.play(realanim(animation))
+	else:
+		%AnimatedSprite.play_backwards(realanim(animation))
+
+func playanim_backwards(animation : StringName) :
+	playanim(animation,false)
+
+func update_anim():
+	if not %AnimatedSprite.is_playing() :
+		playanim("default")
+	else :
+		var frame_current : int = %AnimatedSprite.frame
+		var realanim = realanim(%AnimatedSprite.animation)
+		if realanim != %AnimatedSprite.animation :
+			%AnimatedSprite.play(%AnimatedSprite.animation)
+			%AnimatedSprite.frame = frame_current
+		# FIXME : changer l''animation mais reproendre au même progress
+
 func face_to_toright():
-	flip(false)
-	%AnimatedSprite.play("turn")
 	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
+	flip(false)
+	playanim("turn")
 	
 func toright_to_face():
-	%AnimatedSprite.play_backwards("turn")
 	%AnimatedSprite.set_meta("to",STAND.FACE)
+	playanim_backwards("turn") # backwards
 	
 func toright_to_jump():
-	%AnimatedSprite.play("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.JUMPRIGHT)
+	playanim("walkjump")
 
 func jump_to_toright():
-	flip(false)
-	%AnimatedSprite.play_backwards("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
+	flip(false)
+	playanim_backwards("walkjump")
 	
 func face_to_toleft():
-	flip(true)
-	%AnimatedSprite.play("turn")
 	%AnimatedSprite.set_meta("to",STAND.TOLEFT)
+	flip(true)
+	playanim("turn"+animmodifier())
 	
 func toleft_to_face():
-	%AnimatedSprite.play_backwards("turn")
 	%AnimatedSprite.set_meta("to",STAND.FACE)
+	playanim_backwards("turn"+animmodifier())
 	
 func toleft_to_jump():
-	%AnimatedSprite.play("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.JUMPLEFT)
+	playanim("walkjump")
 	
 func face_to_jump():
-	flip(false)
-	%AnimatedSprite.play("jump")
 	%AnimatedSprite.set_meta("to",STAND.JUMP)
+	flip(false)
+	playanim("jump")
 
 func jump_to_toleft():
-	flip(true)
-	%AnimatedSprite.play_backwards("walkjump")
 	%AnimatedSprite.set_meta("to",STAND.TOLEFT)
+	flip(true)
+	playanim_backwards("walkjump")
 
 func jump_to_face():
-	flip(false)
-	%AnimatedSprite.play_backwards("jump")
 	%AnimatedSprite.set_meta("to",STAND.FACE)
+	flip(false)
+	playanim_backwards("jump")
 
 func flip(versgauche : bool) :
 	if %AnimatedSprite.flip_h != versgauche :
 		# donc il y a changement de position
 		for marker in [ $AccrocheHaut, $AccrocheBas ] :
+			# On inverse la position du marker
+			marker.position.x = -marker.position.x
+			# On décale aussi les objets accrochés
 			for child in marker.get_children() :
-				if versgauche :
-					child.position.x = -child.size.x
-					pass
-				else :
-					child.position.x = 0
-			marker.position.x *= -1
+				child.position.x = -child.size().x
 	%AnimatedSprite.flip_h = versgauche
 	
 var transitions : Dictionary = {
@@ -323,10 +357,18 @@ func action(inbag : InBag) -> InBag.ActionResult:
 		return InBag.ActionResult.NONE
 
 func accroche(inbag : InBag, point : Marker2D) :
-		inbag.get_parent().remove_child(inbag)
-		inbag.position = Vector2.ZERO
-		point.add_child(inbag)
-	
+	inbag.get_parent().remove_child(inbag)
+	inbag.position = Vector2(-inbag.size().x,0)
+	point.add_child(inbag)
+	update_anim()
+
+func decroche(point : Marker2D):
+	var inbag = point.get_child(0)
+	point.remove_child(inbag)
+	# FIXME : on en fait quoi ?
+	inbag.queue_free()
+	update_anim()
+
 func change_action(to: ACT, inter: bool = false):
 	if actionself == to:
 		# On est toujours dans le même action, on laisse aller

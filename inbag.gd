@@ -34,6 +34,11 @@ func createfrom(from : InBagIcon) ->void:
 func _ready() -> void:
 	pass
 
+## retourne la taille réelle du Sprite affiché
+func size() -> Vector2 :
+	var rect : Rect2 = $Sprite2D.get_rect()
+	return rect.size
+
 var dragging = false
 	
 func on_element_mouse_entered():  #elt non utilisé, mais pourrait...
@@ -115,6 +120,8 @@ func call_action(actionnable : Node) -> bool:
 				discard()
 				return true
 			InBag.ActionResult.INUSE :
+				# Par défaut l'objet reste dans l'inventaire en tant que InBagIcon.
+				#TODO : s'assurer du nettoyage de l'InBagIcon quand on détruit l'InBag
 				pass #FIXME ?
 				return true
 	else :

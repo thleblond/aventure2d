@@ -76,14 +76,14 @@ func goto_inventaire(start : bool) -> bool:
 
 func selectinbag(idx : int):
 	#print ("selected : ",idx)
-	var inbag : InBag = %InventoryList.get_child(idx)
+	var inbagicon : InBagIcon = %InventoryList.get_child(idx)
 	inventairemode = true
-	#TODO : Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
-	inbag.hideselect()
+	#TODO : Input.warp_mouse(position_in_ui(inbagicon) + inbagicon.size/2)
+	inbagicon.hideselect()
 	if idx > 6 :
-		%ScrollContainer.scroll_vertical += inbag.size.y
-	elif idx * inbag.size.y < %ScrollContainer.scroll_vertical : # FIXME
-		%ScrollContainer.scroll_vertical -= inbag.size.y
+		%ScrollContainer.scroll_vertical += inbagicon.size.y
+	elif idx * inbagicon.size.y < %ScrollContainer.scroll_vertical : # FIXME
+		%ScrollContainer.scroll_vertical -= inbagicon.size.y
 		
 func _input(event : InputEvent):
 	if Input.is_action_just_pressed("ui_down"):

@@ -62,9 +62,9 @@ func _on_timer_milan_timeout() -> void:
 func cheat():
 	for i in ["baton", "plume", "hache", "fleur", "cle", "champignon"]:
 		var tscn = load("res://objets/"+i+".tscn")
-		ui.objettoinventory(tscn.instantiate())
+		sac.objettoinventory(tscn.instantiate())
 		
-		ui.workplace.show()
+		sac.workplace.show()
 		var entree = Utils.find_node("EntreeGrotte",self)
 		if entree != null :
 			entree.position.x = 300

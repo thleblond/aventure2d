@@ -1,24 +1,13 @@
-extends PanelContainer
+extends MarginContainer
+class_name UiSac
 
-## Dictionnaire des objets dans l'inventaire
-var workplace : Container
+@export var workplace : WorkPlace
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	workplace = $CenterContainer/WorkPlace
 	workplace.back_to_inventory.connect(backtoinventory.bind())
 	workplace.new_in_inventory.connect(inbagtoinventory.bind())
-	reset()
 
-func reset():
-	hideworkplace()
-	
-func showworkplace():
-	workplace.show()
-	
-func hideworkplace():
-	workplace.hide()
-	
 func objettoinventory(element : Objet) -> InBagIcon:
 	var inbagicon : InBagIcon = element.toinventory()
 	inbagtoinventory(inbagicon)
@@ -51,15 +40,7 @@ func removefrominventory(elt : InBagIcon):
 	%InventoryList.remove_child(elt)
 	print ("remove from inventory : ",elt.name)
 
-var body
-func _on_element_body_entered(abody: Node2D) -> void:
-	if abody.is_in_group("perso"):
-		body = abody
 
-func _on_element_body_exited(abody: Node2D) -> void:
-	if abody.is_in_group("perso"):
-		body = null
-	
 signal in_inventaire(start : bool)
 var inventairemode : bool = false
 var inventaireselected : int = 0

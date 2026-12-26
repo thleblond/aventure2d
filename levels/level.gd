@@ -4,6 +4,8 @@ extends Node2D
 
 @onready var cam : Camera2D = $Camera2D
 var ui : Control
+var sac : UiSac
+
 var joueur : CharacterBody2D
 var refspritesol : Sprite2D
 
@@ -40,7 +42,8 @@ func build(initjoueur, initui):
 		ui.size = Vector2(1142,648)  # TODO récupérer cette valeur
 	else : 
 		ui = initui
-		
+	sac = ui.sac
+	
 	var canvasui : CanvasLayer = get_node_or_null("Camera2D/CanvasUI")
 	if canvasui == null :
 		canvasui = CanvasLayer.new()
@@ -60,7 +63,7 @@ func _ready() -> void:
 	initneige()
 	
 	joueur.taken.connect(objecttaken.bind())
-	ui.in_inventaire.connect(disableperso.bind())
+	sac.in_inventaire.connect(disableperso.bind())
 	if get_node_or_null("Place"):
 		var place = get_node_or_null("Place")
 		place.ui = ui
@@ -90,7 +93,7 @@ func showinfoplayer(val = null) :
 		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
 func objecttaken(element : Area2D):
-	ui.objettoinventory(element)
+	ui.sac.objettoinventory(element)
 
 func addinbag(inbag : InBag, gpos : Vector2 = Vector2.ZERO):
 	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")

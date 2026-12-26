@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cye8otb820srp"]
+
+[ext_resource type="Script" uid="uid://cnqlv4pa3dmql" path="res://ui/ui.gd" id="1_wl5ax"]
+[ext_resource type="PackedScene" uid="uid://b2t5qnpq2lin" path="res://workplace.tscn" id="2_vkava"]
+[ext_resource type="PackedScene" uid="uid://dedbmki2jt5dl" path="res://ui/ui-sac.tscn" id="3_tf0e0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hve3p"]
+
+[node name="UI" type="PanelContainer" unique_id=911893994]
+offset_right = 1142.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hve3p")
+script = ExtResource("1_wl5ax")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1140236778]
+layout_mode = 2
+
+[node name="WorkPlace" parent="CenterContainer" unique_id=312604391 instance=ExtResource("2_vkava")]
+layout_mode = 2
+
+[node name="Sac" parent="." unique_id=1479624421 node_paths=PackedStringArray("workplace") instance=ExtResource("3_tf0e0")]
+layout_mode = 2
+workplace = NodePath("../CenterContainer/WorkPlace")

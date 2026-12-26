@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1ps6fyx8ajl1" path="res://game.gd" id="1_eow3j"]
 [ext_resource type="PackedScene" uid="uid://y7n7n1rgwj57" path="res://perso.tscn" id="2_e2o6t"]
-[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://cye8otb820srp" path="res://ui/ui.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=282634688]
 script = ExtResource("1_eow3j")

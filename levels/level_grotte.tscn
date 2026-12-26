@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bxyij4xitfxtp" path="res://objets/blocage.tscn" id="5_6uwyj"]
 [ext_resource type="PackedScene" uid="uid://gyv3gmhn3vg7" path="res://objets/sortie_grotte.tscn" id="6_b76wi"]
 [ext_resource type="PackedScene" uid="uid://i0t5pwl16mmq" path="res://objets/lanterne.tscn" id="6_bwclf"]
+[ext_resource type="Script" uid="uid://bysfuan4t71nj" path="res://clairsombre.gd" id="8_idyxx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cckc8"]
 size = Vector2(1151, 20)
@@ -60,11 +61,6 @@ collision_layer = 3
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1365106342]
 position = Vector2(181, 601)
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=675566087]
-visible = false
-color = Color(0.8117647, 0.70980394, 0.5568628, 1)
-blend_mode = 1
-
 [node name="TimerLuciole" type="Timer" parent="." unique_id=1560336502]
 wait_time = 2.0
 autostart = true
@@ -74,6 +70,17 @@ position = Vector2(400, 602)
 
 [node name="SortieGrotte" parent="." unique_id=2117267746 instance=ExtResource("6_b76wi")]
 position = Vector2(2156, 488)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=2129799400]
+position = Vector2(2156, 488)
+color = Color(0.8117647, 0.70980394, 0.5568628, 1)
+blend_mode = 1
+
+[node name="ClairSombre" type="DirectionalLight2D" parent="." unique_id=658659377]
+script = ExtResource("8_idyxx")
+startdark = 400.0
+maxdark = 800.0
+metadata/_custom_type_script = "uid://bysfuan4t71nj"
 
 [connection signal="timeout" from="TimerLuciole" to="." method="_on_timer_luciole_timeout"]
 [connection signal="end_of_level" from="SortieGrotte" to="." method="_on_passage_end_of_level"]

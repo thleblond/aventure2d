@@ -1,4 +1,5 @@
 extends PanelContainer
+class_name WorkPlace
 
 signal back_to_inventory(elt : InBag)
 signal new_in_inventory(elt : InBagIcon)

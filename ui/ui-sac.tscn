@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dedbmki2jt5dl"]
+
+[ext_resource type="Script" uid="uid://cnrepslchj6sk" path="res://ui/ui_sac.gd" id="1_mj5pn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rh12d"]
+bg_color = Color(0.5935412, 0.3947153, 0.25859556, 1)
+
+[sub_resource type="Theme" id="Theme_vpl4w"]
+/styles/fond = SubResource("StyleBoxFlat_rh12d")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nltto"]
+bg_color = Color(0.74125385, 0.53313285, 0.31521547, 0.63000005)
+
+[sub_resource type="Theme" id="Theme_m6e0p"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_nltto")
+
+[node name="MarginContainer" type="MarginContainer" unique_id=1479624421]
+size_flags_horizontal = 8
+theme = SubResource("Theme_vpl4w")
+script = ExtResource("1_mj5pn")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1161140395]
+layout_mode = 2
+theme = SubResource("Theme_m6e0p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=906140105]
+custom_maximum_size = Vector2(-1, 600)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=293372972]
+z_index = 11
+layout_mode = 2
+text = "Sac"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer" unique_id=546760555]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 590)
+custom_maximum_size = Vector2(650, -1)
+clip_contents = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="InventoryList" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer" unique_id=373252034]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3

@@ -98,7 +98,7 @@ position = Vector2(398, 585)
 scale = Vector2(2, 2)
 
 [node name="Bonhommme" parent="." unique_id=253881720 instance=ExtResource("14_7sc4i")]
-position = Vector2(971, 615)
+position = Vector2(1471, 615)
 
 [node name="EntreeGrotte" parent="." unique_id=1160531194 instance=ExtResource("15_8llm3")]
 visible = false

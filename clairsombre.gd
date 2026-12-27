@@ -1,3 +1,4 @@
+@tool
 extends DirectionalLight2D
 class_name ClairSombre
 
@@ -23,15 +24,17 @@ func _ready() -> void:
 	if maxdark == -1 :
 		# Il faut l'initialiser
 		if stopdark == -1 :
-			maxdark == startdark + DELTAMAX
+			maxdark = startdark + DELTAMAX
 		elif startdark == -1 :
 			maxdark = stopdark - DELTAMAX
 		else :
 			maxdark = (stopdark+startdark)/2
 	assert(stopdark == -1 or maxdark < stopdark)
 	assert(startdark == -1 or maxdark > startdark)
+	if Engine.is_editor_hint() :
+		color = daysubcolor
 
-func init_positions(a_start, a_stop, a_maxdark, a_halfdark):
+func init_positions(a_start, a_stop, a_maxdark):
 	startdark = a_start
 	stopdark = a_stop
 	maxdark = a_maxdark
@@ -60,5 +63,7 @@ func changelight():
 	else :
 		assert(false,"FIXME doit-on vraiment tomber là ?")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(_delta: float) -> void:
-	changelight()
+	if not Engine.is_editor_hint() :
+		changelight()

@@ -7,7 +7,12 @@ var ui : Control
 var sac : UiSac
 
 var joueur : CharacterBody2D
-var refspritesol : Sprite2D
+var refspritesol : Sprite2D :
+	get():
+		return refspritesol
+	set(val) :
+		refspritesol = val
+		addground(-1)
 
 var reachcenter : bool = false
 
@@ -138,37 +143,40 @@ func movecamera():
 		cam.position.x = persopos.x - winsize.x*2/3
 		#showinfoplayer()
 		if (cam.position.x - 1) / window_width >= nbgrounds - 1 :
-			addground() # Ici on n'utilise pas le parallax
+			addground(nbgrounds) # Ici on n'utilise pas le parallax
+			nbgrounds += 1
 		
 	elif reachcenter and persopos.x < center.x - winsize.x/6 :
 		cam.position.x = persopos.x - winsize.x/3
 		pass
 
 
-func addground():
+func addground(posn : int):
 	var newsprite : Sprite2D = refspritesol.duplicate()
-	newsprite.position = refspritesol.position + nbgrounds*Vector2(window_width,0)
+	newsprite.position = refspritesol.position + posn*Vector2(window_width,0)
 
-	if has_saison() :
-		var png : String = saison_next["res"]
-		newsprite.texture = load(png)
+	if posn == -1 :
+		$Sol0.add_child(newsprite)
 	else:
-		# On garde la texture copiée
-		pass
-	
-	nbgrounds += 1
-	$Sol0.add_child(newsprite)
-	for child in $Sol0.get_children() :
-		if child is CollisionShape2D :
-			child.shape.size.x = window_width * nbgrounds
-			child.position.x = window_width * nbgrounds / 2
-	
-	if neige != null :
-		if saison_next["neige"]:
-			neige.position.x = int(newsprite.position.x + window_width/2)
-			neige.emitting = true
+		if has_saison() :
+			var png : String = saison_next["res"]
+			newsprite.texture = load(png)
 		else:
-			neige.emitting = false
+			# On garde la texture copiée
+			pass
+
+		$Sol0.add_child(newsprite)
+		for child in $Sol0.get_children() :
+			if child is CollisionShape2D :
+				child.shape.size.x = window_width * (posn+1)
+				child.position.x = float(window_width) * (posn+1) / 2
+	
+		if neige != null :
+			if saison_next["neige"]:
+				neige.position.x = newsprite.position.x + float(window_width)/2
+				neige.emitting = true
+			else:
+				neige.emitting = false
 
 
 func _on_passage_end_of_level() -> void:

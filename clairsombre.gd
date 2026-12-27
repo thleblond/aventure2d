@@ -15,9 +15,11 @@ const DELTAMAX : float = 100.0
 ## Inverse de la couleur d'ambiance claire
 @export var daysubcolor : Color =  Color(0.81,0.70,0.55,1.0)
 
-## Objet qui bloque le passage dans le noir
+## Objet modèle qui va bloquer le passage dans le noir
 @export var blocage : StaticBody2D
-
+## Objet réel qui bloque le passage
+var darkblocage : StaticBody2D
+	
 var _cam : Camera2D
 
 # Called when the node enters the scene tree for the first time.
@@ -40,7 +42,7 @@ func _ready() -> void:
 
 func buildblocage():
 	var tscn = load("res://objets/blocage.tscn")
-	var darkblocage = tscn.instantiate()
+	darkblocage = tscn.instantiate()
 	darkblocage.position.x = maxdark + 1142.0 #TODO valeur window, à trouver autrement
 	darkblocage.position.y = blocage.position.y
 	darkblocage.scale = blocage.scale
@@ -80,6 +82,7 @@ func changelight():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func disable():
+	darkblocage.hide()
 	pass #TODO
 	
 func _process(_delta: float) -> void:

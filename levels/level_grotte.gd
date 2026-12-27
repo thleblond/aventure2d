@@ -11,6 +11,14 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
+	
+	# si on a une lanterne
+	if joueur.porte("Lanterne"):
+		var lanterne = joueur.getinbag("Lanterne")
+		if (lanterne.isfull()):
+			$ClairSombre.disable()
+	# et que la lanterne est pleine
+	# on désactive le ClairSombre
 
 func has_saison() -> bool:
 	return false

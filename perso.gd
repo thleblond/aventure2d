@@ -369,6 +369,22 @@ func decroche(point : Marker2D):
 	inbag.queue_free()
 	update_anim()
 
+func porte(nominbag : String):
+	for point in get_children():
+		if point is Marker2D and point.get_child_count() != 0:
+			var child = point.get_child(0)
+			if child.get_meta("name") == nominbag :
+				return true
+	return false
+
+func getinbag(nominbag, inchild : Node = null):
+	for child in (self if (inchild == null) else inchild).get_children():
+		if child is InBag and child.has_meta("name") and child.get_meta("name") == nominbag :
+			return child
+		var inbag = getinbag(nominbag,child)
+		if inbag != null : return inbag
+	return null
+
 func change_action(to: ACT, inter: bool = false):
 	if actionself == to:
 		# On est toujours dans le même action, on laisse aller

@@ -15,6 +15,9 @@ const DELTAMAX : float = 100.0
 ## Inverse de la couleur d'ambiance claire
 @export var daysubcolor : Color =  Color(0.81,0.70,0.55,1.0)
 
+## Objet qui bloque le passage dans le noir
+@export var blocage : StaticBody2D
+
 var _cam : Camera2D
 
 # Called when the node enters the scene tree for the first time.
@@ -33,7 +36,17 @@ func _ready() -> void:
 	assert(startdark == -1 or maxdark > startdark)
 	if Engine.is_editor_hint() :
 		color = daysubcolor
+	buildblocage()
 
+func buildblocage():
+	var tscn = load("res://objets/blocage.tscn")
+	var darkblocage = tscn.instantiate()
+	darkblocage.position.x = maxdark + 1142.0 #TODO valeur window, à trouver autrement
+	darkblocage.position.y = blocage.position.y
+	darkblocage.scale = blocage.scale
+	get_parent().add_child.call_deferred(darkblocage)
+	
+	
 func init_positions(a_start, a_stop, a_maxdark):
 	startdark = a_start
 	stopdark = a_stop
@@ -59,11 +72,16 @@ func changelight():
 		elif campos.x < maxdark :
 			# On est après le plus sombre (TODO : c'est la même chose que startdark == -1)
 			factor = min(max(0,(stopdark - campos.x)/(stopdark - maxdark)),1)
+		
+		#factor = clampf(factor,0.3,0.7)
 		color = factor * darksubcolor + (1-factor) * daysubcolor
 	else :
 		assert(false,"FIXME doit-on vraiment tomber là ?")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
+func disable():
+	pass #TODO
+	
 func _process(_delta: float) -> void:
 	if not Engine.is_editor_hint() :
 		changelight()

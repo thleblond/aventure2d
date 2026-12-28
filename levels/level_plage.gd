@@ -35,7 +35,7 @@ func _on_timer_oiseau_timeout() -> void:
 func cheat():
 	for i in ["baton", "plume",  "fleur", "cle"]:
 		var tscn = load("res://objets/"+i+".tscn")
-		ui.objettoinventory(tscn.instantiate())
+		ui.sac.objettoinventory(tscn.instantiate())
 		
 		ui.workplace.show()
 		var entree = Utils.find_node("EntreeGrotte",self)

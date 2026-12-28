@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://8hi8o8e7o8kg"]
+
+[ext_resource type="Script" uid="uid://co1ts4u5xwvqr" path="res://inbags/inbagfactory.gd" id="1_dyx1k"]
+
+[node name="InBagFactory" type="Node" unique_id=1321558388]
+script = ExtResource("1_dyx1k")

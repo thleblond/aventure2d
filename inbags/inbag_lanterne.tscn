@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bw7m1fhn5td2i"]
+
+[ext_resource type="Script" uid="uid://bb3gd5t5h0p5c" path="res://inbags/inbag_lanterne.gd" id="1_q7xfk"]
+[ext_resource type="Script" uid="uid://cyybq6kptrsjn" path="res://composants/capturing.gd" id="2_jp5a2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xrmbc"]
+load_path = "res://.godot/imported/objets.png-adeb87ada7da47879ed77fe8dc519a22.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip8rf"]
+atlas = SubResource("CompressedTexture2D_xrmbc")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyx1k"]
+atlas = SubResource("AtlasTexture_ip8rf")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vlwm"]
+size = Vector2(83, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hkt4"]
+size = Vector2(22, 93)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2u8bw"]
+radius = 20.0
+
+[node name="InBagLanterne" type="Area2D" unique_id=1099542197]
+collision_mask = 6
+script = ExtResource("1_q7xfk")
+metadata/_custom_type_script = "uid://ib8qfst4q5be"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1419417958]
+position = Vector2(32, 32)
+texture = SubResource("AtlasTexture_dyx1k")
+
+[node name="Capture" type="StaticBody2D" parent="." unique_id=1631523319]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionHaut" type="CollisionShape2D" parent="Capture" unique_id=298814644]
+position = Vector2(31.5, 0)
+shape = SubResource("RectangleShape2D_2vlwm")
+
+[node name="CollisionDroit" type="CollisionShape2D" parent="Capture" unique_id=431816847]
+position = Vector2(71, 35)
+shape = SubResource("RectangleShape2D_1hkt4")
+
+[node name="CollisionGauche" type="CollisionShape2D" parent="Capture" unique_id=1754867540]
+position = Vector2(-2, 37)
+shape = SubResource("RectangleShape2D_1hkt4")
+
+[node name="CollisionBas" type="CollisionShape2D" parent="Capture" unique_id=1504789850]
+position = Vector2(33, 70)
+shape = SubResource("RectangleShape2D_2vlwm")
+
+[node name="Capturing" type="Node" parent="." unique_id=1331035595 node_paths=PackedStringArray("center")]
+script = ExtResource("2_jp5a2")
+center = NodePath("../Sprite2D")
+metadata/_custom_type_script = "uid://cyybq6kptrsjn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=831935347]
+position = Vector2(32, 32)
+shape = SubResource("CircleShape2D_2u8bw")

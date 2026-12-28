@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cttgqr0oqbndo"]
 
-[ext_resource type="Script" uid="uid://dmbye1udcitnu" path="res://inbagicon.gd" id="1_yoa7w"]
+[ext_resource type="Script" uid="uid://dmbye1udcitnu" path="res://inbags/inbagicon.gd" id="1_yoa7w"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_kmg5e"]
+[ext_resource type="Script" uid="uid://co1ts4u5xwvqr" path="res://inbags/inbagfactory.gd" id="3_xvxdg"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aalny"]
 load_path = "res://.godot/imported/objets.png-adeb87ada7da47879ed77fe8dc519a22.ctex"
@@ -59,6 +60,10 @@ mouse_filter = 1
 theme_override_font_sizes/font_size = 12
 text = "do it too long, too long"
 horizontal_alignment = 2
+
+[node name="InBagFactory" type="Node" parent="." unique_id=918649048]
+script = ExtResource("3_xvxdg")
+metadata/_custom_type_script = "uid://co1ts4u5xwvqr"
 
 [connection signal="gui_input" from="." to="." method="on_gui_input"]
 [connection signal="mouse_entered" from="IconRect" to="." method="on_element_mouse_entered"]

@@ -74,11 +74,11 @@ func transform(outil : String):
 	
 	# et il faut créer le InBag, en passant par un "Objet" et un "InbagIcon"...
 	var objet : Objet = load(constructions[outil]["res"]).instantiate()
-	var inbagicon : InBagIcon = load("res://inbagicon.tscn").instantiate()
+	var inbagicon : InBagIcon = load("res://inbags/inbagicon.tscn").instantiate()
 	inbagicon.create(objet)
 	inbagicon.hide()
 	new_in_inventory.emit(inbagicon)
-	var inbag : InBag = load("res://inbag.tscn").instantiate()
+	var inbag : InBag = $InBagFactory.get_inbag(objet.name)
 	inbag.createfrom(inbagicon)
 	addinbag(inbag)
 	objet.queue_free()

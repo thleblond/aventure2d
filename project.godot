@@ -365,6 +365,7 @@ nextlevel={
 
 2d_physics/layer_1="sol"
 2d_physics/layer_2="perso"
+2d_physics/layer_3="objet"
 
 [physics]
 

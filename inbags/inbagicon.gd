@@ -9,8 +9,6 @@ var movingfrom : Vector2 = Vector2.ZERO
 
 enum ActionResult { NONE, CONSUME, INUSE}
 
-@onready var inbagtscn = preload("res://inbag.tscn")
-
 signal on_returned
 signal on_inbag_used
 
@@ -83,7 +81,7 @@ func on_gui_input(event : InputEvent):
 		hide() # le _mouse_exit event se charge de masque le Label et le SelectRect
 
 		#On remplace par l'objet InBag correspondant
-		var inbag : InBag = inbagtscn.instantiate()
+		var inbag : InBag = $InBagFactory.get_inbag(self.get_meta("name"))
 		inbag.createfrom(self)
 		selected = false
 		# Maintenant, ça dépend TODO

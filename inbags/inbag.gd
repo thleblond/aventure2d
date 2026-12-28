@@ -32,7 +32,10 @@ func createfrom(from : InBagIcon) ->void:
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	self.area_entered.connect(_on_area_entered.bind())
+	self.area_exited.connect(_on_area_exited.bind())
+	self.body_entered.connect(_on_body_entered.bind())
+	self.body_exited.connect(_on_body_exited.bind())
 
 ## retourne la taille réelle du Sprite affiché
 func size() -> Vector2 :
@@ -193,10 +196,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print ("contact avec ", body)
-	if body is Luciole :
-		var luciole : Luciole = body as Luciole
-		luciole.action(self)
-	elif body is Perso :
+	if body is Perso :
 		dropzones.append(body)
 	elif body.is_in_group("action") :
 		dropzones.append(body)
@@ -206,6 +206,3 @@ func _on_body_exited(body: Node2D) -> void:
 	var idx = dropzones.find(body)
 	if idx >= 0 :
 		dropzones.remove_at(idx)
-
-func capture(contenant : Node2D):
-	$Capturing.capture(contenant) # TODO : pas joli, à refactorer

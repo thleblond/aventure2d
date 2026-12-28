@@ -1,7 +1,7 @@
 extends Area2D
 class_name Objet
 
-var inbagicontscn = preload("res://inbagicon.tscn")
+var inbagicontscn = preload("res://inbags/inbagicon.tscn")
 
 @export var autocatch : bool = false
 var catchable : bool = false

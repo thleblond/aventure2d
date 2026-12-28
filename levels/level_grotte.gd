@@ -15,8 +15,8 @@ func _process(delta: float) -> void:
 	# si on a une lanterne
 	if joueur.porte("Lanterne"):
 		var lanterne = joueur.getinbag("Lanterne")
-		if (lanterne.isfull()):
-			$ClairSombre.disable()
+		#if (lanterne.isfull()): # FIXME  task #3
+		#	$ClairSombre.disable()
 	# et que la lanterne est pleine
 	# on désactive le ClairSombre
 

@@ -75,6 +75,9 @@ func _input(event : InputEvent):
 						break
 			else:
 				discard()
+		elif mouseevent.double_click :
+			discard() #FIXME
+			
 	elif event is InputEventMouseMotion and dragging :
 		var motionevent : InputEventMouseMotion = event as InputEventMouseMotion
 		

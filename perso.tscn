@@ -44,7 +44,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_xi5vv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -211,6 +211,7 @@ script = ExtResource("1_rh12d")
 unique_name_in_owner = true
 position = Vector2(-3, -63)
 sprite_frames = SubResource("SpriteFrames_vpl4w")
+animation = &"default+acchaut"
 metadata/to = 0
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2032895442]
@@ -246,3 +247,4 @@ metadata/_edit_use_anchors_ = true
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_animated_finished"]
 [connection signal="animation_looped" from="AnimatedSprite" to="." method="_on_animated_looped"]
+[connection signal="child_exiting_tree" from="AccrocheHaut" to="." method="_on_decroche"]

@@ -144,7 +144,7 @@ func animmodifier() -> String:
 	return modifier
 
 func realanim(animation : String) -> String :
-	var real = animation+animmodifier()
+	var real = animation.get_slice("+",0)+animmodifier()
 	if not %AnimatedSprite.sprite_frames.has_animation(real):
 		real = animation
 	return real
@@ -159,15 +159,17 @@ func playanim_backwards(animation : StringName) :
 	playanim(animation,false)
 
 func update_anim():
+	var anim
 	if not %AnimatedSprite.is_playing() :
-		playanim("default")
+		anim = realanim("default")
 	else :
-		var frame_current : int = %AnimatedSprite.frame
-		var realanim = realanim(%AnimatedSprite.animation)
-		if realanim != %AnimatedSprite.animation :
-			%AnimatedSprite.play(%AnimatedSprite.animation)
-			%AnimatedSprite.frame = frame_current
-		# FIXME : changer l''animation mais reproendre au même progress
+		anim = realanim(%AnimatedSprite.animation)
+	
+	var frame_current : int = %AnimatedSprite.frame
+	if anim != %AnimatedSprite.animation :
+		%AnimatedSprite.play(anim)
+		%AnimatedSprite.frame = frame_current
+	# FIXME : changer l''animation mais reprendre au même progress
 
 func face_to_toright():
 	%AnimatedSprite.set_meta("to",STAND.TORIGHT)
@@ -351,23 +353,30 @@ func use(InBag):
 ## Interaction éventuelle avec l'objet InBag passé en paramètre
 func action(inbag : InBag) -> InBag.ActionResult:
 	if inbag.get_meta("name") == "Lanterne" :
-		accroche(inbag, $AccrocheHaut)
-		return InBag.ActionResult.INUSE
+		return accroche(inbag, $AccrocheHaut)
 	else:
 		return InBag.ActionResult.NONE
 
-func accroche(inbag : InBag, point : Marker2D) :
-	inbag.get_parent().remove_child(inbag)
-	inbag.position = Vector2(-inbag.size().x,0)
-	point.add_child(inbag)
-	update_anim()
+func accroche(inbag : InBag, point : Marker2D) -> InBag.ActionResult:
+	if point.get_child_count() != 0 :
+		return InBag.ActionResult.NONE
+	else :
+		inbag.get_parent().remove_child(inbag)
+		inbag.position = Vector2(-inbag.size().x,0)
+		point.add_child(inbag)
+		update_anim()
+		return InBag.ActionResult.INUSE
 
 func decroche(point : Marker2D):
 	var inbag = point.get_child(0)
 	point.remove_child(inbag)
-	# FIXME : on en fait quoi ?
-	inbag.queue_free()
-	update_anim()
+	# FIXME : on en fait quoi ? task #7
+	inbag.discard()
+
+## Déclenché par le signal de retrait du child d'un Marker2D
+func _on_decroche(node: Node) -> void:
+	assert(node is InBag,"On a décroché autre chose qu'un InBag")
+	update_anim.call_deferred()
 
 func porte(nominbag : String):
 	for point in get_children():

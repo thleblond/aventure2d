@@ -5,6 +5,13 @@ func _ready():
 	if $FlyingComp.direction > 0 :
 		$Sprite2D.flip_h = true
 	set_meta("name","Luciole")
+	$PointLight2D.texture = $PointLight2D.texture.duplicate()
+
+
+func _on_tree_exited() -> void:
+	# La texture associée à $PointLight2D sera deletée automatiquement en tant que RefCounted Resource
+	pass # Replace with function body.
+
 
 var acting : bool = false
 var actor : Area2D
@@ -28,16 +35,19 @@ func action(element : InBag) -> InBag.ActionResult:
 		set_collision_layer_value(3,false) # ne se cogne plus contre le perso
 		self.get_parent().remove_child(self)
 		element.capture(self)
-		#$FlyingComp.slowdown(5.0)
+		$FlyingComp.on_collide = FlyingComp.OnCollideBehaviour.CHANGE
+		$FlyingComp.slowdown(5.0)
 		$FlyingComp.noise = 0.5 #TODO : check
-		$PointLight2D.energy *= 0.8
+		$PointLight2D.energy *= 1.2
 		$PointLight2D.texture_scale = 4.0
 		return InBag.ActionResult.NONE
 	return InBag.ActionResult.NONE
 
 
 func newcapture(elt : Luciole) :
-		$PointLight2D.texture_scale = 2.0
+	if captured :
+		print ($PointLight2D," --> ",$PointLight2D.texture)
+		$PointLight2D.texture_scale *= 1.5
 		$PointLight2D.texture.width += 50
 		$PointLight2D.texture.height += 50
 

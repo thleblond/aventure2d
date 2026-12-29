@@ -17,8 +17,8 @@ colors = PackedColorArray(1, 1, 0.36396736, 1, 0.9779088, 0.8604862, 0.84171426,
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hcykk"]
 gradient = SubResource("Gradient_hcykk")
-width = 200
-height = 200
+width = 100
+height = 100
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 1)
@@ -57,4 +57,7 @@ speed = 40.0
 altitude_moyenne = 445.0
 altitude_ecart = 40.0
 noise = 0.2
+on_collide = 1
 metadata/_custom_type_script = "uid://b0w153yhexabu"
+
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

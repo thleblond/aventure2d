@@ -12,6 +12,10 @@ class_name FlyingComp
 # pourcentage d'écart de variation de la vitesse actuelle à chaque cycle
 @export_range(0.0, 1.0, 0.05) var noise : float = 0.0
 
+enum OnCollideBehaviour {STOP, DESTROY, CHANGE}
+## Comportement lors d'une collision
+@export var on_collide : OnCollideBehaviour = OnCollideBehaviour.CHANGE
+
 const OUT = 600 # TODO fonction de la fenêtre
 
 var cam : Camera2D :
@@ -54,12 +58,18 @@ func _physics_process(delta: float) -> void:
 		body.velocity = _velocity # set the velocity of the character body
 		if body.move_and_slide() : # move and slide the character body
 			# il y a eu collision
-			var kine : KinematicCollision2D = body.get_last_slide_collision()
-			if sign(kine.get_normal().x) != direction :
-				direction *= -1
-				if sprite : sprite.flip_h = not sprite.flip_h
-				elif animated_sprite : animated_sprite.flip_h = not animated_sprite.flip_h
-				_velocity.x *= -1
+			match on_collide :
+				OnCollideBehaviour.STOP :
+					_velocity = Vector2.ZERO
+				OnCollideBehaviour.DESTROY :
+					body.queue_free()
+				OnCollideBehaviour.CHANGE :
+					var kine : KinematicCollision2D = body.get_last_slide_collision()
+					if sign(kine.get_normal().x) != direction :
+						direction *= -1
+						if sprite : sprite.flip_h = not sprite.flip_h
+						elif animated_sprite : animated_sprite.flip_h = not animated_sprite.flip_h
+						_velocity *= -1 # changement de direction complète
 		
 		if body.is_on_ceiling(): # if character body hits a wall, change direction
 			pass # TODO

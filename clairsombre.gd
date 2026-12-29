@@ -71,7 +71,7 @@ func changelight():
 		elif campos.x < maxdark :
 			# On est avant le plus sombre (TODO : c'est la même chose que stopdark == -1)
 			factor = min(max(0,(campos.x - startdark)/(maxdark - startdark)),1)
-		elif campos.x < maxdark :
+		elif campos.x > maxdark :
 			# On est après le plus sombre (TODO : c'est la même chose que startdark == -1)
 			factor = min(max(0,(stopdark - campos.x)/(stopdark - maxdark)),1)
 		

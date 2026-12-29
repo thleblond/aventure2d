@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://bgr5mi0i7qn76" path="res://objets/champignon.tscn" id="11_215e1"]
 [ext_resource type="PackedScene" uid="uid://5ln1mdvgbyp1" path="res://objets/bonhomme.tscn" id="14_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="14_215e1"]
-[ext_resource type="PackedScene" uid="uid://b2eh3tsmyyj4a" path="res://composants/journuit.tscn" id="15_6fu5h"]
 [ext_resource type="PackedScene" uid="uid://ccvnxm5xubj04" path="res://objets/entree_grotte.tscn" id="15_8llm3"]
 [ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="16_80cx4"]
+[ext_resource type="Script" uid="uid://8mcdo3kvj7tc" path="res://composants/journuit.gd" id="16_df0pq"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
@@ -135,10 +135,11 @@ scale = Vector2(1, 1)
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1821964807]
 position = Vector2(188, 601)
 
-[node name="JourNuit" parent="." unique_id=605892424 instance=ExtResource("15_6fu5h")]
-z_index = 1
-startnight = 600.0
-stopnight = 1500.0
+[node name="JourNuit" type="CanvasModulate" parent="." unique_id=1970714201]
+script = ExtResource("16_df0pq")
+stopnight = 500.0
+before_and_after_night = 200.0
+metadata/_custom_type_script = "uid://8mcdo3kvj7tc"
 
 [connection signal="end_of_level" from="EntreeGrotte" to="." method="_on_passage_end_of_level"]
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

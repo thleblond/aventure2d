@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="7_n8dfe"]
 [ext_resource type="PackedScene" uid="uid://cbllbkj2ktcla" path="res://objets/fleur.tscn" id="9_cnr88"]
 [ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="14_ub0t2"]
-[ext_resource type="PackedScene" uid="uid://b2eh3tsmyyj4a" path="res://composants/journuit.tscn" id="15_2c7cl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpl4w"]
 size = Vector2(1151, 44)
@@ -83,10 +82,5 @@ scale = Vector2(1, 1)
 
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1821964807]
 position = Vector2(183, 579)
-
-[node name="JourNuit" parent="." unique_id=605892424 instance=ExtResource("15_2c7cl")]
-z_index = 1
-startnight = 600.0
-stopnight = 1500.0
 
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

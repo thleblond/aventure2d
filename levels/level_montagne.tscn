@@ -137,7 +137,8 @@ position = Vector2(188, 601)
 
 [node name="JourNuit" type="CanvasModulate" parent="." unique_id=1970714201]
 script = ExtResource("16_df0pq")
-stopnight = 500.0
+startnight = 1500.0
+stopnight = 2500.0
 before_and_after_night = 200.0
 metadata/_custom_type_script = "uid://8mcdo3kvj7tc"
 

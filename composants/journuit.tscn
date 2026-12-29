@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://b2eh3tsmyyj4a"]
-
-[ext_resource type="Script" uid="uid://8mcdo3kvj7tc" path="res://composants/journuit.gd" id="1_301uk"]
-
-[node name="Node2D" type="Node2D" unique_id=605892424]
-script = ExtResource("1_301uk")
-
-[node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=1787703324]

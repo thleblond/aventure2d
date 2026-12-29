@@ -2,6 +2,9 @@
 class_name Level
 extends Node2D
 
+## Si le niveau se détruit quand on passe au suivant
+@export var destroy_on_leave : bool = true
+
 @onready var cam : Camera2D = $Camera2D
 var ui : Control
 var sac : UiSac
@@ -148,7 +151,10 @@ func movecamera():
 		
 	elif reachcenter and persopos.x < center.x - winsize.x/6 :
 		cam.position.x = persopos.x - winsize.x/3
-		pass
+	
+	var label = get_node_or_null("Camera2D/LabelPosition")
+	if label != null :
+		label.text = "%d" % cam.position.x
 
 
 func addground(posn : int):

@@ -38,7 +38,8 @@ func _ready() -> void:
 	assert(startdark == -1 or maxdark > startdark)
 	if Engine.is_editor_hint() :
 		color = daysubcolor
-	buildblocage()
+	if not Utils.has_option("UNBLOCK"):
+		buildblocage()
 
 func buildblocage():
 	var tscn = load("res://objets/blocage.tscn")

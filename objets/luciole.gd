@@ -30,6 +30,7 @@ func _on_area_exited(area: Area2D) -> void:
 ## traitement d'une action après un drag'n drop
 func action(element : InBag) -> InBag.ActionResult:
 	if element.get_meta("name") == "Lanterne" and not captured :
+		print("capture ",element, " -> ",$FlyingComp)
 		set_collision_mask_value(4,true) # se cogne contre la paroi de la lanterne
 		set_collision_mask_value(2,false) # ne se cogne plus contre le perso
 		set_collision_layer_value(3,false) # ne se cogne plus contre le perso
@@ -46,7 +47,7 @@ func action(element : InBag) -> InBag.ActionResult:
 
 func newcapture(elt : Luciole) :
 	if captured :
-		print ($PointLight2D," --> ",$PointLight2D.texture)
+		#print ($PointLight2D," --> ",$PointLight2D.texture)
 		$PointLight2D.texture_scale *= 1.5
 		$PointLight2D.texture.width += 50
 		$PointLight2D.texture.height += 50

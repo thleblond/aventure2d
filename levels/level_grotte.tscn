@@ -20,7 +20,11 @@ z_index = 1
 anchor_mode = 0
 position_smoothing_speed = 20.0
 
-[node name="CanvasJourNuit" type="CanvasModulate" parent="." unique_id=1206316113]
+[node name="LabelPosition" type="Label" parent="Camera2D" unique_id=1363538343]
+offset_left = 506.0
+offset_top = 23.0
+offset_right = 590.0
+offset_bottom = 62.0
 
 [node name="Sol0" type="StaticBody2D" parent="." unique_id=85207588]
 

@@ -38,7 +38,8 @@ func nextlevel():
 	uilevel.get_parent().remove_child(uilevel)
 	
 	remove_child(nodelevel)
-	nodelevel.queue_free()
+	if nodelevel.destroy_on_leave : 
+		nodelevel.queue_free()
 	
 	# lancer le level
 	startlevel(_level)

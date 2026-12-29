@@ -1,6 +1,6 @@
 extends CanvasModulate
+## Classe permettant de mettre en place un visuel nuit en fonction de la position globale
 class_name JourNuit
-
 
 ## Début de la zone d'assombrissement
 @export var startnight : float = -1.0
@@ -30,8 +30,6 @@ func init_positions(a_start, a_stop):
 	stopnight = a_stop
 
 func changelight():
-		
-#########
 	## Représente le facteur d'assombrissement (0.0 : jour, 1.0 : nuit)
 	var factor : float
 	var campos = _cam.global_position

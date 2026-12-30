@@ -7,6 +7,13 @@ func _ready() -> void:
 func capture(contenant : Node2D):
 	$Capturing.capture(contenant) # TODO : pas joli, à refactorer
 
+func isfull():
+	return $Capturing.isfull()
+
+func fade(delta : float):
+	for luciole in $Capturing.contenu :
+		luciole.fade(delta)
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

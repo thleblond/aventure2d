@@ -65,6 +65,9 @@ collision_layer = 3
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1365106342]
 position = Vector2(181, 601)
 
+[node name="DarkPosMarker" type="Marker2D" parent="." unique_id=759223561]
+position = Vector2(1450, 550)
+
 [node name="TimerLuciole" type="Timer" parent="." unique_id=1560336502]
 wait_time = 2.0
 autostart = true

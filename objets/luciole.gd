@@ -44,6 +44,16 @@ func action(element : InBag) -> InBag.ActionResult:
 		return InBag.ActionResult.NONE
 	return InBag.ActionResult.NONE
 
+func fade(factor : float):
+		$PointLight2D.energy *= (1 - factor/4)
+		if $PointLight2D.energy < 0.1 :
+			$PointLight2D.energy = 0.0
+			return
+		$PointLight2D.texture_scale *=  (1 - factor/4)
+		
+		if $PointLight2D.texture.width >= 2:
+			$PointLight2D.texture.width *= (1 - factor)
+			$PointLight2D.texture.height *= (1 - factor)
 
 func newcapture(elt : Luciole) :
 	if captured :

@@ -15,9 +15,15 @@ script = ExtResource("1_wl5ax")
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1140236778]
 layout_mode = 2
 
-[node name="WorkPlace" parent="CenterContainer" unique_id=312604391 instance=ExtResource("2_vkava")]
-layout_mode = 2
+[node name="CanvasLayer" type="CanvasLayer" parent="CenterContainer" unique_id=882599690]
+follow_viewport_enabled = true
+
+[node name="WorkPlace" parent="CenterContainer/CanvasLayer" unique_id=312604391 instance=ExtResource("2_vkava")]
+offset_left = 411.0
+offset_top = 204.0
+offset_right = 731.0
+offset_bottom = 444.0
 
 [node name="Sac" parent="." unique_id=1479624421 node_paths=PackedStringArray("workplace") instance=ExtResource("3_tf0e0")]
 layout_mode = 2
-workplace = NodePath("../CenterContainer/WorkPlace")
+workplace = NodePath("../CenterContainer/CanvasLayer/WorkPlace")

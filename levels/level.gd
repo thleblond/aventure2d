@@ -45,7 +45,7 @@ func build(initjoueur, initui):
 	joueur.show()
 		
 	if initui == null :
-		var tscn = load("res://ui.tscn")
+		var tscn = load("res://ui/ui.tscn")
 		ui = tscn.instantiate()
 		ui.size = Vector2(1142,648)  # TODO récupérer cette valeur
 	else : 
@@ -65,7 +65,7 @@ func build(initjoueur, initui):
 func _ready() -> void:
 	if (joueur == null or ui == null) :
 		build(joueur,ui)
-		joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
+		#FIXME joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
 	
 	initjournuit()
 	initneige()
@@ -103,22 +103,17 @@ func showinfoplayer(val = null) :
 func objecttaken(element : Area2D):
 	ui.sac.objettoinventory(element)
 
-func addinbag(inbag : InBag, gpos : Vector2 = Vector2.ZERO):
+func addinbag(inbag : InBag, gpos : Vector2):
 	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")
 	if canvasinbag == null :
 		canvasinbag = CanvasLayer.new()
 		canvasinbag.name = "CanvasInBag"
+		canvasinbag.follow_viewport_enabled = true
 		self.add_child(canvasinbag)
 		canvasinbag.layer = 2
 	canvasinbag.add_child(inbag)
 	
-	if gpos != Vector2.ZERO :
-		inbag.global_position = gpos
-	else :
-		#var sprite : Sprite2D = inbag.get_node("Sprite2D")
-		#var rect := sprite.get_rect()
-		# Dans ce cas, c'est à l'appelant de position l'InBag
-		pass
+	inbag.global_position = gpos + cam.position
 	
 
 func objectuse():

@@ -22,10 +22,14 @@ func capture(elt : Node2D):
 
 func tell_to_others(newelt):
 	for elt in contenu :
-		elt.newcapture(newelt)
+		if elt != null :
+			elt.newcapture(newelt)
 
 func nb() -> int :
 	return contenu.size()
+
+func isfull() -> bool :
+	return nb() >= max
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

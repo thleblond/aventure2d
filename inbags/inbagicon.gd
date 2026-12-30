@@ -85,8 +85,7 @@ func on_gui_input(event : InputEvent):
 		inbag.createfrom(self)
 		selected = false
 		# Maintenant, ça dépend TODO
-		Utils.find_level(self).addinbag(inbag)
-		inbag.global_position = self.global_position
+		Utils.find_level(self).addinbag(inbag,self.global_position) # FIXME on peut utiliser event.mouse_position
 		#get_viewport().get_global_mouse_position()
 		
 		# Après ça, c'est InBag qui est censé prendre le relais TODO check

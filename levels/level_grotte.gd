@@ -13,13 +13,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	
-	# si on a une lanterne
-	if joueur.porte("Lanterne"):
-		var lanterne = joueur.getinbag("Lanterne")
-		#if (lanterne.isfull()): # FIXME  task #3
-		#	$ClairSombre.disable()
-	# et que la lanterne est pleine
-	# on désactive le ClairSombre
+	if joueur.position.x > $DarkPosMarker.position.x :
+		# si on a une lanterne (sachant que si on n'en a pas, on ne voit rien !! )
+		if joueur.porte("Lanterne"):
+			var lanterne = joueur.getinbag("Lanterne")
+			# et que la lanterne est pleine
+			if not lanterne.isfull():
+				lanterne.fade(delta)
+			#	$ClairSombre.disable()
+		# on désactive le ClairSombre
 
 func has_saison() -> bool:
 	return false

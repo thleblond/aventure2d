@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://544qmo8043qk"]
 
-[ext_resource type="Script" uid="uid://ib8qfst4q5be" path="res://inbags/inbag.gd" id="1_vy4tl"]
+[ext_resource type="Script" uid="uid://ca07ypwma8ruv" path="res://inbags/inbag_loupe.gd" id="1_vy4tl"]
 [ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_5fodq"]
 [ext_resource type="Shader" uid="uid://edv2qysp2da4" path="res://resources/loupe.gdshader" id="3_vy4tl"]
 
@@ -56,6 +56,7 @@ size = Vector2i(256, 256)
 render_target_update_mode = 0
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport" unique_id=1679724524]
+visible = false
 position = Vector2(23, 20)
 zoom = Vector2(4, 4)
 

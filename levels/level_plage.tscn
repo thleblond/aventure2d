@@ -77,6 +77,10 @@ position = Vector2(895, 577)
 wait_time = 2.0
 autostart = true
 
+[node name="TimerBateau" type="Timer" parent="." unique_id=1657172135]
+wait_time = 5.0
+autostart = true
+
 [node name="Place" parent="." unique_id=1269938662 instance=ExtResource("14_ub0t2")]
 visible = false
 position = Vector2(1221, 633)
@@ -86,3 +90,4 @@ scale = Vector2(1, 1)
 position = Vector2(183, 579)
 
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]
+[connection signal="timeout" from="TimerBateau" to="." method="_on_timer_bateau_timeout"]

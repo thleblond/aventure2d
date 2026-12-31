@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cx2r2a07psvxr" path="res://resources/sprites/oiseau0005.png" id="6_2skrj"]
 [ext_resource type="Texture2D" uid="uid://biks1epcf81be" path="res://resources/sprites/oiseau0006.png" id="7_ghfk5"]
 [ext_resource type="Texture2D" uid="uid://bufsnx0axdlfu" path="res://resources/sprites/oiseau0007.png" id="8_sp7u2"]
+[ext_resource type="Script" uid="uid://bc37xcr72lyd7" path="res://decor/moving_decor.gd" id="10_fbj33"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
 animations = [{
@@ -59,3 +60,10 @@ animation = &"vol"
 position = Vector2(0, 2)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vpl4w")
+
+[node name="MovingInDecor" type="Node" parent="." unique_id=969621672 node_paths=PackedStringArray("body")]
+script = ExtResource("10_fbj33")
+body = NodePath("..")
+speed = 120.0
+pct_delta = 0.2
+metadata/_custom_type_script = "uid://bc37xcr72lyd7"

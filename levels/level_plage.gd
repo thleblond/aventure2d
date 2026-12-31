@@ -32,6 +32,21 @@ func _on_timer_oiseau_timeout() -> void:
 			   oiseau.global_position.x < cam.get_screen_center_position().x - 1000 :
 				oiseau.queue_free()
 
+func _on_timer_bateau_timeout() -> void:
+	# Toutes les X secondes, on ajoute un oiseau  aléatoirement
+	if randf() < 0.5 :
+		var tscn : Resource = load("res://decor/bateau.tscn")
+		var bateau = tscn.instantiate()
+		bateau.cam = get_viewport().get_camera_2d()
+		self.add_child(bateau)
+		
+	for bateau in get_children() :
+		if bateau is Bateau :
+			if bateau.global_position.x > cam.get_screen_center_position().x + 1000 or \
+			   bateau.global_position.x < cam.get_screen_center_position().x - 1000 :
+				bateau.queue_free()
+
+
 func cheat():
 	for i in ["baton", "plume",  "fleur", "cle"]:
 		var tscn = load("res://objets/"+i+".tscn")

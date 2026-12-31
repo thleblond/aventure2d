@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://btur62pn6osns"]
+
+[ext_resource type="Script" uid="uid://b17vkr16qbjxq" path="res://decor/bateau.gd" id="1_u5mcs"]
+[ext_resource type="Texture2D" uid="uid://d3yji3yp7x31x" path="res://resources/sprites/bateau0000.png" id="2_51c7y"]
+[ext_resource type="Texture2D" uid="uid://m881s0o2q2vw" path="res://resources/sprites/bateau0001.png" id="3_u5mcs"]
+[ext_resource type="Texture2D" uid="uid://blyjknadleo4o" path="res://resources/sprites/bateau0002.png" id="4_ls0iy"]
+[ext_resource type="Texture2D" uid="uid://bptohitur64qt" path="res://resources/sprites/bateau0003.png" id="5_q4bh8"]
+[ext_resource type="Script" uid="uid://bc37xcr72lyd7" path="res://decor/moving_decor.gd" id="6_ls0iy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vpl4w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_51c7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u5mcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ls0iy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_q4bh8")
+}],
+"loop": 1,
+"name": &"vogue",
+"speed": 1.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
+radius = 4.0
+height = 18.0
+
+[node name="Bateau" type="CharacterBody2D" unique_id=1196283160]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_u5mcs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2066755610]
+position = Vector2(0, 20)
+sprite_frames = SubResource("SpriteFrames_vpl4w")
+animation = &"vogue"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=81842775]
+visible = false
+position = Vector2(0, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vpl4w")
+
+[node name="MovingInDecor" type="Node" parent="." unique_id=1896271818 node_paths=PackedStringArray("body")]
+script = ExtResource("6_ls0iy")
+body = NodePath("..")
+speed = 10.0
+pct_delta = 0.3
+min_y_pos = 300.0
+max_y_pos = 450.0
+metadata/_custom_type_script = "uid://bc37xcr72lyd7"

@@ -60,11 +60,11 @@ func build(initjoueur, initui):
 func _ready() -> void:
 	if (joueur == null or ui == null) :
 		build(joueur,ui)
-		#FIXME joueur.inventaire_keypad.connect(ui.goto_inventaire.bind())
 	
 	initjournuit()
 	initneige()
 	
+	joueur.inventaire_keypad.connect(sac.goto_inventaire.bind())
 	joueur.taken.connect(objecttaken.bind())
 	sac.in_inventaire.connect(disableperso.bind())
 

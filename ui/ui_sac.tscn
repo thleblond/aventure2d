@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dedbmki2jt5dl"]
 
-[ext_resource type="Script" uid="uid://cnrepslchj6sk" path="res://ui/ui_sac.gd" id="1_mj5pn"]
+[ext_resource type="Script" uid="uid://cnrepslchj6sk" path="res://ui/ui_sac.gd" id="1_lujcy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rh12d"]
 bg_color = Color(0.5935412, 0.3947153, 0.25859556, 1)
@@ -17,7 +17,7 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_nltto")
 [node name="MarginContainer" type="MarginContainer" unique_id=1479624421]
 size_flags_horizontal = 8
 theme = SubResource("Theme_vpl4w")
-script = ExtResource("1_mj5pn")
+script = ExtResource("1_lujcy")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1161140395]
 layout_mode = 2

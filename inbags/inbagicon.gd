@@ -64,6 +64,21 @@ func on_element_mouse_exited():
 	hideselect()
 	_label.hide()
 
+func start_dragging():
+	# On masque l'objet (c'est ailleurs qu'on le détruira si utilisé
+	hide() # le _mouse_exit event se charge de masquer le Label et le SelectRect
+	# TODO : traiter aussi le cas du joypad
+	
+	#On remplace par l'objet InBag correspondant
+	var inbag : InBag = InBagFactory.get_inbag(self.get_meta("name"))
+	inbag.createfrom(self)
+	selected = false
+	# Maintenant, ça dépend TODO
+	Utils.find_level(self).addinbag(inbag,self.global_position) # FIXME on peut utiliser event.mouse_position
+	
+	# Après ça, c'est InBag qui est censé prendre le relais TODO check
+	pass
+
 var selected : bool = false
 func on_gui_input(event : InputEvent):
 	# On ignore les interactions si on est en moveback
@@ -77,15 +92,7 @@ func on_gui_input(event : InputEvent):
 			selected = false
 			# On a relaché le drag, que faut-il faire ? TODO/FIXME
 	elif event is InputEventMouseMotion and selected :
-		# On masque l'objet (c'est ailleurs qu'on le détruira si utilisé
-		hide() # le _mouse_exit event se charge de masque le Label et le SelectRect
-
-		#On remplace par l'objet InBag correspondant
-		var inbag : InBag = InBagFactory.get_inbag(self.get_meta("name"))
-		inbag.createfrom(self)
-		selected = false
-		# Maintenant, ça dépend TODO
-		Utils.find_level(self).addinbag(inbag,self.global_position) # FIXME on peut utiliser event.mouse_position
+		start_dragging()
 		
 		# Après ça, c'est InBag qui est censé prendre le relais TODO check
 		pass

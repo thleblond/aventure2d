@@ -36,9 +36,9 @@ func removefrominventory(elt : InBagIcon):
 
 signal in_inventaire(start : bool)
 var inventairemode : bool = false
-var inventaireselected : int = 0
-func goto_inventaire(start : bool) -> bool:
-	inventaireselected = 0
+var inbagiconidx : int = 0
+func goto_inventaire() -> bool:
+	inbagiconidx = 0
 	if %InventoryList.get_child_count() == 0 :
 		return false
 	var inbagicon : InBagIcon = %InventoryList.get_child(0)
@@ -48,27 +48,49 @@ func goto_inventaire(start : bool) -> bool:
 	in_inventaire.emit(true)
 	return true
 
+func deselectinbag(idx : int):
+	#print ("deselect : ",idx)
+	var inbagicon : InBagIcon = %InventoryList.get_child(idx)
+	inbagicon.hideselect()
+	
 func selectinbag(idx : int):
 	#print ("selected : ",idx)
 	var inbagicon : InBagIcon = %InventoryList.get_child(idx)
 	inventairemode = true
-	#TODO : Input.warp_mouse(position_in_ui(inbagicon) + inbagicon.size/2)
-	inbagicon.hideselect()
+	inbagicon.showselect()
 	if idx > 6 :
 		%ScrollContainer.scroll_vertical += inbagicon.size.y
 	elif idx * inbagicon.size.y < %ScrollContainer.scroll_vertical : # FIXME
 		%ScrollContainer.scroll_vertical -= inbagicon.size.y
 		
 func _input(event : InputEvent):
-	if Input.is_action_just_pressed("ui_down"):
-		if inventaireselected+1 >= %InventoryList.get_child_count() :
+	if not inventairemode :
+		return
+	if inventairemode and Input.is_action_just_pressed("ui_down"):
+		if inbagiconidx+1 >= %InventoryList.get_child_count() :
 			return
-		inventaireselected += 1
-		selectinbag(inventaireselected)
-	elif Input.is_action_just_pressed("ui_up"):
-		if inventaireselected == 0 : return
-		inventaireselected -= 1
-		selectinbag(inventaireselected)
+		deselectinbag(inbagiconidx)
+		inbagiconidx += 1
+		selectinbag(inbagiconidx)
+	elif inventairemode and Input.is_action_just_pressed("ui_up"):
+		if inbagiconidx == 0 :
+			return
+		deselectinbag(inbagiconidx)
+		inbagiconidx -= 1
+		selectinbag(inbagiconidx)
+
+	elif event is InputEventJoypadMotion :
+		var jmotion := event as InputEventJoypadMotion
+		if jmotion.axis == JoyAxis.JOY_AXIS_LEFT_X  and \
+		   jmotion.axis_value < -0.5 :
+			print(jmotion.axis," -- ",jmotion.axis_value)
+			%InventoryList.get_child(inbagiconidx).start_dragging()
+			inventairemode = false
+			
+			# Après ça, c'est InBag qui est censé prendre le relais TODO check
+			pass
+	
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

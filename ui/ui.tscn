@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cye8otb820srp"]
 
 [ext_resource type="Script" uid="uid://cnqlv4pa3dmql" path="res://ui/ui.gd" id="1_wl5ax"]
-[ext_resource type="PackedScene" uid="uid://dedbmki2jt5dl" path="res://ui/ui-sac.tscn" id="3_tf0e0"]
+[ext_resource type="PackedScene" uid="uid://dedbmki2jt5dl" path="res://ui/ui_sac.tscn" id="3_tf0e0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hve3p"]
 

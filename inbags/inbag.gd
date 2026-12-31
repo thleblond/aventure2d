@@ -86,31 +86,26 @@ func _input(event : InputEvent):
 		
 		# Maintenant, ça dépend 
 		self.position += motionevent.screen_relative
+	elif event is InputEventJoypadMotion and dragging :
+		var motionevent : InputEventJoypadMotion = event as InputEventJoypadMotion
+		
+		if motionevent.axis == JoyAxis.JOY_AXIS_LEFT_X:
+			joyspeed.x = motionevent.axis_value
+		elif motionevent.axis == JoyAxis.JOY_AXIS_LEFT_Y:
+			joyspeed.y = motionevent.axis_value
+		print(motionevent, " --> ",joyspeed)
 
-	elif event is InputEventJoypadButton :
-		var padevent : InputEventJoypadButton = event as InputEventJoypadButton
-		if $SelectRect.visible and \
-				( padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) \
-				and padevent.pressed :
-			dragging = true
-			joyspeed = Vector2.ZERO
-		elif dragging and not padevent.pressed and \
-				(padevent.button_index == JoyButton.JOY_BUTTON_LEFT_STICK  or padevent.button_index == JoyButton.JOY_BUTTON_LEFT_SHOULDER ) :
+		if abs(joyspeed.x) < 0.001 and abs(joyspeed.y) < 0.001 :
+			# A priori, on se déplaçait avant avec le joypad et on ne bouge plus
+			# Donc on arrête le drag...
 			dragging = false
-			# On a relaché le drag, que faut-il faire ?
+			# Et on drop si possible
 			if droppable :
 				for zone in dropzones :
 					if call_action(zone): break
+			# Ou bien on annule
 			else:
 				discard()
-	elif event is InputEventJoypadMotion and dragging :
-		var motionevent : InputEventJoypadMotion = event as InputEventJoypadMotion
-		print(motionevent)
-		if motionevent.axis == 0:
-			joyspeed.x = motionevent.axis_value
-		elif motionevent.axis == 1:
-			joyspeed.y = motionevent.axis_value
-
 
 func call_action(actionnable : Node) -> bool:
 	# Le actionnable est l'objet/??? avec qui on agit et qui gère les conséquences de l'interaction
@@ -191,7 +186,7 @@ func _process(delta: float) -> void:
 			#print("++",position)
 	
 	elif dragging and joyspeed != Vector2.ZERO :
-		self.global_position += joyspeed * 8 #TODO : constante
+		self.global_position += joyspeed*delta * 400 #TODO : constante
 
 func _on_body_entered(body: Node2D) -> void:
 	print ("contact avec ", body)

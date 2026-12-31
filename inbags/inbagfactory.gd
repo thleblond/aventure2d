@@ -1,5 +1,4 @@
 extends Node
-class_name InBagFactory
 
 @onready var inbagtscn : Resource = preload("res://inbags/inbag.tscn")
 
@@ -15,7 +14,3 @@ func get_inbag(type : String):
 		return tscn.instantiate()
 	else: 
 		return inbagtscn.instantiate()
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

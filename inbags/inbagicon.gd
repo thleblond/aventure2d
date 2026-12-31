@@ -81,12 +81,11 @@ func on_gui_input(event : InputEvent):
 		hide() # le _mouse_exit event se charge de masque le Label et le SelectRect
 
 		#On remplace par l'objet InBag correspondant
-		var inbag : InBag = $InBagFactory.get_inbag(self.get_meta("name"))
+		var inbag : InBag = InBagFactory.get_inbag(self.get_meta("name"))
 		inbag.createfrom(self)
 		selected = false
 		# Maintenant, ça dépend TODO
 		Utils.find_level(self).addinbag(inbag,self.global_position) # FIXME on peut utiliser event.mouse_position
-		#get_viewport().get_global_mouse_position()
 		
 		# Après ça, c'est InBag qui est censé prendre le relais TODO check
 		pass

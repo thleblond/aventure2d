@@ -72,17 +72,22 @@ func transform(outil : String):
 				textrect.queue_free()
 				break
 	
+	addinbag(buildinbag(outil))
+
+# TODO à refactorer car pas élégant de manipuler ici un Objet temporaire et un InBagIcon
+## Fabrique un objet InBag et son InBagIcon à partir du nom
+func buildinbag(outil) -> InBag:
 	# et il faut créer le InBag, en passant par un "Objet" et un "InbagIcon"...
 	var objet : Objet = load(constructions[outil]["res"]).instantiate()
 	var inbagicon : InBagIcon = load("res://inbags/inbagicon.tscn").instantiate()
 	inbagicon.create(objet)
+	objet.queue_free()
 	inbagicon.hide()
 	new_in_inventory.emit(inbagicon)
 	
-	var inbag : InBag = $InBagFactory.get_inbag(objet.name)
+	var inbag : InBag = InBagFactory.get_inbag(objet.name)
 	inbag.createfrom(inbagicon)
-	addinbag(inbag)
-	objet.queue_free()
+	return inbag
 
 ## Vide ce qui reste encore dans le HBox des éléments déjà posés
 func reset():

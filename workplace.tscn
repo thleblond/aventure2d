@@ -27,7 +27,6 @@
 [ext_resource type="Texture2D" uid="uid://v3po1mswd2ly" path="res://resources/sprites/wizz0009.png" id="26_od51i"]
 [ext_resource type="Texture2D" uid="uid://b4rkxa3vhvvew" path="res://resources/sprites/wizz0010.png" id="27_8fgoy"]
 [ext_resource type="Texture2D" uid="uid://bwcsvixo0xdry" path="res://resources/sprites/wizz0011.png" id="28_2oque"]
-[ext_resource type="Script" uid="uid://co1ts4u5xwvqr" path="res://inbags/inbagfactory.gd" id="29_j0j1o"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpl4w"]
 radius = 46.0
@@ -176,10 +175,6 @@ position = Vector2(173.5, 111)
 scale = Vector2(1.9, 1.68)
 sprite_frames = SubResource("SpriteFrames_0pgee")
 animation = &"unwizz"
-
-[node name="InBagFactory" type="Node" parent="." unique_id=986339391]
-script = ExtResource("29_j0j1o")
-metadata/_custom_type_script = "uid://co1ts4u5xwvqr"
 
 [node name="Workplace" type="PanelContainer" parent="." unique_id=1658389266]
 z_index = 1

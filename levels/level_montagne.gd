@@ -1,5 +1,7 @@
 extends Level
 
+var workplace : WorkPlace
+
 func _init():
 	super._init()
 	#TODO get window_width from property display/window/size/viewport_height
@@ -14,8 +16,20 @@ func _init():
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	workplace = $Camera2D/WorkPlace
+	workplace.back_to_inventory.connect(backtoinventory.bind())
+	workplace.new_in_inventory.connect(inbagtoinventory.bind())
+	workplace.hide()
+	
 	refspritesol = $Sol0/Herbes
 	$EntreeGrotte.hide()
+	
+func showworkplace():
+	#workplace.position = _initial_workplace_position+get_viewport().get_camera_2d().position
+	workplace.show()
+	
+func hideworkplace():
+	workplace.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -64,7 +78,7 @@ func cheat():
 		var tscn = load("res://objets/"+i+".tscn")
 		sac.objettoinventory(tscn.instantiate())
 		
-		sac.workplace.show()
+		workplace.show()
 		var entree = Utils.find_node("EntreeGrotte",self)
 		if entree != null :
 			entree.position.x = 300

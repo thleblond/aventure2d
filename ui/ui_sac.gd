@@ -1,12 +1,12 @@
 extends MarginContainer
 class_name UiSac
 
-@export var workplace : WorkPlace
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	workplace.back_to_inventory.connect(backtoinventory.bind())
-	workplace.new_in_inventory.connect(inbagtoinventory.bind())
+	pass
+
+func get_node_inventory_list() -> Container:
+	return %InventoryList
 
 func objettoinventory(element : Objet) -> InBagIcon:
 	var inbagicon : InBagIcon = element.toinventory()
@@ -18,13 +18,6 @@ func inbagtoinventory(inbagicon : InBagIcon) -> InBagIcon:
 	inbagicon.on_returned.connect(returnininventory.bind()) #,CONNECT_APPEND_SOURCE_OBJECT)
 	%InventoryList.add_child(inbagicon)
 	return inbagicon
-
-## Démarre un déplacement de la position courante vers l'InventoryList
-func backtoinventory(inbag : InBag, gpos : Vector2):
-	#print(gpos, " in back")
-	#%InventoryList.add_child(inbag._inbagicon)
-	#print ("to pos : ",inbag.position)
-	inbag.moveback(gpos,%InventoryList)
 
 func returnininventory(inbag):
 	var inbagicon : InBagIcon = inbag._inbagicon

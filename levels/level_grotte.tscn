@@ -26,6 +26,8 @@ offset_top = 23.0
 offset_right = 590.0
 offset_bottom = 62.0
 
+[node name="CanvasUI" type="CanvasLayer" parent="Camera2D" unique_id=615503648]
+
 [node name="Sol0" type="StaticBody2D" parent="." unique_id=85207588]
 
 [node name="CollisionShapeSol" type="CollisionShape2D" parent="Sol0" unique_id=37563393]

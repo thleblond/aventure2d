@@ -52,12 +52,7 @@ func build(initjoueur, initui):
 		ui = initui
 	sac = ui.sac
 	
-	var canvasui : CanvasLayer = get_node_or_null("Camera2D/CanvasUI")
-	if canvasui == null :
-		canvasui = CanvasLayer.new()
-		canvasui.name = "CanvasUI"
-		$Camera2D.add_child(canvasui)
-	canvasui.layer = 1
+	var canvasui : CanvasLayer = get_node("Camera2D/CanvasUI")
 	canvasui.add_child(ui)
 	ui.show()
 
@@ -72,9 +67,6 @@ func _ready() -> void:
 	
 	joueur.taken.connect(objecttaken.bind())
 	sac.in_inventaire.connect(disableperso.bind())
-	if get_node_or_null("Place"):
-		var place = get_node_or_null("Place")
-		place.ui = ui
 
 var journuit : CanvasModulate
 func initjournuit():
@@ -116,6 +108,16 @@ func addinbag(inbag : InBag, gpos : Vector2):
 	inbag.global_position = gpos + cam.position
 	
 
+## Démarre un déplacement de la position courante vers l'InventoryList
+func backtoinventory(inbag : InBag, gpos : Vector2):
+	#print(gpos, " in back")
+	#%InventoryList.add_child(inbag._inbagicon)
+	#print ("to pos : ",inbag.position)
+	inbag.moveback(gpos,ui.get_node_inventory_list())
+
+func inbagtoinventory(inbagicon : InBagIcon) -> InBagIcon:
+	return sac.inbagtoinventory(inbagicon)
+
 func objectuse():
 	pass
 
@@ -147,10 +149,9 @@ func movecamera():
 	elif reachcenter and persopos.x < center.x - winsize.x/6 :
 		cam.position.x = persopos.x - winsize.x/3
 	
-	var label = get_node_or_null("Camera2D/LabelPosition")
+	var label = cam.get_node_or_null("LabelPosition")
 	if label != null :
 		label.text = "%d" % cam.position.x
-
 
 func addground(posn : int):
 	var newsprite : Sprite2D = refspritesol.duplicate()

@@ -5,4 +5,4 @@ load_path = "res://.godot/imported/objets.png-adeb87ada7da47879ed77fe8dc519a22.c
 
 [resource]
 atlas = SubResource("CompressedTexture2D_xrmbc")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(32, 64, 32, 32)

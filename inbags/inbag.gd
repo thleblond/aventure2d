@@ -178,8 +178,7 @@ func _process(delta: float) -> void:
 			#print ("+pos=",position)
 			firstmove = false
 		
-		
-		var direction = (movingto.global_position - global_position)
+		var direction = (movingto.global_position + get_viewport().get_camera_2d().position - global_position)
 		var deplacement : float = SPEED * delta
 		
 		if deplacement > (direction).length() : # distance par rapport à ZERO

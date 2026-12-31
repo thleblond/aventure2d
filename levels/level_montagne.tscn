@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwd6fk4dhd1lf"]
 
 [ext_resource type="Script" uid="uid://cybgkgedt2dok" path="res://levels/level_montagne.gd" id="1_dbj1b"]
+[ext_resource type="PackedScene" uid="uid://b2t5qnpq2lin" path="res://workplace.tscn" id="2_0orge"]
 [ext_resource type="PackedScene" uid="uid://bxyij4xitfxtp" path="res://objets/blocage.tscn" id="7_df0pq"]
 [ext_resource type="PackedScene" uid="uid://btml344s2jjmn" path="res://objets/cle.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cu76pqn1ifgh4" path="res://objets/hache.tscn" id="9_vef74"]
@@ -28,9 +29,14 @@ region = Rect2(64, 0, 32, 32)
 script = ExtResource("1_dbj1b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1481215989]
-z_index = 1
 anchor_mode = 0
 position_smoothing_speed = 20.0
+
+[node name="WorkPlace" parent="Camera2D" unique_id=1658389266 instance=ExtResource("2_0orge")]
+z_index = 1
+position = Vector2(472, 87)
+
+[node name="CanvasUI" type="CanvasLayer" parent="Camera2D" unique_id=256850312]
 
 [node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
 
@@ -128,9 +134,10 @@ initial_velocity_max = 100.0
 angular_velocity_min = -40.0
 angular_velocity_max = 40.0
 
-[node name="Place" parent="." unique_id=1269938662 instance=ExtResource("16_80cx4")]
+[node name="Place" parent="." unique_id=1269938662 node_paths=PackedStringArray("workplace") instance=ExtResource("16_80cx4")]
 position = Vector2(1221, 633)
 scale = Vector2(1, 1)
+workplace = NodePath("../Camera2D/WorkPlace")
 
 [node name="StartPosMarker" type="Marker2D" parent="." unique_id=1821964807]
 position = Vector2(188, 601)

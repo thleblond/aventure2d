@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Node2D
 class_name WorkPlace
 
 signal back_to_inventory(elt : InBag)
@@ -20,7 +20,7 @@ func addinbag(element : InBag):
 	textrect.texture = text64x64
 	textrect.add_child(element)
 	element.position = Vector2.ZERO
-	$HBoxContainer.add_child(textrect)
+	%HBoxContainer.add_child(textrect)
 	return textrect
 	
 ## Traitement de l'action d'un InBag externe avec le Workplace
@@ -50,7 +50,7 @@ func checktransform() -> String:
 		var foundall : bool = true
 		for elt in constructions[outil]["elts"] :
 			var found : bool = false
-			for textrect in $HBoxContainer.get_children():
+			for textrect in %HBoxContainer.get_children():
 				if textrect.get_meta("name") == elt :
 					found = true
 					break
@@ -64,11 +64,11 @@ func checktransform() -> String:
 func transform(outil : String):
 	# On recherche parmi les éléments à construire
 	for elt in constructions[outil]["elts"] :
-		for textrect in $HBoxContainer.get_children():
+		for textrect in %HBoxContainer.get_children():
 			if textrect.get_meta("name") == elt :
 				# On supprime le textrect et le inbag contenu, car on va le consommer
 				# TODO : il faudrait tenir compte de maxusage...
-				$HBoxContainer.remove_child(textrect)
+				%HBoxContainer.remove_child(textrect)
 				textrect.queue_free()
 				break
 	
@@ -78,6 +78,7 @@ func transform(outil : String):
 	inbagicon.create(objet)
 	inbagicon.hide()
 	new_in_inventory.emit(inbagicon)
+	
 	var inbag : InBag = $InBagFactory.get_inbag(objet.name)
 	inbag.createfrom(inbagicon)
 	addinbag(inbag)
@@ -85,18 +86,18 @@ func transform(outil : String):
 
 ## Vide ce qui reste encore dans le HBox des éléments déjà posés
 func reset():
-	for elt in $HBoxContainer.get_children():
+	for elt in %HBoxContainer.get_children():
 		var inbag : InBag = elt.get_child(0)
 		var gpos = inbag.global_position
 		#print(gpos, " in reset")
-		$HBoxContainer.remove_child(elt)
+		%HBoxContainer.remove_child(elt)
 		elt.remove_child(inbag)
 		elt.queue_free()
 		# renvoie le inbag dans le Canvas spécial des inbag en mouvement
 		Utils.find_level(self).addinbag(inbag, gpos)
 		back_to_inventory.emit(inbag,gpos)
 
-func _on_close_gui_input(event: InputEvent) -> void:
+func _on_close_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton :
 		var eventbutton : InputEventMouseButton = event as InputEventMouseButton
 		if eventbutton.pressed :

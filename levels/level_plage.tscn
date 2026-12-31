@@ -21,6 +21,8 @@ z_index = 1
 anchor_mode = 0
 position_smoothing_speed = 20.0
 
+[node name="CanvasUI" type="CanvasLayer" parent="Camera2D" unique_id=1133650252]
+
 [node name="Sol0" type="StaticBody2D" parent="." unique_id=1636743814]
 
 [node name="CollisionShape" type="CollisionShape2D" parent="Sol0" unique_id=1053579343]

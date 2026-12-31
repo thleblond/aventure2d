@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ccvnxm5xubj04" path="res://objets/entree_grotte.tscn" id="15_8llm3"]
 [ext_resource type="PackedScene" uid="uid://cjxgwtgft3yvx" path="res://objets/place.tscn" id="16_80cx4"]
 [ext_resource type="Script" uid="uid://8mcdo3kvj7tc" path="res://composants/journuit.gd" id="16_df0pq"]
+[ext_resource type="PackedScene" uid="uid://bcif10uspomo0" path="res://objets/loupe.tscn" id="18_50iam"]
 [ext_resource type="Texture2D" uid="uid://c6ciwhtr0cjxb" path="res://resources/sprites/decor0000.png" id="20_e36ub"]
 [ext_resource type="Texture2D" uid="uid://xcrrku0mww0u" path="res://resources/sprites/decor0003.png" id="20_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://bjbu3tgggd1oa" path="res://resources/sprites/decor0004.png" id="21_vaj68"]
@@ -148,6 +149,9 @@ startnight = 1500.0
 stopnight = 2500.0
 before_and_after_night = 200.0
 metadata/_custom_type_script = "uid://8mcdo3kvj7tc"
+
+[node name="Loupe" parent="." unique_id=1034661115 instance=ExtResource("18_50iam")]
+position = Vector2(715, 587)
 
 [connection signal="end_of_level" from="EntreeGrotte" to="." method="_on_passage_end_of_level"]
 [connection signal="timeout" from="TimerOiseau" to="." method="_on_timer_oiseau_timeout"]

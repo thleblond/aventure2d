@@ -72,7 +72,8 @@ func _on_start_pressed() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# traitement des modes triche (Chtrl+Fxx)
-	if Input.is_action_just_pressed("cheat") and nodelevel.has_method("cheat"):
+	if nodelevel != null and \
+	   Input.is_action_just_pressed("cheat") and nodelevel.has_method("cheat"):
 		nodelevel.cheat()
 
 	if Input.is_action_just_pressed("nextlevel"):

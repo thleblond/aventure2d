@@ -44,9 +44,10 @@ func _ready() -> void:
 	#assert(cam != null,"Cam non initialisée")
 
 func _process(_delta : float) -> void:
-	if body.global_position.x > cam.get_screen_center_position().x + OUT*1.1 or \
+	if cam == null or \
+	   body.global_position.x > cam.get_screen_center_position().x + OUT*1.1 or \
 	   body.global_position.x < cam.get_screen_center_position().x - OUT*1.1 :
-		body.queue_free()
+			body.queue_free()
 
 func _physics_process(delta: float) -> void:
 	if body: # Only move, if a character body is assigned

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bcif10uspomo0"]
+
+[ext_resource type="Script" uid="uid://bdy03oa3okaus" path="res://objets/objet.gd" id="1_b30ki"]
+[ext_resource type="Texture2D" uid="uid://cmxnpugw0t1wh" path="res://resources/sprites/objets.png" id="2_p5ht1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk7wf"]
+atlas = ExtResource("2_p5ht1")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vpl4w"]
+radius = 17.0
+
+[node name="Loupe" type="Area2D" unique_id=279741529]
+script = ExtResource("1_b30ki")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246641877]
+texture = SubResource("AtlasTexture_hk7wf")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=496201592]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_vpl4w")
+
+[node name="Label" type="Label" parent="." unique_id=1081494352]
+offset_top = -26.0
+offset_right = 44.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Cueille-moi"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

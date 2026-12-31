@@ -74,7 +74,7 @@ func _on_timer_milan_timeout() -> void:
 		self.add_child(milan)
 
 func cheat():
-	for i in ["baton", "plume", "hache", "fleur", "cle", "champignon"]:
+	for i in ["baton", "plume", "hache", "fleur", "cle", "champignon", "loupe"]:
 		var tscn = load("res://objets/"+i+".tscn")
 		sac.objettoinventory(tscn.instantiate())
 		

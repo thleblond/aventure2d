@@ -148,7 +148,10 @@ func _on_area_exited(area: Area2D) -> void:
 func discard():
 	# On se détruit et on réactive le InBagIcon
 	_inbagicon.show() #TODO mouvement back
-	self.queue_free()
+	#FIXME : il faut débloquer le joueur
+	_inbagicon.on_returned.emit(self)
+	# C'est le returnininventory qui se charge de me détruire...
+	#self.queue_free()
 	
 func moveback(from : Vector2,to : BoxContainer): #FIXME après le refacto de InBag
 	#print ("-pos=",position)

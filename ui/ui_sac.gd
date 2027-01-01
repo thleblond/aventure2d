@@ -14,6 +14,7 @@ func objettoinventory(element : Objet) -> InBagIcon:
 	return inbagicon
 
 func inbagtoinventory(inbagicon : InBagIcon) -> InBagIcon:
+	# TODO : tout ça est super moche
 	inbagicon.on_inbag_used.connect(use_inbag.bind())
 	inbagicon.on_returned.connect(returnininventory.bind()) #,CONNECT_APPEND_SOURCE_OBJECT)
 	%InventoryList.add_child(inbagicon)
@@ -22,6 +23,8 @@ func inbagtoinventory(inbagicon : InBagIcon) -> InBagIcon:
 func returnininventory(inbag):
 	var inbagicon : InBagIcon = inbag._inbagicon
 	inbagicon.show()
+	inbagicon.hideselect()
+	in_inventaire.emit(false)
 	inbag.queue_free()
 
 func use_inbag(elt : InBagIcon):
@@ -37,23 +40,32 @@ func removefrominventory(elt : InBagIcon):
 signal in_inventaire(start : bool)
 var inventairemode : bool = false
 var inbagiconidx : int = 0
-func goto_inventaire() -> bool:
-	inbagiconidx = 0
-	if %InventoryList.get_child_count() == 0 :
-		return false
-	var inbagicon : InBagIcon = %InventoryList.get_child(0)
-	inventairemode = true
-	# TODO : Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
-	inbagicon.showselect()
-	in_inventaire.emit(true)
-	return true
+## Appelé par le joueur (via un signal) lorsque l'on active la sélection du sac par bouton A
+func select_sac() -> void:
+	if inventairemode == false :
+		# Cas où on n'est pas dans l'inventaire
+		inbagiconidx = 0
+		if %InventoryList.get_child_count() == 0 :
+			return
+		var inbagicon : InBagIcon = %InventoryList.get_child(0)
+		inventairemode = true
+		# TODO : Input.warp_mouse(position_in_ui(inbag) + inbag.size/2)
+		inbagicon.showselect()
+		in_inventaire.emit(true)
+	else :
+		# Cas où on est dans l'inventaire, et qu'on le quitte
+		inventairemode = false
+		var inbagicon : InBagIcon = %InventoryList.get_child(inbagiconidx)
+		inbagicon.hideselect()
+		# On prévient le joueur ou ... qu'on quitte l'inventaire (déblocage du joueur)
+		in_inventaire.emit(false)
 
-func deselectinbag(idx : int):
+func deselectinbagicon(idx : int):
 	#print ("deselect : ",idx)
 	var inbagicon : InBagIcon = %InventoryList.get_child(idx)
 	inbagicon.hideselect()
 	
-func selectinbag(idx : int):
+func selectinbagicon(idx : int):
 	#print ("selected : ",idx)
 	var inbagicon : InBagIcon = %InventoryList.get_child(idx)
 	inventairemode = true
@@ -69,15 +81,15 @@ func _input(event : InputEvent):
 	if inventairemode and Input.is_action_just_pressed("ui_down"):
 		if inbagiconidx+1 >= %InventoryList.get_child_count() :
 			return
-		deselectinbag(inbagiconidx)
+		deselectinbagicon(inbagiconidx)
 		inbagiconidx += 1
-		selectinbag(inbagiconidx)
+		selectinbagicon(inbagiconidx)
 	elif inventairemode and Input.is_action_just_pressed("ui_up"):
 		if inbagiconidx == 0 :
 			return
-		deselectinbag(inbagiconidx)
+		deselectinbagicon(inbagiconidx)
 		inbagiconidx -= 1
-		selectinbag(inbagiconidx)
+		selectinbagicon(inbagiconidx)
 
 	elif event is InputEventJoypadMotion :
 		var jmotion := event as InputEventJoypadMotion
@@ -86,6 +98,8 @@ func _input(event : InputEvent):
 			print(jmotion.axis," -- ",jmotion.axis_value)
 			%InventoryList.get_child(inbagiconidx).start_dragging()
 			inventairemode = false
+			inbagiconidx = -1 # Si on le réutilise il y aura une erreur à traiter
+			# FIXME Attention, si on refait A alors qu'on est en dragging
 			
 			# Après ça, c'est InBag qui est censé prendre le relais TODO check
 			pass

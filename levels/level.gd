@@ -64,7 +64,7 @@ func _ready() -> void:
 	initjournuit()
 	initneige()
 	
-	joueur.inventaire_keypad.connect(sac.goto_inventaire.bind())
+	joueur.inventaire_keypad.connect(sac.select_sac.bind())
 	joueur.taken.connect(objecttaken.bind())
 	sac.in_inventaire.connect(disableperso.bind())
 
@@ -81,8 +81,9 @@ func initneige():
 	if neige != null :
 		neige.emitting = false
 
-func disableperso(x: bool):
-	joueur.hold = true
+## Désactivation du perso tant que l'on est dans l'UI (ex : sac)
+func disableperso(start: bool):
+	joueur.hold = start 
 
 func showinfoplayer(val = null) :
 	if val != null :

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Simple 2D"
+config/name="Aventure 2D"
 run/main_scene="uid://hxnk7fdi5385"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"

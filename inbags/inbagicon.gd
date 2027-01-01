@@ -66,6 +66,7 @@ func on_element_mouse_exited():
 
 func start_dragging():
 	# On masque l'objet (c'est ailleurs qu'on le détruira si utilisé
+	hideselect()
 	hide() # le _mouse_exit event se charge de masquer le Label et le SelectRect
 	# TODO : traiter aussi le cas du joypad
 	

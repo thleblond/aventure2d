@@ -1,9 +1,6 @@
 extends Node2D
 class_name WorkPlace
 
-signal back_to_inventory(elt : InBag)
-signal new_in_inventory(elt : InBagIcon)
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Wizz.hide()
@@ -11,6 +8,8 @@ func _ready() -> void:
 
 var building : bool = false
 var outilbuilt : String
+signal new_inbag(inbag : InBag)
+signal back_to_inventory(inbag : InBag)
 
 var text64x64 := load("res://resources/void64x64.tres")
 
@@ -71,7 +70,7 @@ func transform(outil : String):
 				%HBoxContainer.remove_child(textrect)
 				textrect.queue_free()
 				break
-	
+	# puis on ajoute l'élément créé dans le workplace
 	addinbag(buildinbag(outil))
 
 # TODO à refactorer car pas élégant de manipuler ici un Objet temporaire et un InBagIcon
@@ -83,10 +82,11 @@ func buildinbag(outil) -> InBag:
 	inbagicon.create(objet)
 	objet.queue_free()
 	inbagicon.hide()
-	new_in_inventory.emit(inbagicon)
 	
 	var inbag : InBag = InBagFactory.get_inbag(objet.name)
 	inbag.createfrom(inbagicon)
+	# Avertit qu'un InBag vient d'être créé (a priori pour préparer l'ajout dans l'inventaire)
+	new_inbag.emit(inbag)
 	return inbag
 
 ## Vide ce qui reste encore dans le HBox des éléments déjà posés

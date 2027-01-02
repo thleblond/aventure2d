@@ -52,6 +52,7 @@ func build(initjoueur, initui):
 		ui = initui
 	sac = ui.sac
 	
+	
 	var canvasui : CanvasLayer = get_node("Camera2D/CanvasUI")
 	canvasui.add_child(ui)
 	ui.show()
@@ -65,8 +66,8 @@ func _ready() -> void:
 	initneige()
 	
 	joueur.inventaire_keypad.connect(sac.select_sac.bind())
-	joueur.taken.connect(objecttaken.bind())
-	sac.in_inventaire.connect(disableperso.bind())
+	joueur.taken.connect(objettaken.bind())
+	sac.interact.connect(disableperso.bind()) #FIXME ?
 
 var journuit : CanvasModulate
 func initjournuit():
@@ -81,7 +82,13 @@ func initneige():
 	if neige != null :
 		neige.emitting = false
 
+func inbag_returned(_inbag : InBag):
+	# pour l'instant on n'explmoite par le inbag ...
+	disableperso(false)
+	
 ## Désactivation du perso tant que l'on est dans l'UI (ex : sac)
+##  si start == true, inhibition 
+##  si start == false, déblocage, suite du jeu
 func disableperso(start: bool):
 	joueur.hold = start 
 
@@ -93,9 +100,18 @@ func showinfoplayer(val = null) :
 		joueur.get_node("Label2").text = "%f" % [cam.position.x]
 		joueur.get_node("Label3").text = "%f" % [cam.get_screen_center_position().x ]
 
-func objecttaken(element : Area2D):
-	ui.sac.objettoinventory(element)
+func objettaken(objet : Objet):
+	add_objet_to_inventory(objet)
 
+## Ajoute directement un objet dans l'inventaire
+func add_objet_to_inventory(objet : Objet):
+	ui.sac.addtoinventory(objet)
+
+## Un inbag a été créé, il faut l'intégrer dans la level, donc dans l'inventaire (mais invisible)
+func inbagcreated(inbag : InBag):
+	ui.sac.addtoinventory(inbag.inbagicon,false)
+
+## Ajoute le InBag dans la layer CanvasInBag pour interagir avec le niveau (yc le workspace)
 func addinbag(inbag : InBag, gpos : Vector2):
 	var canvasinbag : CanvasLayer = get_node_or_null("CanvasInBag")
 	if canvasinbag == null :
@@ -106,13 +122,14 @@ func addinbag(inbag : InBag, gpos : Vector2):
 		canvasinbag.layer = 2
 	canvasinbag.add_child(inbag)
 	
+	# Note : le inbag_returned peut déjà être connecté lors du drag'n drop depuis l'inventory
+	if not inbag.on_returned.is_connected(inbag_returned) :
+		inbag.on_returned.connect(inbag_returned.bind())
 	inbag.global_position = gpos + cam.position
-	
 
 ## Démarre un déplacement de la position courante vers l'InventoryList
 func backtoinventory(inbag : InBag, gpos : Vector2):
 	#print(gpos, " in back")
-	#%InventoryList.add_child(inbag._inbagicon)
 	#print ("to pos : ",inbag.position)
 	inbag.moveback(gpos,ui.get_node_inventory_list())
 

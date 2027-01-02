@@ -9,9 +9,6 @@ var movingfrom : Vector2 = Vector2.ZERO
 
 enum ActionResult { NONE, CONSUME, INUSE}
 
-signal on_returned
-signal on_inbag_used
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_label = $LabelContainer/Label

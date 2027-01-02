@@ -28,7 +28,7 @@ func _ready() -> void:
 func get_sprite():
 	return $Sprite2D
 
-func toinventory() -> InBagIcon:
+func as_inbagicon() -> InBagIcon:
 	var inbagicon : InBagIcon = inbagicontscn.instantiate()
 	inbagicon.create(self)
 	return inbagicon

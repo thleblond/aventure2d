@@ -10,12 +10,18 @@ var movingto : BoxContainer
 
 enum ActionResult { NONE, CONSUME, INUSE}
 
-# le _inbagicon à partir de qui on a été créé
-var _inbagicon : InBagIcon
+# le inbagicon à partir de qui on a été créé
+var inbagicon : InBagIcon
+
+## émis lorsque le inbag réintègre le sac
+signal on_returned
+## émis lorsque le inbag est utilisé (wrokplace, accroche) -- est-ce utile ? TODO
+signal on_inbag_used
+
 
 ## Creation de toute la structure de l'objet en inventaire à partir de l'Objet ramassé
 func createfrom(from : InBagIcon) ->void:
-	_inbagicon = from
+	inbagicon = from
 	var rect := from.get_rect()
 	var texture = from.get_texture().duplicate()
 	var sprite = $Sprite2D
@@ -73,9 +79,14 @@ func _input(event : InputEvent):
 			dragging = false
 			# On a relaché le drag, que faut-il faire ?
 			if droppable :
+				var resultaction = false
 				for zone in dropzones :
-					if call_action(zone) :
+					resultaction =  call_action(zone)
+					if resultaction :
+						# On a traité, on ne cherche pas une autre action
 						break
+				if resultaction == false:
+					discard()
 			else:
 				discard()
 		elif mouseevent.double_click :
@@ -113,11 +124,11 @@ func call_action(actionnable : Node) -> bool:
 		match actionnable.action(self) :
 			InBag.ActionResult.NONE :
 				# Action sans résultat, retour dans l'inventaire
-				discard() #FIXME
-				return false #FIXME
+				# Il faut voir si une autre action est possible
+				return false
 			InBag.ActionResult.CONSUME :
 				# On retire l'objet de l'inventaire FIXME
-				_inbagicon.on_inbag_used.emit(self)
+				inbagicon.on_inbag_used.emit(self)
 				discard()
 				return true
 			InBag.ActionResult.INUSE :
@@ -147,9 +158,7 @@ func _on_area_exited(area: Area2D) -> void:
 
 func discard():
 	# On se détruit et on réactive le InBagIcon
-	_inbagicon.show() #TODO mouvement back
-	#FIXME : il faut débloquer le joueur
-	_inbagicon.on_returned.emit(self)
+	returnininventory()
 	# C'est le returnininventory qui se charge de me détruire...
 	#self.queue_free()
 	
@@ -163,6 +172,16 @@ func moveback(from : Vector2,to : BoxContainer): #FIXME après le refacto de InB
 	
 	firstmove = true
 	#print("moveback from ",movingfrom, " to ",Vector2.ZERO)
+
+func returnininventory():
+	inbagicon.show()
+	inbagicon.hideselect() # au cas où...
+	#inbagicon.in_inventaire.emit(false) # TODO : appeler plutôt une méthode in inbagicon
+
+	# il faut débloquer le joueur (via level.gd), cas d'utilisation du joypad
+	on_returned.emit(self)
+
+	self.queue_free()
 
 const SPEED = 8.0*80
 
@@ -182,7 +201,7 @@ func _process(delta: float) -> void:
 		if deplacement > (direction).length() : # distance par rapport à ZERO
 			# On est arrivé
 			movingback = false
-			_inbagicon.on_returned.emit(self)
+			returnininventory()
 		else :
 			#print("--",position)
 			position += direction.normalized() * deplacement

@@ -18,7 +18,7 @@ func _ready() -> void:
 	super._ready()
 	workplace = $Camera2D/WorkPlace
 	workplace.back_to_inventory.connect(backtoinventory.bind())
-	workplace.new_in_inventory.connect(inbagtoinventory.bind())
+	workplace.new_inbag.connect(inbagcreated.bind())
 	workplace.hide()
 	
 	refspritesol = $Sol0/Herbes
@@ -76,7 +76,7 @@ func _on_timer_milan_timeout() -> void:
 func cheat():
 	for i in ["baton", "plume", "hache", "fleur", "cle", "champignon", "loupe"]:
 		var tscn = load("res://objets/"+i+".tscn")
-		sac.objettoinventory(tscn.instantiate())
+		sac.addtoinventory(tscn.instantiate())
 		
 		workplace.show()
 		var entree = Utils.find_node("EntreeGrotte",self)
